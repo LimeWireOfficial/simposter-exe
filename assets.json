@@ -1,0 +1,43 @@
+{
+  "license": "CC BY 4.0, see LICENSE-media",
+  "host": "LimeWire public links; append ?dl=1 for the raw file",
+  "assets": [
+    {
+      "name": "film",
+      "file": "simposter-exe.mp4",
+      "url": "https://limewire.com/d/a/GRe4Iwpttwwt",
+      "size": 738405638,
+      "sha256": "49521f4e371f66476b2294caaebd35e80f0a30623c53412c187136be690a5972",
+      "extract": false,
+      "description": "The finished film, 23:08, 1080p30",
+      "dest": "film/simposter-exe.mp4"
+    },
+    {
+      "name": "gen",
+      "file": "simposter-exe-gen.tar",
+      "url": "https://limewire.com/d/a/1oBqPal_jz-n",
+      "size": 775289344,
+      "sha256": "9d8d8862dcc330d28e6f7de4606fbcc09ffdecc75ae491383fc2ebf1ec0f4192",
+      "extract": true,
+      "description": "Generated clips and stills used by the scenes (gen/)"
+    },
+    {
+      "name": "audio",
+      "file": "simposter-exe-audio.tar",
+      "url": "https://limewire.com/d/a/csO3kPk_CuA1",
+      "size": 57778688,
+      "sha256": "ae0506cfc458d5e6d0e0c2f139cb7a927e4207e9fe7d0ce4b492ea8d400af26e",
+      "extract": true,
+      "description": "Voices, sound effects, room tone, music (audio/)"
+    },
+    {
+      "name": "cast",
+      "file": "simposter-exe-cast.tar",
+      "url": "https://limewire.com/d/a/ILIkOBz9PFEy",
+      "size": 50112512,
+      "sha256": "29b93b5f1802e0ab37a0b9e28f3458cb2527f56c5db6bd66413a86e0dde0bc3f",
+      "extract": true,
+      "description": "Character and location cards, reference images, the not_virus payload (cast/, ref/, prank/)"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #plate { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- built by scenes/postcredits/plate.py: still k16, Santa sway, camera move and the burn-in on the CRT glass -->
+  <video id="plate" src="../../gen/postcredits/plate.mp4" preload="auto" muted></video>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="postcredits.js"></script>
+</body>
+</html>

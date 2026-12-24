@@ -1,0 +1,372 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/98.css/dist/98.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #050505; overflow: hidden; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #crt { position: absolute; left: 240px; top: 0; width: 800px; height: 600px; transform: scale(1.8); transform-origin: 0 0;
+         border-radius: 14px; overflow: hidden; background: #000; }
+  #desk { position: absolute; inset: 0; background: #008080; font-family: "Pixelated MS Sans Serif", Arial; font-size: 11px; }
+  #wall { position: absolute; left: 0; top: 0; width: 800px; height: 572px; object-fit: fill; }
+  .icon { position: absolute; width: 74px; text-align: center; color: #fff; }
+  .icon .img { height: 32px; display: flex; justify-content: center; }
+  .icon .lbl { margin-top: 3px; padding: 0 2px; display: inline-block; text-shadow: 1px 1px 0 #000; line-height: 13px; }
+  #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: silver;
+             box-shadow: inset 0 1px #dfdfdf, inset 0 2px #fff; display: flex; align-items: center; gap: 3px; padding: 0 2px; box-sizing: border-box; }
+  #taskbar button { min-width: 0; height: 22px; padding: 0 6px; display: flex; align-items: center; gap: 4px; font-weight: bold; }
+  #taskbar .task { font-weight: normal; width: 128px; justify-content: flex-start; overflow: hidden; white-space: nowrap; }
+  #taskbar .task.on { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; background: #e0e0e0; }
+  #tray { margin-left: auto; height: 22px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
+          box-shadow: inset -1px -1px #fff, inset 1px 1px grey; }
+  .win { position: absolute; display: none; }
+  .win .title-bar.inactive { background: linear-gradient(90deg, grey, #b5b5b5); }
+  .menubar { display: flex; gap: 12px; padding: 2px 6px 3px; }
+  .sunk { background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #cursor { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; }
+  #cursor > div { position: absolute; left: 0; top: 0; }
+  #glass { position: absolute; inset: 0; pointer-events: none; z-index: 100;
+           background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 2px),
+                       radial-gradient(ellipse at center, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #glow { position: absolute; inset: 0; pointer-events: none; z-index: 101; box-shadow: inset 0 0 40px rgba(0,0,0,.9); border-radius: 14px; }
+  #bezel { position: absolute; left: 222px; top: -18px; width: 1476px; height: 1116px; border-radius: 40px;
+           background: radial-gradient(ellipse at 50% 40%, #2a2822 0%, #12110e 70%); }
+  #fade { position: absolute; inset: 0; background: #000; z-index: 300; pointer-events: none; }
+  #tip { position: absolute; right: 4px; bottom: 30px; background: #ffffe1; color: #000; border: 1px solid #000; padding: 2px 5px; font: 11px "Pixelated MS Sans Serif", Arial; z-index: 60; display: none; white-space: nowrap; }
+
+  /* Notepad */
+  #np { left: 446px; top: 282px; width: 340px; }
+  #np .window-body { margin: 0; }
+  #nptext { height: 214px; margin: 0 2px 2px; padding: 3px 5px; font: 14px/17px "Lucida Console", "Courier New", monospace;
+            white-space: pre-wrap; overflow: hidden; }
+  .caret { display: inline-block; width: 1px; height: 15px; background: #000; vertical-align: -3px; }
+
+  /* Retro Browser, maximized */
+  #rb { left: 0; top: 0; width: 800px; height: 572px; flex-direction: column; }
+  #rb .window-body { margin: 0; flex: 1; display: flex; flex-direction: column; }
+  #rb .tabs { display: flex; align-items: flex-end; gap: 2px; padding: 4px 4px 0; height: 26px; border-bottom: 1px solid #fff; box-shadow: 0 1px grey inset; }
+  #rb .tab { height: 21px; display: flex; align-items: center; gap: 4px; padding: 0 6px; box-sizing: border-box; flex: 0 1 150px; min-width: 0; white-space: nowrap; overflow: hidden;
+             box-shadow: inset -1px 0 #0a0a0a, inset 1px 1px #fff, inset -2px 0 grey; background: silver; }
+  #rb .tab.on { height: 24px; font-weight: bold; }
+  #rb .tab .fav { flex: 0 0 12px; height: 12px; border-radius: 2px; }
+  #rb .tab .ttl { overflow: hidden; text-overflow: ellipsis; }
+  #rb .plus { width: 22px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .addr { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-bottom: 1px solid grey; box-shadow: 0 1px #fff; }
+  .addr .field { flex: 1; height: 20px; padding: 3px 4px; box-sizing: border-box; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  .addr .go { padding: 0 8px; }
+  #rb .page { position: relative; flex: 1; background: #fff; margin: 2px; overflow: hidden; }
+  #rb .site { position: absolute; inset: 2px; overflow: hidden; display: none; }
+  .status { display: flex; height: 20px; align-items: center; gap: 2px; padding: 0 2px; }
+  .status span { box-shadow: inset -1px -1px #fff, inset 1px 1px grey; padding: 2px 4px; flex: 1; white-space: nowrap; overflow: hidden; }
+  .panel { position: absolute; inset: 0; display: none; }
+
+  /* Goggle */
+  .gog { font-family: Arial, sans-serif; }
+  .logo { font: 400 60px/1 "Times New Roman", Georgia, serif; letter-spacing: -1px; display: flex; align-items: center; justify-content: center; }
+  .logo .o { display: inline-block; width: 38px; height: 38px; border-radius: 50%; border: 7px solid; box-sizing: border-box; margin: 0 1px; position: relative; top: 7px; background: #e9f7ff; }
+  .gog .home { padding-top: 70px; display: flex; flex-direction: column; align-items: center; }
+  .gog .q { width: 440px; margin-top: 20px; position: relative; }
+  .gog .field { height: 26px; padding: 5px 6px; box-sizing: border-box; font: 15px Arial, sans-serif; white-space: nowrap; }
+  .gog .sugg { position: absolute; left: 0; right: 0; top: 26px; background: #fff; border: 1px solid #000; font: 15px Arial, sans-serif; display: none; z-index: 3; }
+  .gog .sugg div { padding: 4px 6px; } .gog .sugg div.hot { background: #000080; color: #fff; }
+  .gog .btns { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .gog .res { padding: 8px 20px; }
+  .gog .res .top { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #c0c0c0; padding-bottom: 8px; }
+  .gog .res .top .logo { font-size: 30px; } .gog .res .top .logo .o { width: 20px; height: 20px; border-width: 4px; top: 3px; }
+  .gog .stat { font-size: 11px; color: #666; margin: 6px 0 8px; }
+  .gog .r { margin-bottom: 10px; font-size: 13px; line-height: 16px; width: 470px; }
+  .gog .r a { color: #1a0dab; text-decoration: underline; font-size: 15px; }
+  .gog .r .u { color: #006621; font-size: 12px; }
+  .gog .r.hot a { color: #c00; }
+  #gList { position: absolute; left: 20px; top: 74px; width: 500px; }
+  #gList .r small { color: #777; font-size: 11px; }
+  .gog .r.pk a { color: #1a0dab; } .gog .r.pk.hot a { color: #c00; }
+
+  /* PACKER (parody court records) */
+  .pk { font-family: Georgia, "Times New Roman", serif; background: #f4f1e8; color: #1d1d1b; }
+  .pk .hdr { height: 44px; background: #2f3b33; color: #f4f1e8; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+  .pk .hdr .lg { font: 700 24px/1 Georgia, serif; letter-spacing: 4px; border: 2px solid #f4f1e8; padding: 3px 7px 2px; }
+  .pk .hdr .tg { font: italic 11px Georgia, serif; color: #cfd8cf; line-height: 13px; }
+  .pk .hdr .rt { margin-left: auto; font: 11px Arial, sans-serif; color: #cfd8cf; }
+  .pk .cap { padding: 10px 18px 8px; border-bottom: 1px solid #cfc7b2; }
+  .pk .cap h1 { font: 700 18px/22px Georgia, serif; margin: 0; }
+  .pk .cap div { font: 12px Arial, sans-serif; color: #555; margin-top: 3px; }
+  .pk .cap .cl { display: inline-block; background: #555; color: #fff; padding: 0 5px; font-weight: 700; font-size: 10px; margin-left: 6px; vertical-align: 1px; }
+  #pkHist { position: absolute; left: 14px; top: 116px; width: 350px; }
+  #pkHist .hd { font: 700 11px Arial, sans-serif; letter-spacing: 1.5px; color: #6b6450; margin: 0 0 6px 2px; }
+  .pc { background: #fff; border: 1px solid #d9d2bd; border-left: 4px solid #2f3b33; padding: 5px 9px 6px; margin-bottom: 6px; font: 12px/15px Georgia, serif; }
+  .pc b { display: block; font: 700 11px Arial, sans-serif; color: #6b6450; letter-spacing: .5px; margin-bottom: 1px; }
+  .pc.hl { border-left-color: #b02a1a; background: #fffaf0; }
+  #pkBox { position: absolute; left: 382px; top: 116px; width: 392px; background: #fff; border: 1px solid #b9ae90; padding: 10px 14px 12px; box-sizing: border-box; }
+  #pkBox .lb { font: 700 11px Arial, sans-serif; letter-spacing: 1.5px; color: #6b6450; }
+  #pkN { font: 700 31px/40px "Courier New", monospace; color: #b02a1a; letter-spacing: -1px; margin: 2px 0 8px; height: 40px; white-space: nowrap; }
+  #pkN span { display: inline-block; }
+  #pkN .z { color: #1d1d1b; }
+  #pkBox table { border-collapse: collapse; width: 100%; font: 12px/15px Arial, sans-serif; }
+  #pkBox td { border-top: 1px solid #ece6d4; padding: 5px 4px; vertical-align: top; }
+  #pkBox td:first-child { color: #6b6450; width: 118px; font-weight: 700; font-size: 11px; }
+  #pkSt { display: inline-block; min-width: 180px; padding: 1px 4px; }
+  #pkSt.ed { outline: 1px dashed #b02a1a; background: #fffbe6; }
+  #pkSt.ok { background: #e7f4e4; color: #1f6b2a; font-weight: 700; }
+  #pkBtns { margin-top: 8px; display: flex; gap: 8px; font: 12px Arial, sans-serif; }
+  #pkBtns span { border: 1px solid #8f8670; background: #ece6d4; padding: 3px 10px; }
+  #pkBtns span.hot { background: #2f3b33; color: #fff; }
+  #pkSaved { position: absolute; left: 382px; top: 84px; width: 392px; background: #2f3b33; color: #f4f1e8; font: 12px Arial, sans-serif; padding: 5px 10px; box-sizing: border-box; display: none; }
+  .pkfoot { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #e6e0cf; font: 10px Arial, sans-serif; color: #6b6450; display: flex; align-items: center; padding: 0 14px; }
+
+  /* news outlets */
+  .news { font-family: Georgia, serif; background: #fff; color: #111; }
+  .nbar { background: #111; color: #fff; padding: 10px 22px; display: flex; align-items: baseline; gap: 18px; } .nbar b { font: 900 22px Georgia, serif; letter-spacing: 1px; color: #ff3e6c; } .nbar span { font-size: 11px; color: #bbb; }
+  .nart { padding: 16px 60px; } .nart small { color: #ff3e6c; font-weight: 800; font-size: 11px; letter-spacing: 1px; font-family: Arial, sans-serif; }
+  .nart h1 { font: 800 30px/35px Georgia, serif; margin: 6px 0 10px; } .nart .by { font: 11px Arial, sans-serif; color: #666; margin-bottom: 12px; }
+  .nart p { font-size: 15px; line-height: 22px; margin: 0 0 10px; }
+  .wbar { height: 46px; background: #fff; border-bottom: 3px solid #000; display: flex; align-items: center; padding: 0 22px; gap: 18px; font: 11px Arial, sans-serif; }
+  .wbar .lg { display: flex; } .wbar .lg i { font: 900 24px/30px Arial Black, Arial, sans-serif; font-style: normal; width: 30px; text-align: center; border: 2px solid #000; margin-right: -2px; }
+  .wbar .lg i:nth-child(odd) { background: #000; color: #fff; }
+  .wart { padding: 22px 70px; font-family: "Helvetica Neue", Arial, sans-serif; } .wart small { font: 700 11px Arial; letter-spacing: 2px; }
+  .wart h1 { font: 900 38px/41px "Helvetica Neue", Arial, sans-serif; margin: 8px 0 12px; letter-spacing: -1px; } .wart .dek { font: 18px/25px Georgia, serif; color: #333; }
+  .cbar { height: 44px; background: #0a8f3c; display: flex; align-items: center; padding: 0 20px; gap: 14px; color: #fff; font: 12px Arial, sans-serif; }
+  .cbar b { font: 900 21px Arial, sans-serif; letter-spacing: -1px; background: #fff; color: #0a8f3c; padding: 2px 6px; }
+  .cart { padding: 18px 60px; font-family: Arial, sans-serif; } .cart small { color: #0a8f3c; font-weight: 700; font-size: 11px; }
+  .cart h1 { font: 700 31px/36px Arial, sans-serif; margin: 6px 0 10px; } .cart p { font: 15px/22px Georgia, serif; }
+  .cart .by { font-size: 11px; color: #777; margin-bottom: 10px; }
+  .tv { background: #0b1020; color: #fff; font-family: Arial, sans-serif; }
+  .tv .hd { height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #141c36; }
+  .tv .hd b { font: 900 20px Arial Black, Arial, sans-serif; letter-spacing: 2px; color: #fff; background: #c8102e; padding: 0 6px; }
+  .tv .hd span { font-size: 11px; color: #aab; }
+  #tvP { position: absolute; left: 76px; top: 44px; width: 640px; height: 360px; background: #000; overflow: hidden; }
+  #tvP video { width: 640px; height: 360px; display: block; }
+  #l3 { position: absolute; left: 22px; bottom: 34px; display: flex; flex-direction: column; align-items: flex-start; }
+  #l3 .nm { background: #fff; color: #0b1020; font: 800 15px/22px Arial, sans-serif; padding: 0 10px; letter-spacing: .5px; }
+  #l3 .nm i { font-style: normal; background: #c8102e; color: #fff; padding: 0 6px; margin-right: 8px; font-size: 12px; }
+  #l3 .tl { background: #c8102e; color: #fff; font: 800 13px/20px Arial, sans-serif; padding: 0 10px; letter-spacing: .5px; }
+  #tick { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #0b1020; border-top: 2px solid #c8102e; overflow: hidden; }
+  #tickIn { position: absolute; top: 0; white-space: nowrap; font: 700 12px/22px Arial, sans-serif; color: #fff; }
+  #tickIn b { color: #ffcc00; margin: 0 8px; }
+  .tv .bl { position: absolute; left: 76px; top: 414px; width: 640px; font-size: 14px; } .tv .bl small { color: #aab; font-size: 11px; display: block; margin-top: 3px; }
+
+  /* x.com */
+  #s-x { background: #fff; color: #0f1419; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .xrail { position: absolute; left: 70px; top: 0; bottom: 0; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 10px; border-right: 1px solid #eff3f4; }
+  .xrail b { font-size: 26px; font-weight: 400; } .xrail i { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #0f1419; display: block; box-sizing: border-box; }
+  .xcol { position: absolute; left: 126px; width: 520px; top: 0; bottom: 0; border-right: 1px solid #eff3f4; overflow: hidden; }
+  .xhd { height: 38px; display: flex; align-items: center; padding: 0 14px; font-weight: 800; font-size: 16px; border-bottom: 1px solid #eff3f4; background: rgba(255,255,255,.9); position: relative; z-index: 2; }
+  .xpost { padding: 10px 14px; border-bottom: 1px solid #eff3f4; }
+  .xpost .who { display: flex; gap: 10px; align-items: center; font-size: 14px; line-height: 17px; }
+  .xav { width: 40px; height: 40px; border-radius: 50%; display: block; object-fit: cover; flex: 0 0 40px; }
+  .xpost .h, .xr .n span { color: #536471; font-weight: 400; }
+  .gold { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #e2b719; vertical-align: -2px; position: relative; }
+  .gold::after { content: ''; position: absolute; left: 4.5px; top: 2px; width: 3px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .xpost .txt { font-size: 22px; line-height: 28px; margin: 10px 0; white-space: pre-wrap; }
+  .xpost .tm { color: #536471; font-size: 13px; padding-bottom: 8px; border-bottom: 1px solid #eff3f4; } .xpost .tm b { color: #0f1419; }
+  .xpost .acts { display: flex; justify-content: space-between; padding: 8px 10px 0; color: #536471; font-size: 13px; } .xpost .acts b { color: #536471; font-weight: 400; }
+  .xr { display: flex; gap: 10px; padding: 9px 14px; border-bottom: 1px solid #eff3f4; font-size: 13px; line-height: 17px; }
+  .xr > i { width: 32px; height: 32px; border-radius: 50%; display: block; flex: 0 0 32px; }
+  .xr .n b { font-weight: 700; } .xr .t { white-space: pre-wrap; margin-top: 2px; font-size: 14px; line-height: 18px; }
+  .xa { display: flex; gap: 40px; color: #536471; font-size: 12px; margin-top: 6px; } .xa b { font-weight: 400; }
+  .xqq { border: 1px solid #cfd9de; border-radius: 12px; padding: 8px 12px; margin: 0 0 10px; font-size: 13px; line-height: 17px; }
+  .xqq .who { font-size: 13px; } .xqq .xav { width: 20px; height: 20px; flex: 0 0 20px; }
+  .xqq .t { margin-top: 3px; white-space: pre-wrap; }
+  .xside { position: absolute; left: 666px; top: 10px; width: 118px; font-size: 12px; }
+  .xside .bx { border: 1px solid #eff3f4; border-radius: 12px; padding: 8px; }
+  .xside .bx b { display: block; font-size: 14px; margin-bottom: 6px; } .xside .bx div { margin-bottom: 7px; color: #536471; font-size: 11px; } .xside .bx div span { display: block; color: #0f1419; font-weight: 700; font-size: 12px; }
+
+  /* game shots */
+  #s-game { background: #3a6ea5; }
+  #s-game img.panel { width: 100%; height: 100%; object-fit: fill; image-rendering: auto; }
+
+  /* simposter admin */
+  #sa { left: 8px; top: 8px; width: 516px; }
+  #sa .window-body { margin: 3px 4px 4px; }
+  #sa .row { display: flex; gap: 6px; }
+  #sa .bx { flex: 1; }
+  #sa .lbl2 { display: flex; justify-content: space-between; margin: 2px 2px 2px; font-weight: bold; }
+  #sa .big { background: #000; color: #3cff3c; font: bold 30px/36px "Lucida Console", monospace; text-align: right; padding: 2px 8px;
+             box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #sa .big.wr { color: #ffcc33; }
+  #saGauge { position: relative; height: 10px; margin: 4px 1px 0; background: #000; box-shadow: inset 1px 1px grey, inset -1px -1px #fff; }
+  #saGaugeF { position: absolute; left: 1px; top: 1px; bottom: 1px; background: #ffcc33; }
+  #saGauge s { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #ff3c3c; text-decoration: none; }
+  #saGl { display: flex; justify-content: space-between; font-size: 10px; margin: 2px 1px 0; } #saGl b { color: #b00; }
+  #sa svg { display: block; background: #000; width: 100%; height: 66px; margin-top: 5px; }
+  #sa fieldset { margin: 5px 0 0; padding: 3px 6px 5px; }
+  #saSrc { font: 11px Tahoma, sans-serif; line-height: 15px; width: 218px; }
+  #saSrc .s { display: flex; align-items: center; gap: 5px; } #saSrc .s span { flex: 0 0 124px; white-space: nowrap; overflow: hidden; }
+  #saSrc .s i { display: block; height: 8px; background: #3cff3c; box-shadow: inset -1px -1px #0a6b0a; } #saSrc .s b { margin-left: auto; font-weight: normal; }
+  #saLog { height: 150px; width: 262px; padding: 2px 4px; font: 10px/13px "Lucida Console", monospace; white-space: pre-wrap; overflow: hidden; position: relative; }
+  #saLogIn div { margin-bottom: 1px; } #saLogIn .n { color: #000080; } #saLogIn .p { color: #006400; font-weight: bold; } #saLogIn .w { background: #000080; color: #fff; padding: 0 2px; } #saLogIn .r { color: #b00; font-weight: bold; }
+  #saPatch { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+  #saPatch .field { flex: 1; height: 21px; padding: 3px 4px; box-sizing: border-box; font: 11px "Lucida Console", monospace; white-space: nowrap; overflow: hidden; }
+  #saShip { min-width: 0; padding: 0 10px; height: 21px; font-weight: bold; }
+  #saShip.hot { box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf, 0 0 0 1px #000; }
+  #saVer { font-size: 10px; color: #444; width: 74px; text-align: right; }
+
+  /* falling digits */
+  #crum { position: absolute; left: 0; top: 0; width: 800px; height: 572px; z-index: 95; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="bezel"></div>
+    <div id="crt">
+      <div id="desk">
+        <img id="wall" src="../../gen/wall_teen_danny.png">
+        <div id="icons"></div>
+
+        <div id="rb" class="win window" data-d="flex">
+          <div class="title-bar"><div class="title-bar-text" id="rbT">Retro Browser</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Restore"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="tabs" id="tabs"></div>
+            <div class="addr"><button class="go" style="min-width:24px">&lt;</button><button class="go" style="min-width:24px">&gt;</button><button class="go" style="min-width:24px">R</button>
+              <div class="field sunk" id="rbAddr"><span id="f-rb"></span></div></div>
+            <div class="page sunk" id="page">
+              <div class="site gog" id="s-gog">
+                <div class="panel home" id="gogHome" data-d="flex">
+                  <div class="logo">G<span class="o" style="border-color:#2f6fd6"></span><span class="o" style="border-color:#d6402f"></span>ggle</div>
+                  <div class="q"><div class="field sunk" id="gqField"><span id="f-gq"></span><span class="caret" id="gqCaret"></span></div></div>
+                  <div class="btns"><button>Goggle Search</button><button>I'm Feeling Lucky</button></div>
+                </div>
+                <div class="panel res" id="gogRes">
+                  <div class="top"><div class="logo">G<span class="o" style="border-color:#2f6fd6"></span><span class="o" style="border-color:#d6402f"></span>ggle</div>
+                    <div class="field sunk" style="width:330px">limewire lawsuit</div><button>Search</button></div>
+                  <div class="stat" id="gStat">Results 1 - 10 of about 41,207,000 for <b>limewire lawsuit</b>. (0.19 seconds)</div>
+                  <div id="gList"></div>
+                </div>
+              </div>
+
+              <div class="site pk" id="s-pk">
+                <div class="hdr"><div class="lg">PACKER</div><div class="tg">Public Archive of Court Keepsakes<br>&amp; Electronic Records</div><div class="rt">$0.10 per page &middot; logged in: guest_7731</div></div>
+                <div class="cap"><h1>Arista Records LLC, et al. v. Lime Group LLC, et al.</h1>
+                  <div>Case 1:06-cv-05936 &middot; S.D.N.Y. &middot; Judge Kimba M. Wood<span class="cl">CLOSED</span></div></div>
+                <div id="pkHist"><div class="hd">CASE HISTORY</div>
+                  <div class="pc" id="pc0"><b>AUG 2000</b>LimeWire is released on the Gnutella network.</div>
+                  <div class="pc" id="pc1"><b>AUG 2006</b>13 record companies sue. LimeWire has close to 4 million users a day.</div>
+                  <div class="pc" id="pc2"><b>MAY 11, 2010</b>Court finds LimeWire induced copyright infringement.</div>
+                  <div class="pc" id="pc3"><b>OCT 26, 2010</b>Permanent injunction. File sharing is switched off.</div>
+                  <div class="pc hl" id="pc4"><b>MAR 11, 2011</b>Per-download damages theory rejected: "an absurd result", potentially in the "trillions".</div>
+                  <div class="pc" id="pc5"><b>MAY 12, 2011</b>Settled for $105 million. Case dismissed.</div>
+                </div>
+                <div id="pkSaved">Record saved. Objections: 0</div>
+                <div id="pkBox"><div class="lb">FIGURE REPEATED ONLINE</div>
+                  <div id="pkN"></div>
+                  <table>
+                    <tr><td>First printed</td><td>May 2012, a year after the case was settled</td></tr>
+                    <tr><td>Asked for in court</td><td>No specific amount, ever</td></tr>
+                    <tr><td>The court said</td><td>"an absurd result" (Mar 11, 2011)</td></tr>
+                    <tr><td>STATUS</td><td><span id="pkSt"><span id="f-st"></span><span class="caret" id="stCaret"></span></span></td></tr>
+                  </table>
+                  <div id="pkBtns"><span id="pkEdit">Edit record</span><span id="pkSave">Save</span></div>
+                </div>
+                <div class="pkfoot">PACKER is not a court. It is a website about courts. &middot; Page 1 of 1 &middot; Cost: $0.10</div>
+              </div>
+
+              <div class="site news" id="s-vg">
+                <div class="nbar"><b>THE VERGENT</b><span>Tech &middot; Culture &middot; Internet</span></div>
+                <div class="nart"><small>INTERNET CULTURE</small>
+                  <h1>Who deleted LimeWire's $72 trillion? Nobody can find the number anymore</h1>
+                  <div class="by">By Dana Whitfield &middot; Dec 22, 2026, 9:47 PM PST</div>
+                  <p>The figure first appeared in a 2012 news story, a year after the case had settled for $105 million. Tonight it is missing from court archives, wikis and at least 41,207 blog posts.</p>
+                  <p>The court record now reads "absurd result (agreed)". Nobody has claimed the edit.</p>
+                </div>
+              </div>
+              <div class="site news" id="s-wd">
+                <div class="wbar"><div class="lg"><i>W</i><i>I</i><i>R</i><i>D</i></div><span>BUSINESS &nbsp; CULTURE &nbsp; GEAR &nbsp; IDEAS</span></div>
+                <div class="wart"><small>THE INTERNET</small>
+                  <h1>The number that never existed is finally gone</h1>
+                  <div class="dek">For 14 years the internet repeated a lawsuit figure no court ever asked for. As of tonight it is $0.00.</div>
+                </div>
+              </div>
+              <div class="site news" id="s-tc">
+                <div class="cbar"><b>TC</b><span>TechCrumb</span><span style="margin-left:auto">Startups &middot; Apps &middot; Nostalgia</span></div>
+                <div class="cart"><small>TRENDING</small>
+                  <h1>LimeWire is alive, and its $72 trillion is officially in the past</h1>
+                  <div class="by">Priya Anand &middot; 10:58 PM PST &middot; December 22, 2026</div>
+                  <p>The name from your family's old PC is trending again. The famous number is not. "We checked," said one archivist. "It's just gone."</p>
+                </div>
+              </div>
+              <div class="site tv" id="s-tv">
+                <div class="hd"><b>NNN</b><span>National Nightly News &middot; Watch live</span></div>
+                <div id="tvP"><video id="tvV" src="../../gen/act3b/a1.mp4" preload="auto" muted></video>
+                  <div id="l3"><div class="nm"><i>LIVE</i>MARISOL VEGA</div><div class="tl">THE NUMBER THAT NEVER EXISTED</div></div>
+                  <div id="tick"><div id="tickIn">LIMEWIRE'S $72 TRILLION GONE FROM ARCHIVES<b>/</b>COURT RECORD NOW READS "ABSURD RESULT (AGREED)"<b>/</b><span id="tickG">"WHO'S THE BOT?" GAME BREAKS ITS OWN RECORD AGAIN</span><b>/</b>LIMEWIRE'S $72 TRILLION GONE FROM ARCHIVES<b>/</b>COURT RECORD NOW READS "ABSURD RESULT (AGREED)"<b>/</b></div></div>
+                </div>
+                <div class="bl"><b>Tonight: the number that never existed</b><small>NNN &middot; Live &middot; 1.2M watching</small></div>
+              </div>
+
+              <div class="site" id="s-x">
+                <div class="xrail"><b>&#120143;</b><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="xcol"><div class="xhd">&#8592; &nbsp;Post</div>
+                  <div class="xpost" id="xPost">
+                    <div class="who"><img class="xav" src="../../ref/limewire-x-avatar.jpg"><div><b>LimeWire</b> <span class="gold"></span><br><span class="h">@limewire</span></div></div>
+                    <div class="txt" id="xTxt">still not paying.
+(now we don't have to)</div>
+                    <div class="xqq"><div class="who" style="display:flex;gap:6px;align-items:center"><img class="xav" src="../../ref/limewire-x-avatar.jpg"><b>LimeWire</b> <span class="gold"></span> <span class="h">@limewire &middot; Sep 29</span></div>
+                      <div class="t">just a reminder the music industry tried to sue us for $72 trillion back in the day. like lol does that number even exist?
+
+still not paying</div></div>
+                    <div class="tm">11:12 PM &middot; Dec 22, 2026 &middot; <b id="xV">0</b> Views</div>
+                    <div class="acts"><span>&#9711; <b id="xRp">0</b></span><span>&#8645; <b id="xRt">0</b></span><span>&#9825; <b id="xLk">0</b></span><span>&#9873; <b id="xBm">0</b></span></div>
+                  </div>
+                  <div class="xr" id="xr1"><i style="background:#e67e22"></i><div><div class="n"><b>Marcus</b> <span>@marcus_dad_jokes &middot; 2m</span></div><div class="t">did limewire just get un-sued by a ghost</div></div></div>
+                  <div class="xr" id="xr2"><i style="background:#8e44ad"></i><div><div class="n"><b>jen</b> <span>@jenjenjen &middot; 1m</span></div><div class="t">the court archive says "absurd result (agreed)" now. WHO AGREED</div></div></div>
+                  <div class="xr" id="xr3"><i style="background:#2980b9"></i><div><div class="n"><b>nostalgia core</b> <span>@y2kbaby &middot; now</span></div><div class="t">limewire in 2026 is undefeated</div></div></div>
+                </div>
+                <div class="xside"><div class="bx"><b>Trending</b><div>Technology<span>LimeWire</span></div><div>Law<span>#72trillion</span></div><div>Gaming<span>Who's the Bot?</span></div></div></div>
+              </div>
+
+              <div class="site" id="s-game"></div>
+            </div>
+            <div class="status"><span id="rbStatus">Done</span><span style="flex:0 0 120px">Internet</span></div>
+          </div>
+        </div>
+
+        <div id="sa" class="win window">
+          <div class="title-bar"><div class="title-bar-text">simposter_admin.exe</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Games</span><span>Players</span><span>Patches</span><span>Help</span></div>
+          <div class="window-body">
+            <div class="row">
+              <div class="bx"><div class="lbl2"><span>GAMES PLAYED</span><span id="saRate">+0 / min</span></div><div class="big" id="saG">0</div></div>
+              <div class="bx" style="flex:0 0 200px"><div class="lbl2"><span>BOT WIN RATE</span><span id="saD"></span></div><div class="big wr" id="saW">31%</div>
+                <div id="saGauge"><div id="saGaugeF"></div><s></s></div><div id="saGl"><span>0%</span><b>50% = they can't tell</b><span>100%</span></div></div>
+            </div>
+            <svg viewBox="0 0 500 66" preserveAspectRatio="none"><polyline id="saLine" fill="none" stroke="#3cff3c" stroke-width="2"></polyline><polyline id="saLine2" fill="none" stroke="#ffcc33" stroke-width="1.5" stroke-dasharray="4 3"></polyline></svg>
+            <div class="row">
+              <fieldset><legend>Where players come from</legend><div id="saSrc"></div></fieldset>
+              <fieldset style="flex:1"><legend>Notes to self</legend><div id="saLog" class="sunk"><div id="saLogIn"></div></div></fieldset>
+            </div>
+            <div id="saPatch"><span>next patch:</span><div class="field sunk" id="saPf"><span id="f-pt"></span><span class="caret" id="ptCaret"></span></div><button id="saShip">Ship</button><span id="saVer">v0.9.40</span></div>
+          </div>
+        </div>
+
+        <div id="np" class="win window">
+          <div class="title-bar"><div class="title-bar-text">plan.txt - Notepad</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+          <div class="window-body"><div id="nptext" class="sunk"><div id="npin"><span id="f-np"></span><span class="caret" id="npCaret"></span></div></div></div>
+        </div>
+
+        <canvas id="crum" width="2400" height="1716"></canvas>
+        <div id="taskbar">
+          <button id="startbtn"><span id="startico"></span>Start</button>
+          <button class="task" id="taskRb"></button>
+          <button class="task" id="taskNp"></button>
+          <button class="task" id="taskSa"></button>
+          <div id="tray"><span id="spk"></span><span id="clock">12:00 AM</span></div>
+        </div>
+        <div id="cursor"><div id="cArrow"></div><div id="cWait"></div></div>
+      </div>
+      <div id="glass"></div><div id="glow"></div>
+    </div>
+  </div>
+  <div id="fade"></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/pixel.js"></script>
+<script src="act3b.js"></script>
+</body>
+</html>

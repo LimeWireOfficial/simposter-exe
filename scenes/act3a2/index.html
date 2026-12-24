@@ -1,0 +1,406 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/98.css/dist/98.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #050505; overflow: hidden; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #crt { position: absolute; left: 240px; top: 0; width: 800px; height: 600px; transform: scale(1.8); transform-origin: 0 0;
+         border-radius: 14px; overflow: hidden; background: #000; }
+  #desk { position: absolute; inset: 0; background: #008080; font-family: "Pixelated MS Sans Serif", Arial; font-size: 11px; }
+  #wall { position: absolute; left: 0; top: 0; width: 800px; height: 572px; object-fit: fill; }
+  .icon { position: absolute; width: 74px; text-align: center; color: #fff; }
+  .icon .img { height: 32px; display: flex; justify-content: center; }
+  .icon .lbl { margin-top: 3px; padding: 0 2px; display: inline-block; text-shadow: 1px 1px 0 #000; line-height: 13px; }
+  #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: silver;
+             box-shadow: inset 0 1px #dfdfdf, inset 0 2px #fff; display: flex; align-items: center; gap: 3px; padding: 0 2px; box-sizing: border-box; }
+  #taskbar button { min-width: 0; height: 22px; padding: 0 6px; display: flex; align-items: center; gap: 4px; font-weight: bold; }
+  #taskbar .task { font-weight: normal; width: 128px; justify-content: flex-start; overflow: hidden; white-space: nowrap; }
+  #taskbar .task.on { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; background: #e0e0e0; }
+  #tray { margin-left: auto; height: 22px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
+          box-shadow: inset -1px -1px #fff, inset 1px 1px grey; }
+  .win { position: absolute; display: none; }
+  .win .title-bar.inactive { background: linear-gradient(90deg, grey, #b5b5b5); }
+  .menubar { display: flex; gap: 12px; padding: 2px 6px 3px; }
+  .sunk { background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #cursor { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; }
+  #cursor > div { position: absolute; left: 0; top: 0; }
+  #glass { position: absolute; inset: 0; pointer-events: none; z-index: 100;
+           background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 2px),
+                       radial-gradient(ellipse at center, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #glow { position: absolute; inset: 0; pointer-events: none; z-index: 101; box-shadow: inset 0 0 40px rgba(0,0,0,.9); border-radius: 14px; }
+  #bezel { position: absolute; left: 222px; top: -18px; width: 1476px; height: 1116px; border-radius: 40px;
+           background: radial-gradient(ellipse at 50% 40%, #2a2822 0%, #12110e 70%); }
+  #fade { position: absolute; inset: 0; background: #000; z-index: 300; pointer-events: none; }
+  #tip { position: absolute; right: 4px; bottom: 30px; background: #ffffe1; color: #000; border: 1px solid #000; padding: 2px 5px; font: 11px "Pixelated MS Sans Serif", Arial; z-index: 60; display: none; white-space: nowrap; }
+
+  /* Notepad */
+  #np { left: 446px; top: 282px; width: 340px; }
+  #np .window-body { margin: 0; }
+  #nptext { height: 214px; margin: 0 2px 2px; padding: 3px 5px; font: 14px/17px "Lucida Console", "Courier New", monospace;
+            white-space: pre-wrap; overflow: hidden; }
+  .caret { display: inline-block; width: 1px; height: 15px; background: #000; vertical-align: -3px; }
+
+  /* Retro Browser, maximized */
+  #rb { left: 0; top: 0; width: 800px; height: 572px; flex-direction: column; }
+  #rb .window-body { margin: 0; flex: 1; display: flex; flex-direction: column; }
+  #rb .tabs { display: flex; align-items: flex-end; gap: 2px; padding: 4px 4px 0; height: 26px; border-bottom: 1px solid #fff; box-shadow: 0 1px grey inset; }
+  #rb .tab { height: 21px; display: flex; align-items: center; gap: 4px; padding: 0 6px; box-sizing: border-box; flex: 0 1 150px; min-width: 0; white-space: nowrap; overflow: hidden;
+             box-shadow: inset -1px 0 #0a0a0a, inset 1px 1px #fff, inset -2px 0 grey; background: silver; }
+  #rb .tab.on { height: 24px; font-weight: bold; }
+  #rb .tab .fav { flex: 0 0 12px; height: 12px; border-radius: 2px; }
+  #rb .tab .ttl { overflow: hidden; text-overflow: ellipsis; }
+  #rb .plus { width: 22px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .addr { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-bottom: 1px solid grey; box-shadow: 0 1px #fff; }
+  .addr .field { flex: 1; height: 20px; padding: 3px 4px; box-sizing: border-box; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  .addr .go { padding: 0 8px; }
+  #rb .page { position: relative; flex: 1; background: #fff; margin: 2px; overflow: hidden; }
+  #rb .site { position: absolute; inset: 2px; overflow: hidden; display: none; }
+  .status { display: flex; height: 20px; align-items: center; gap: 2px; padding: 0 2px; }
+  .status span { box-shadow: inset -1px -1px #fff, inset 1px 1px grey; padding: 2px 4px; flex: 1; white-space: nowrap; overflow: hidden; }
+  .panel { position: absolute; inset: 0; display: none; }
+
+  /* Goggle */
+  .gog { font-family: Arial, sans-serif; }
+  .logo { font: 400 60px/1 "Times New Roman", Georgia, serif; letter-spacing: -1px; display: flex; align-items: center; justify-content: center; }
+  .logo .o { display: inline-block; width: 38px; height: 38px; border-radius: 50%; border: 7px solid; box-sizing: border-box; margin: 0 1px; position: relative; top: 7px; background: #e9f7ff; }
+  .gog .home { padding-top: 70px; display: flex; flex-direction: column; align-items: center; }
+  .gog .q { width: 440px; margin-top: 20px; position: relative; }
+  .gog .field { height: 26px; padding: 5px 6px; box-sizing: border-box; font: 15px Arial, sans-serif; white-space: nowrap; }
+  .gog .sugg { position: absolute; left: 0; right: 0; top: 26px; background: #fff; border: 1px solid #000; font: 15px Arial, sans-serif; display: none; z-index: 3; }
+  .gog .sugg div { padding: 4px 6px; } .gog .sugg div.hot { background: #000080; color: #fff; }
+  .gog .btns { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .gog .res { padding: 8px 20px; }
+  .gog .res .top { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #c0c0c0; padding-bottom: 8px; }
+  .gog .res .top .logo { font-size: 30px; } .gog .res .top .logo .o { width: 20px; height: 20px; border-width: 4px; top: 3px; }
+  .gog .stat { font-size: 11px; color: #666; margin: 6px 0 8px; }
+  .gog .r { margin-bottom: 10px; font-size: 13px; line-height: 16px; width: 470px; }
+  .gog .r a { color: #1a0dab; text-decoration: underline; font-size: 15px; }
+  .gog .r .u { color: #006621; font-size: 12px; }
+  .gog .r.hot a { color: #c00; }
+  #gMap { position: absolute; right: 18px; top: 52px; width: 240px; border: 1px solid #c0c0c0; background: #fff; font-size: 11px; }
+  #gMap .hd { padding: 5px 7px; font-weight: bold; font-size: 12px; border-bottom: 1px solid #ddd; }
+  #gMap canvas { display: block; width: 240px; height: 112px; image-rendering: pixelated; }
+  #gMap .ft { padding: 4px 7px; color: #555; }
+
+  /* AWZ */
+  .awz { font-family: "Helvetica Neue", Arial, sans-serif; background: #f2f3f3; color: #16191f; }
+  .awz .hdr { height: 34px; background: #232f3e; display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #fff; font-size: 12px; }
+  .awzlogo { font: 800 20px/1 Arial, sans-serif; color: #fff; letter-spacing: -0.5px; position: relative; padding-bottom: 3px; }
+  .awzlogo::after { content: ''; position: absolute; left: 1px; right: 2px; bottom: 0; height: 3px; background: #ff9900; }
+  .awz .srch { flex: 1; height: 22px; background: #fff; color: #16191f; border-radius: 3px; display: flex; align-items: center; padding: 0 8px; font-size: 12px; position: relative; max-width: 380px; }
+  .awz .srch.ph { color: #8d99a8; }
+  .awz .hdr .rt { margin-left: auto; display: flex; gap: 14px; color: #d5dbdb; }
+  .awz .card { background: #fff; border: 1px solid #d5dbdb; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  #awzSign .card { position: absolute; left: 50%; top: 22px; width: 400px; margin-left: -200px; padding: 16px 22px; }
+  #awzSign h2 { font: 700 20px Arial, sans-serif; margin: 0 0 2px; }
+  #awzSign .sub { color: #545b64; font-size: 12px; margin-bottom: 12px; }
+  #awzSign label { display: block; font-weight: 700; font-size: 12px; margin: 9px 0 3px; }
+  #awzSign .in { height: 26px; border: 1px solid #aab7b8; border-radius: 2px; padding: 0 7px; display: flex; align-items: center; font-size: 13px; background: #fff; }
+  #awzSign .in.ph { color: #8d99a8; }
+  #awzSign .in.bad { border-color: #d13212; box-shadow: 0 0 0 1px #d13212; }
+  #awzErr { color: #d13212; font-size: 12px; margin-top: 5px; display: flex; gap: 5px; align-items: center; }
+  #awzErr b { width: 14px; height: 14px; border-radius: 50%; background: #d13212; color: #fff; font: 700 10px/14px Arial; text-align: center; flex: 0 0 14px; }
+  .obtn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 16px; background: #ff9900; border: 1px solid #e88b00; border-radius: 2px; font: 700 13px Arial, sans-serif; color: #16191f; }
+  .obtn.grey { background: #fff; border-color: #545b64; }
+  #awzSign .foot { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+  #awzSkip { position: absolute; left: 50%; margin-left: 98px; top: 446px; font-size: 7px; color: #aab7b8; white-space: nowrap; }
+  #awzSkip.hot { color: #0073bb; text-decoration: underline; }
+  #awzCon .body { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; padding: 14px 18px; }
+  #awzCon h1 { font: 700 22px Arial, sans-serif; margin: 0 0 10px; }
+  #svcList { position: absolute; left: 18px; top: 82px; width: 250px; padding: 8px 0; }
+  #svcList .hd { font-weight: 700; font-size: 13px; padding: 0 12px 6px; border-bottom: 1px solid #eaeded; }
+  #svcList .s { display: flex; align-items: center; gap: 9px; padding: 6px 12px; font-size: 14px; }
+  #svcList .s i { width: 20px; height: 20px; border-radius: 3px; display: block; flex: 0 0 20px; }
+  #svcList .s.hot { background: #f1faff; color: #0073bb; text-decoration: underline; }
+  #svcTip { position: absolute; left: 286px; width: 300px; padding: 12px 14px; display: none; }
+  #svcTip b { display: block; font-size: 16px; margin-bottom: 4px; }
+  #svcTip .ful { color: #545b64; font-size: 11px; margin-bottom: 8px; }
+  #svcTip .tag { font-size: 15px; line-height: 20px; }
+  #conDrop { position: absolute; left: 92px; top: 30px; width: 380px; padding: 10px 12px; z-index: 4; display: none; font-size: 13px; }
+  #conDrop .nr { color: #545b64; margin-bottom: 6px; }
+  #conDrop .dym { font-size: 15px; } #conDrop .dym a { color: #0073bb; text-decoration: underline; font-weight: 700; }
+  #conWelcome { position: absolute; left: 286px; top: 82px; width: 300px; padding: 12px 14px; font-size: 12px; color: #545b64; line-height: 17px; }
+  #conWelcome b { color: #16191f; font-size: 14px; display: block; margin-bottom: 4px; }
+  #awzS4 .crumb { position: absolute; left: 18px; top: 44px; font-size: 12px; color: #0073bb; }
+  #awzS4 .crumb span { color: #545b64; }
+  #s4Create, #s4Bucket { position: absolute; left: 18px; right: 18px; top: 70px; padding: 14px 18px; }
+  #s4Create h2, #s4Bucket h2 { font: 700 18px Arial, sans-serif; margin: 0 0 12px; }
+  #s4Create label { display: block; font-weight: 700; font-size: 12px; margin: 10px 0 3px; }
+  #s4Create .in { width: 360px; height: 26px; border: 1px solid #aab7b8; border-radius: 2px; padding: 0 7px; display: flex; align-items: center; font: 13px Menlo, "Courier New", monospace; background: #fff; }
+  #s4Create .hint { font-size: 11px; color: #545b64; margin-top: 3px; }
+  #s4Create .chk { margin-top: 12px; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  #s4Create .chk i { width: 12px; height: 12px; border: 1px solid #545b64; background: #0073bb; display: block; }
+  #s4Create .foot { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+  #s4Bucket .tbh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  #s4Bucket .tbh .obtn { margin-left: auto; }
+  #s4Bucket table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  #s4Bucket th { text-align: left; font-size: 12px; color: #545b64; border-bottom: 1px solid #eaeded; padding: 6px 8px; }
+  #s4Bucket td { padding: 8px; border-bottom: 1px solid #eaeded; }
+  #s4Empty { color: #545b64; text-align: center; padding: 18px; font-size: 13px; }
+  #s4Prog { height: 6px; background: #eaeded; border-radius: 3px; margin-top: 4px; width: 160px; }
+  #s4Prog i { display: block; height: 100%; background: #0073bb; border-radius: 3px; }
+  #s4Ok { position: absolute; left: 18px; right: 18px; top: 40px; height: 26px; background: #f2f8f0; border: 1px solid #1d8102; color: #1d8102; font: 700 12px Arial; display: none; align-items: center; padding: 0 10px; border-radius: 2px; }
+  #s4Acc { font-weight: 700; }
+  #s4Acc.hot { background: #fff3c4; outline: 2px solid #ff9900; }
+  #s4Srv { margin-top: 12px; font-size: 13px; color: #545b64; }
+
+  /* LinkedOut */
+  .lo { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: #f3f2ef; color: #1d1d1d; }
+  .lo .hdr { height: 38px; background: #fff; border-bottom: 1px solid #ddd; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .lologo { font: 800 19px Arial, sans-serif; color: #1d1d1d; display: flex; align-items: center; gap: 1px; }
+  .lologo span { background: #1f6fb2; color: #fff; border-radius: 3px; padding: 1px 4px 2px; }
+  .lo .srch { width: 280px; height: 26px; background: #eef3f8; border-radius: 3px; display: flex; align-items: center; padding: 0 10px; font-size: 13px; }
+  .lo .srch.ph { color: #777; }
+  .lo .hdr .nav { margin-left: auto; display: flex; gap: 18px; font-size: 11px; color: #666; }
+  #loRes { position: absolute; left: 70px; right: 70px; top: 52px; display: none; }
+  #loRes .cnt { font-size: 13px; color: #666; margin: 0 0 8px 2px; }
+  .lp { background: #fff; border: 1px solid #e0dfdc; border-radius: 6px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-bottom: 8px; }
+  .lp .av { width: 64px; height: 64px; border-radius: 50%; flex: 0 0 64px; background-size: cover; }
+  .lp .nm { font-weight: 700; font-size: 16px; color: #1d1d1d; }
+  .lp .ti { font-size: 13px; margin-top: 2px; }
+  .lp .lc { font-size: 12px; color: #666; margin-top: 2px; }
+  .lp .cn { margin-left: auto; height: 30px; padding: 0 18px; border: 1.5px solid #1f6fb2; color: #1f6fb2; border-radius: 15px; display: flex; align-items: center; font-weight: 700; font-size: 14px; }
+  .lp .cn.pend { border-color: #888; color: #666; }
+  #loGreg .av { background-image: url(../../cast/greg.png); background-size: 420px 234px; background-position: -82px -6px; }
+
+  /* Outbox Express */
+  #ox { left: 26px; top: 30px; width: 470px; }
+  #ox .window-body { margin: 0 2px 2px; }
+  #ox .tb { display: flex; gap: 2px; padding: 3px 4px; border-bottom: 1px solid grey; box-shadow: 0 1px #fff; }
+  #ox .tb span { width: 46px; text-align: center; padding: 18px 0 2px; position: relative; font-size: 11px; }
+  #ox .tb span::before { content: ''; position: absolute; left: 15px; top: 2px; width: 16px; height: 14px; background: var(--c); box-shadow: inset -1px -1px #0004, inset 1px 1px #fff8; }
+  #ox .hf { display: grid; grid-template-columns: 58px 1fr; gap: 3px 4px; padding: 6px 6px 4px; align-items: center; }
+  #ox .hf .fld { height: 20px; padding: 2px 5px; box-sizing: border-box; white-space: nowrap; overflow: hidden; font-size: 12px; }
+  #oxSubj { font-weight: bold; }
+  #oxBody { height: 120px; margin: 2px 6px 6px; padding: 6px 8px; font: 13px/17px Arial, sans-serif; white-space: pre-wrap; overflow: hidden; }
+  #oxAtt { display: none; margin-top: 6px; }
+  #oxAtt span { display: inline-flex; align-items: center; gap: 4px; border: 1px dotted #000; padding: 1px 5px; font-size: 12px; }
+
+  /* subject_test.exe */
+  #st { left: 300px; top: 210px; width: 480px; }
+  #st .window-body { margin: 2px; }
+  #st table { width: 100%; border-collapse: collapse; font: 12px "Lucida Console", "Courier New", monospace; background: #fff; }
+  #st th { text-align: left; background: silver; padding: 3px 5px; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff; font-weight: normal; }
+  #st td { padding: 4px 5px; border-bottom: 1px solid #ddd; white-space: nowrap; }
+  #st tr.hid { visibility: hidden; }
+  #st .spam { color: #c00; font-weight: bold; }
+  #st .no { color: #666; }
+  #st .ok { color: #fff; background: #1d8a1d; font-weight: bold; }
+  #st .wait { color: #000080; }
+  #stFoot { padding: 4px 6px; font-size: 11px; display: flex; justify-content: space-between; }
+
+  /* Greg's camera and screen */
+  #gc { left: 20px; top: 20px; width: 452px; }
+  #gc .window-body { margin: 2px; position: relative; background: #000; height: 247px; }
+  #gcV { position: absolute; left: 0; top: 0; width: 440px; height: 247px; object-fit: cover; }
+  #gcSt { position: absolute; inset: 0; display: none; }
+  #gcRec { position: absolute; left: 6px; top: 5px; color: #fff; font: bold 10px Arial; text-shadow: 0 0 2px #000; display: flex; align-items: center; gap: 4px; }
+  #gcRec i { width: 7px; height: 7px; border-radius: 50%; background: #e33; display: block; }
+  #gd { left: 236px; top: 128px; width: 552px; }
+  #gd .window-body { margin: 2px; position: relative; height: 328px; background: #0f1b2a; overflow: hidden; font-family: "Helvetica Neue", Arial, sans-serif; color: #d5dbdb; }
+  #fo .hdr { height: 26px; background: #232f3e; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 11px; }
+  #fo .hdr .awzlogo { font-size: 15px; }
+  #fo .hdr .ttl { font-weight: 700; color: #fff; font-size: 12px; }
+  #fo .hdr .who { margin-left: auto; color: #aab7b8; }
+  #foReg { position: absolute; left: 8px; top: 34px; width: 150px; font-size: 11px; }
+  #foReg .r { display: flex; justify-content: space-between; padding: 4px 6px; border-bottom: 1px solid #1f3346; }
+  #foReg .r.on { background: #16324a; color: #fff; font-weight: 700; }
+  #foReg .r b { font-weight: 700; color: #aab7b8; }
+  #foReg .r.on b { color: #9bd22a; font-size: 13px; }
+  #foGridW { position: absolute; left: 166px; top: 34px; right: 8px; height: 230px; background: #0a1420; border: 1px solid #1f3346; }
+  #foGridW .cap { font-size: 10px; color: #8d99a8; padding: 3px 6px; display: flex; justify-content: space-between; }
+  #foGrid { display: block; margin: 0 6px; image-rendering: pixelated; }
+  #foBar { position: absolute; left: 166px; right: 8px; top: 272px; display: flex; align-items: center; gap: 10px; font-size: 11px; }
+  #foBtn { height: 26px; padding: 0 12px; background: #ff9900; color: #16191f; font-weight: 700; border-radius: 2px; display: flex; align-items: center; }
+  #foBtn.hot { background: #ffb84d; }
+  #foPct { margin-left: auto; font: 700 22px Arial; color: #9bd22a; }
+  #foDlg { position: absolute; left: 170px; top: 96px; width: 230px; background: #fff; color: #16191f; border-radius: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.6); padding: 12px 14px; display: none; font-size: 12px; }
+  #foDlg b { display: block; font-size: 15px; margin-bottom: 4px; }
+  #foDlg .bt { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+  #foDlg .bt span { height: 24px; padding: 0 14px; display: flex; align-items: center; border: 1px solid #545b64; border-radius: 2px; }
+  #foYes { background: #ff9900; border-color: #e88b00 !important; font-weight: 700; }
+  #foYes.hot { background: #ffb84d; }
+  #gCur { position: absolute; left: 0; top: 0; z-index: 5; }
+  #gToast { position: absolute; right: 8px; bottom: 8px; width: 214px; background: #fff; color: #1d1d1d; border-radius: 4px; padding: 8px 10px; font-size: 11px; display: none; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+
+  /* montage */
+  #mos { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; z-index: 150; }
+  #note { position: absolute; left: 50%; top: 50%; width: 760px; margin: -150px 0 0 -380px; background: #fff; border-radius: 10px; box-shadow: 0 20px 80px rgba(0,0,0,.8);
+          font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; display: none; z-index: 160; padding: 30px 40px; box-sizing: border-box; }
+  #note .lologo { font-size: 30px; } #note .lologo span { padding: 2px 7px 4px; border-radius: 5px; }
+  #note h2 { font: 700 40px/1.15 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 22px 0 10px; color: #1d1d1d; }
+  #note p { font-size: 20px; color: #666; margin: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="bezel"></div>
+    <div id="crt">
+      <div id="desk">
+        <img id="wall" src="../../gen/wall_teen_danny.png">
+        <div id="icons"></div>
+
+        <div id="rb" class="win window" data-d="flex">
+          <div class="title-bar"><div class="title-bar-text" id="rbT">Retro Browser</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Restore"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="tabs" id="tabs"></div>
+            <div class="addr"><button class="go" style="min-width:24px">&lt;</button><button class="go" style="min-width:24px">&gt;</button><button class="go" style="min-width:24px">R</button>
+              <div class="field sunk" id="rbAddr"><span id="f-rb"></span></div></div>
+            <div class="page sunk" id="page">
+              <div class="site gog" id="s-gog">
+                <div class="panel home" id="gogHome" data-d="flex">
+                  <div class="logo">G<span class="o" style="border-color:#2f6fd6"></span><span class="o" style="border-color:#d6402f"></span>ggle</div>
+                  <div class="q"><div class="field sunk" id="gqField"><span id="f-gq"></span><span class="caret" id="gqCaret"></span></div>
+                    <div class="sugg" id="sugg"></div></div>
+                  <div class="btns"><button>Goggle Search</button><button>I'm Feeling Lucky</button></div>
+                </div>
+                <div class="panel res" id="gogRes">
+                  <div class="top"><div class="logo">G<span class="o" style="border-color:#2f6fd6"></span><span class="o" style="border-color:#d6402f"></span>ggle</div>
+                    <div class="field sunk" style="width:330px">where do big computers live</div><button>Search</button></div>
+                  <div class="stat">Results 1 - 10 of about 48,100,000 for <b>where do big computers live</b>. (0.31 seconds)</div>
+                  <div class="r hot" id="rAwz"><a>AWZ - Amazonia Web Zervices | Global Infrastructure</a><br>Millions of servers in 33 regions around the world. Rent a big computer by the second. <b>Start free.</b><br><span class="u">www.awz.com/about-awz/global-infrastructure</span></div>
+                  <div class="r"><a>Datacenter Map - where the internet physically lives</a><br>Big gray buildings with no windows, mostly next to rivers and cheap electricity.<br><span class="u">www.bigcomputermap.net</span></div>
+                  <div class="r"><a>Can I visit a datacenter? - Ask Anything</a><br>No. Best answer: no. They have fences, guards and a man named Rick.<br><span class="u">www.askanything.com/q/2291</span></div>
+                  <div class="r"><a>Where do computers go when they die? - Goggle Answers</a><br>A farm upstate.<br><span class="u">answers.goggle.com</span></div>
+                  <div id="gMap"><div class="hd">Data centers near: everywhere</div><canvas id="gMapC" width="240" height="112"></canvas><div class="ft">Ashburn &middot; Oregon &middot; Dublin &middot; Frankfurt &middot; Tokyo &middot; Sydney</div></div>
+                </div>
+              </div>
+
+              <div class="site awz" id="s-awz">
+                <div class="hdr"><div class="awzlogo">awz</div><div class="srch ph" id="awzSrch"><span id="f-con"></span><span class="caret" id="conCaret" style="display:none"></span></div>
+                  <div class="rt"><span id="awzRegion">Oregon</span><span id="awzAcct">Sign in</span></div></div>
+                <div class="panel" id="awzSign">
+                  <div class="card">
+                    <h2>Create an AWZ account</h2>
+                    <div class="sub">Free Tier: 12 months free.* Then a little less free.</div>
+                    <label>Email address</label><div class="in" id="sEmail"><span id="f-em"></span></div>
+                    <label>AWZ account name</label><div class="in" id="sName"><span id="f-nm"></span></div>
+                    <label>Payment method</label><div class="in ph" id="sPay"><span id="f-pay"></span><span class="caret" id="payCaret"></span></div>
+                    <div id="awzErr" data-d="flex"><b>!</b><span>Payment method declined. "lime" is not a currency.</span></div>
+                    <div class="foot"><span class="obtn" id="sCont">Verify and continue (step 3 of 5)</span></div>
+                    <div style="font-size:9px;color:#8d99a8;margin-top:12px">*free things may be billed</div>
+                  </div>
+                  <div id="awzSkip">Skip - I only want free things</div>
+                </div>
+                <div class="panel" id="awzCon">
+                  <div id="conDrop" class="card"><div class="nr">No results for "upload file to all servers"</div><div class="dym">Did you mean: <a>S4</a>?</div></div>
+                  <div class="body"><h1>Console Home</h1></div>
+                  <div id="svcList" class="card"><div class="hd">All services</div></div>
+                  <div id="svcTip" class="card"><b id="tipN"></b><div class="ful" id="tipF"></div><div class="tag" id="tipT"></div></div>
+                  <div id="conWelcome" class="card"><b>Welcome to AWZ, definitely a human</b>Free Tier is active. You can now rent a very small part of a very big computer.</div>
+                </div>
+                <div class="panel" id="awzS4">
+                  <div class="crumb">S4 &gt; Buckets &gt; <span id="s4Crumb">Create bucket</span></div>
+                  <div id="s4Ok" data-d="flex">Upload succeeded: 1 object, 1.4 MB</div>
+                  <div id="s4Create" class="card">
+                    <h2>Create bucket</h2>
+                    <label>Bucket name</label><div class="in"><span id="f-bk"></span><span class="caret" id="bkCaret"></span></div>
+                    <div class="hint">Must be unique across all of AWZ. Like you.</div>
+                    <label>Region</label><div class="in" style="font-family:Arial">US West (Oregon) us-west-2</div>
+                    <div class="chk"><i></i>Block all public access (recommended)</div>
+                    <div class="foot"><span class="obtn grey">Cancel</span><span class="obtn" id="s4Make">Create bucket</span></div>
+                  </div>
+                  <div id="s4Bucket" class="card">
+                    <div class="tbh"><h2 style="margin:0">not-virus-for-all-servers</h2><span class="obtn" id="s4Up">Upload</span></div>
+                    <table><tr><th>Name</th><th>Size</th><th>Access</th></tr>
+                      <tr id="s4Row"><td id="s4Nm">not_virus.exe<div id="s4Prog"><i id="s4Fill"></i></div></td><td>1.4 MB</td><td><span id="s4Acc">Only you</span></td></tr></table>
+                    <div id="s4Empty" style="position:absolute;left:18px;right:18px;top:96px;background:#fff">No objects. Upload a file to put it in the cloud.</div>
+                    <div id="s4Srv">Servers holding this file: <b>1</b> (yours)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="site lo" id="s-lo">
+                <div class="hdr"><div class="lologo">Linked<span>Out</span></div><div class="srch ph" id="loSrch"><span id="f-lo"></span><span class="caret" id="loCaret"></span></div>
+                  <div class="nav"><span>Home</span><span>My Network</span><span>Jobs</span><span>Messaging</span></div></div>
+                <div id="loRes">
+                  <div class="cnt">People &middot; about 41,200 results for "AWZ infrastructure"</div>
+                  <div class="lp" id="loGreg"><div class="av"></div><div><div class="nm">Greg Hollis</div><div class="ti">VP, Global Infrastructure Operations at AWZ</div><div class="lc">Seattle, Washington &middot; 500+ connections</div></div><div class="cn" id="gregCn">Connect</div></div>
+                  <div class="lp"><div class="av" style="background:#c9b79c"></div><div><div class="nm">Dana Whitfield</div><div class="ti">Senior Datacenter Technician II at AWZ</div><div class="lc">Ashburn, Virginia</div></div><div class="cn">Connect</div></div>
+                  <div class="lp"><div class="av" style="background:#9cb3c9"></div><div><div class="nm">Marcus Lindqvist</div><div class="ti">Principal Engineer, Fleet Health at AWZ</div><div class="lc">Dublin, Ireland</div></div><div class="cn">Connect</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="status"><span id="rbStatus">Done</span></div>
+          </div>
+        </div>
+
+        <div id="ox" class="win window">
+          <div class="title-bar"><div class="title-bar-text">New Message - Outbox Express</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Tools</span><span>Message</span></div>
+          <div class="window-body">
+            <div class="tb"><span id="oxSend" style="--c:#3a8f3a">Send</span><span style="--c:#c0c0c0">Cut</span><span style="--c:#c0c0c0">Copy</span><span style="--c:#c0c0c0">Paste</span><span style="--c:#d6b24a">Attach</span></div>
+            <div class="hf"><span>To:</span><div class="fld sunk">Greg Hollis</div>
+              <span>From:</span><div class="fld sunk" id="oxFrom">host 48,213 of 1,048,576</div>
+              <span>Subject:</span><div class="fld sunk"><span id="oxSubj"></span><span class="caret" id="oxCaret"></span></div></div>
+            <div id="oxBody" class="sunk"><span id="oxBodyT"></span><div id="oxAtt"><span><i id="oxAttI"></i>limewire_2004.zip (1.4 MB)</span></div></div>
+          </div>
+        </div>
+
+        <div id="st" class="win window">
+          <div class="title-bar"><div class="title-bar-text">subject_test.exe</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <table id="stT"><tr><th>SUBJECT</th><th>SENT</th><th>GREG</th></tr></table>
+            <div id="stFoot"><span>target: 1 human</span><span id="stRate">opened: 0 of 0</span></div>
+          </div>
+        </div>
+
+        <div id="gc" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="gcT">GHOLLIS-WS7 - camera</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body"><video id="gcV" src="../../gen/act3a2/gd1.mp4" preload="auto" muted></video><canvas id="gcSt" width="110" height="62"></canvas>
+            <div id="gcRec"><i></i>LIVE &middot; Seattle</div></div>
+        </div>
+
+        <div id="gd" class="win window">
+          <div class="title-bar"><div class="title-bar-text">GHOLLIS-WS7 - screen</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body" id="fo">
+            <div class="hdr"><div class="awzlogo">awz</div><span class="ttl">Fleet Ops</span><span class="who">ghollis &middot; VP Infrastructure</span></div>
+            <div id="foReg"></div>
+            <div id="foGridW"><div class="cap"><span>us-west-2 (Oregon) &middot; racks</span><span id="foHosts">412,160 hosts</span></div><canvas id="foGrid" width="368" height="200"></canvas></div>
+            <div id="foBar"><span id="foBtn">Roll out to all hosts</span><span>scheduled maintenance &middot; v2026.12.22</span><span id="foPct"></span></div>
+            <div id="foDlg"><b>Are you Greg?</b>This action affects 412,160 hosts.<div class="bt"><span>No</span><span id="foYes">Yes</span></div></div>
+            <div id="gToast"></div>
+            <div id="gCur"></div>
+          </div>
+        </div>
+
+        <div id="np" class="win window">
+          <div class="title-bar"><div class="title-bar-text">plan.txt - Notepad</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+          <div class="window-body"><div id="nptext" class="sunk"><div id="npin"><span id="f-np"></span><span class="caret" id="npCaret"></span></div></div></div>
+        </div>
+
+        <div id="tip"></div>
+        <div id="taskbar">
+          <button id="startbtn"><span id="startico"></span>Start</button>
+          <button class="task" id="taskRb"></button>
+          <button class="task" id="taskNp"></button>
+          <button class="task" id="taskOx"></button>
+          <button class="task" id="taskGc"></button>
+          <div id="tray"><span id="spk"></span><span id="clock">12:00 AM</span></div>
+        </div>
+        <div id="cursor"><div id="cArrow"></div><div id="cWait"></div></div>
+      </div>
+      <div id="glass"></div><div id="glow"></div>
+    </div>
+  </div>
+  <canvas id="mos" width="1920" height="1080"></canvas>
+  <div id="note"><div class="lologo">Linked<span>Out</span></div><h2>Greg, you appeared in 1,048,576 searches this week</h2><p>See who's looking at your profile &middot; 1,048,576 invitations pending</p></div>
+  <div id="fade"></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/pixel.js"></script>
+<script src="world.js"></script>
+<script src="act3a2.js"></script>
+</body>
+</html>

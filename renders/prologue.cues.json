@@ -1,0 +1,169 @@
+{
+ "duration": 63.383,
+ "from": 0,
+ "to": 63.383,
+ "cues": [
+  {
+   "at": 0,
+   "src": "audio/sfx/room.wav",
+   "gain": -35,
+   "dur": 63.383,
+   "fade": 1
+  },
+  {
+   "at": 0,
+   "src": "audio/prologue3/c1_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.5:15:0.08"
+  },
+  {
+   "at": 9.967,
+   "src": "audio/prologue3/c2_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.5:15:0.08"
+  },
+  {
+   "at": 11.467,
+   "src": "audio/sfx/cloth.wav",
+   "gain": -24
+  },
+  {
+   "at": 19.933,
+   "src": "audio/prologue3/c2b_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.5:15:0.08",
+   "dur": 3,
+   "fade": 0.1
+  },
+  {
+   "at": 22.853,
+   "src": "audio/sfx/whoosh.wav",
+   "gain": -24
+  },
+  {
+   "at": 23.233,
+   "src": "audio/sfx/tick.wav",
+   "gain": -26
+  },
+  {
+   "at": 23.6,
+   "src": "audio/sfx/steps.wav",
+   "gain": -30
+  },
+  {
+   "at": 25.567,
+   "src": "audio/prologue3/d1_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.6:23|41:0.16|0.09",
+   "dur": 8,
+   "fade": 0.08
+  },
+  {
+   "at": 33.567,
+   "src": "audio/prologue3/e1_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.6:23|41:0.16|0.09",
+   "dur": 7.93,
+   "fade": 0.08
+  },
+  {
+   "at": 36.267,
+   "src": "audio/sfx/click.wav",
+   "gain": -18
+  },
+  {
+   "at": 36.367,
+   "src": "audio/sfx/spinup.wav",
+   "gain": -19
+  },
+  {
+   "at": 37.167,
+   "src": "audio/sfx/hdd_long.wav",
+   "gain": -25
+  },
+  {
+   "at": 37.867,
+   "src": "audio/sfx/fan.wav",
+   "gain": -35,
+   "dur": 25.516000000000002,
+   "fadein": 0.8,
+   "loop": true
+  },
+  {
+   "at": 41.5,
+   "offset": 4.033,
+   "src": "audio/prologue3/d2_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.6:23|41:0.16|0.09",
+   "mute": [
+    [
+     3.98,
+     5.86
+    ]
+   ]
+  },
+  {
+   "at": 41.467,
+   "src": "audio/prologue2/s3b_tasha.mp3",
+   "dur": 1.9,
+   "gain": -3,
+   "vo": true,
+   "filter": "lowpass=f=1700,highpass=f=200,aecho=0.8:0.6:60|95:0.25|0.12"
+  },
+  {
+   "at": 44.867,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -25
+  },
+  {
+   "at": 47.333,
+   "src": "audio/prologue3/d3_danny.mp3",
+   "gain": 0,
+   "vo": true,
+   "filter": "aecho=0.8:0.6:23|41:0.16|0.09",
+   "dur": 3.7,
+   "fade": 0.1
+  },
+  {
+   "at": 50.333,
+   "src": "audio/sfx/steps.wav",
+   "gain": -32
+  },
+  {
+   "at": 51.73,
+   "src": "audio/sfx/whoosh.wav",
+   "gain": -25
+  },
+  {
+   "at": 53.2,
+   "src": "audio/sfx/click.wav",
+   "gain": -20
+  },
+  {
+   "at": 53.3,
+   "src": "audio/sfx/degauss.wav",
+   "gain": -18
+  },
+  {
+   "at": 53.4,
+   "src": "audio/sfx/crt_on.wav",
+   "gain": -27
+  },
+  {
+   "at": 59.583000000000006,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -24
+  },
+  {
+   "at": 62.883,
+   "src": "audio/sfx/glitch.wav",
+   "gain": -28
+  }
+ ]
+}

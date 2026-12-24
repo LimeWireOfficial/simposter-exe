@@ -1,0 +1,14 @@
+Create one continuous 8-second vertical 9:16 photorealistic live-action video from a smartphone sitting on the workbench right in front of an old bulky beige CRT monitor in a dark garage. The attached image is the exact first frame: the CRT's glass glows faint grey-teal, a bearded man in a grey hoodie leans in on the right edge, lit by the screen.
+
+ACTION
+0-3 s: The CRT screen flickers and slowly brightens, a soft horizontal band of light rolls down the glass, the image warms from grey to a vivid teal glow (no readable content, only blurry shapes like desktop icons).
+3-6 s: The man's face lit by the teal glow, eyes reflecting the screen, a slow smile of nostalgia. He leans slightly closer.
+6-8 s: The man steps back out of frame to the right; the glowing screen fills the frame, static, slightly flickering.
+
+SOUND
+CRT high-pitched whine, static crackle, old computer fan hum, faint garage room tone. No speech, no music, no subtitles.
+
+CAMERA
+Static phone camera, very slow subtle push-in toward the CRT glass, no cuts, no fade.
+
+Avoid: readable text on screen, logos, brand names, changing his face, extra people, cartoon look.

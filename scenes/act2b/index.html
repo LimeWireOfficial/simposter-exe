@@ -1,0 +1,441 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/98.css/dist/98.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #050505; overflow: hidden; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #crt { position: absolute; left: 240px; top: 0; width: 800px; height: 600px; transform: scale(1.8); transform-origin: 0 0;
+         border-radius: 14px; overflow: hidden; background: #000; }
+  #desk { position: absolute; inset: 0; background: #008080; font-family: "Pixelated MS Sans Serif", Arial; font-size: 11px; }
+  #wall { position: absolute; left: 0; top: 0; width: 800px; height: 572px; object-fit: fill; }
+  .icon { position: absolute; width: 74px; text-align: center; color: #fff; }
+  .icon .img { height: 32px; display: flex; justify-content: center; }
+  .icon .lbl { margin-top: 3px; padding: 0 2px; display: inline-block; text-shadow: 1px 1px 0 #000; line-height: 13px; }
+  .icon.sel .lbl { background: #000080; text-shadow: none; outline: 1px dotted #ff0; }
+  .icon.sel .img svg { filter: brightness(.55) sepia(1) hue-rotate(190deg) saturate(4); }
+  #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: silver;
+             box-shadow: inset 0 1px #dfdfdf, inset 0 2px #fff; display: flex; align-items: center; gap: 3px; padding: 0 2px; box-sizing: border-box; }
+  #taskbar button { min-width: 0; height: 22px; padding: 0 6px; display: flex; align-items: center; gap: 4px; font-weight: bold; }
+  #taskbar .task { font-weight: normal; width: 140px; justify-content: flex-start; overflow: hidden; white-space: nowrap; }
+  #taskbar .task.on { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; background: #e0e0e0; }
+  #tray { margin-left: auto; height: 22px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
+          box-shadow: inset -1px -1px #fff, inset 1px 1px grey; }
+  .win { position: absolute; }
+  .win.frozen .title-bar { background: linear-gradient(90deg, grey, #b5b5b5); }
+  .menubar { display: flex; gap: 12px; padding: 2px 6px 3px; }
+  .list { background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; padding: 4px; }
+  .list .row { display: flex; align-items: center; gap: 6px; height: 20px; padding: 0 3px; }
+  .list .row .sz { margin-left: auto; color: #333; }
+    #postL { position: absolute; inset: 0; z-index: 98; }
+  #trails { position: absolute; inset: 0; pointer-events: none; }
+  #trails .win { display: block; }
+  #np { width: 420px; }
+  #np .window-body { margin: 0; }
+  #nptext { height: 230px; background: #fff; margin: 0 2px 2px; padding: 3px 5px; font: 16px/18px "Lucida Console", "Courier New", monospace;
+            white-space: pre-wrap; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  .caret { display: inline-block; width: 1px; height: 16px; background: #000; vertical-align: -3px; }
+  #startmenu { position: absolute; left: 2px; bottom: 26px; display: none; background: silver; padding: 3px 3px 3px 26px; width: 160px;
+               box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff; }
+  #startmenu::before { content: ''; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 21px; background: linear-gradient(0deg, #000080, #1084d0); }
+  .mi { height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 6px; position: relative; }
+  .mi.small { height: 22px; }
+  .mi.hot { background: #000080; color: #fff; }
+  .mi.sub::after { content: '\25B8'; position: absolute; right: 6px; }
+  .submenu { position: absolute; display: none; background: silver; padding: 3px; width: 150px;
+             box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff; }
+  #dt { width: 380px; }
+  #dt .cal { display: grid; grid-template-columns: repeat(7, 22px); gap: 0; background: #fff; padding: 3px; font-size: 11px; text-align: center;
+             box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #dt .cal b { color: #000; }
+  #dt .cal .today { background: #000080; color: #fff; }
+  #year { width: 52px; }
+  #cursor { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; }
+  #cursor > div { position: absolute; left: 0; top: 0; }
+  #glass { position: absolute; inset: 0; pointer-events: none; z-index: 100;
+           background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 2px),
+                       radial-gradient(ellipse at center, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #glow { position: absolute; inset: 0; pointer-events: none; z-index: 101; box-shadow: inset 0 0 40px rgba(0,0,0,.9); border-radius: 14px; }
+  #power { position: absolute; inset: 0; z-index: 102; background: #000; pointer-events: none; }
+  #powerline { position: absolute; left: 0; right: 0; top: 50%; height: 600px; margin-top: -300px; background: #fff; transform: scaleY(0); }
+  #bezel { position: absolute; left: 222px; top: -18px; width: 1476px; height: 1116px; border-radius: 40px;
+           background: radial-gradient(ellipse at 50% 40%, #2a2822 0%, #12110e 70%); }
+  #fade { position: absolute; inset: 0; background: #000; z-index: 300; pointer-events: none; }
+  .win .title-bar.inactive { background: linear-gradient(90deg, grey, #b5b5b5); }
+  #np { width: 320px; z-index: 5; }
+  #nptext { height: 220px; font: 14px/17px "Lucida Console", "Courier New", monospace; overflow: hidden; }
+  /* Run */
+  #run { width: 340px; z-index: 20; }
+  #run .row { display: flex; gap: 12px; padding: 8px 6px 4px; align-items: flex-start; }
+  #run .open { display: flex; align-items: center; gap: 8px; padding: 6px; }
+  #run .open .field { flex: 1; height: 21px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+                       padding: 3px 4px; box-sizing: border-box; white-space: nowrap; }
+  #run .btns { display: flex; justify-content: flex-end; gap: 6px; padding: 4px 6px 6px; }
+  /* old Web Explorer */
+  #ie { width: 600px; z-index: 4; }
+  #ie .window-body, #rb .window-body { margin: 0; }
+  .tb { display: flex; gap: 2px; padding: 2px 4px; border-bottom: 1px solid grey; box-shadow: 0 1px #fff; }
+  .tb .b { display: flex; flex-direction: column; align-items: center; width: 46px; padding: 1px 0; font-size: 11px; color: #000; }
+  .tb .b svg { margin-bottom: 1px; }
+  .tb .b.off { color: grey; }
+  .addr { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-bottom: 1px solid grey; box-shadow: 0 1px #fff; }
+  .addr .field { flex: 1; height: 20px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+                 padding: 3px 4px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+  .addr .field.sel span.u { background: #000080; color: #fff; }
+  .addr .go { padding: 0 8px; }
+  #ie .view { height: 330px; background: #fff; margin: 2px; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+              padding: 18px 22px; box-sizing: border-box; overflow: hidden; font: 12px/16px Verdana, Tahoma, sans-serif; }
+  #ie .err h1 { font: bold 17px Verdana, sans-serif; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  #ie .err hr { border: 0; border-top: 1px solid #c0c0c0; margin: 10px 0; }
+  #ie .err ul { margin: 6px 0; padding-left: 20px; }
+  #ie .err .tls { margin-top: 12px; color: #800; font: 11px Tahoma, sans-serif; }
+  #ie .old { font: 15px/19px "Times New Roman", Times, serif; }
+  #ie .old h2 { font: bold 26px "Times New Roman", serif; margin: 0 0 4px; color: #400080; }
+  #ie .old table { border-collapse: collapse; margin-top: 10px; }
+  #ie .old td { border: 1px solid #888; padding: 4px 8px; }
+  #ie .old a { color: #00e; text-decoration: underline; }
+  #ie .old a.hot { color: #e00; }
+  .status { display: flex; height: 20px; align-items: center; gap: 2px; padding: 0 2px; }
+  .status span { box-shadow: inset -1px -1px #fff, inset 1px 1px grey; padding: 2px 4px; flex: 1; white-space: nowrap; overflow: hidden; }
+  .status span.z { flex: 0 0 110px; }
+  .throb { width: 30px; height: 30px; margin-left: auto; background: #000; display: flex; align-items: center; justify-content: center; }
+  /* download + setup */
+  #dlg { width: 380px; z-index: 22; }
+  #dlg .body { display: flex; gap: 12px; padding: 10px 8px; }
+  #dlg .btns { display: flex; justify-content: center; gap: 8px; padding: 4px 6px 8px; }
+  #prg { width: 380px; z-index: 22; }
+  #prg .body { padding: 10px 10px 4px; line-height: 16px; }
+  .pb { height: 18px; margin: 8px 0; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; padding: 3px; box-sizing: border-box; }
+  .pb .f { height: 100%; background: repeating-linear-gradient(90deg, #000080 0 9px, transparent 9px 11px); }
+  #prg dl { display: grid; grid-template-columns: 110px 1fr; margin: 6px 0; gap: 2px; }
+  #prg dt { margin: 0; } #prg dd { margin: 0; }
+  #prg .btns { display: flex; justify-content: flex-end; gap: 6px; padding: 2px 8px 8px; }
+  #setup { width: 420px; z-index: 23; }
+  #setup .hero { display: flex; height: 224px; }
+  #setup .side { width: 120px; background: linear-gradient(160deg, #1b3f8f, #0c1c46); display: flex; align-items: center; justify-content: center; }
+  #setup .main { flex: 1; padding: 12px; background: #fff; }
+  #setup .main h3 { margin: 0 0 8px; font-size: 13px; }
+  #setup .files { font: 10px Tahoma, sans-serif; color: #444; height: 90px; overflow: hidden; margin-top: 8px; white-space: nowrap; }
+  #setup .btns { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 8px; border-top: 1px solid grey; box-shadow: inset 0 1px #fff; }
+  /* Retro Browser (repainted modern browser), maximized */
+  #rb { left: 0; top: 0; width: 800px; height: 572px; z-index: 3; display: flex; flex-direction: column; }
+  #rb .window-body { flex: 1; display: flex; flex-direction: column; }
+  #rb .tabs { display: flex; align-items: flex-end; gap: 2px; padding: 4px 4px 0; height: 26px; border-bottom: 1px solid #fff; box-shadow: 0 1px grey inset; }
+  #rb .tab { height: 21px; display: flex; align-items: center; gap: 4px; padding: 0 6px; box-sizing: border-box; flex: 0 1 132px; min-width: 0; white-space: nowrap; overflow: hidden;
+             box-shadow: inset -1px 0 #0a0a0a, inset 1px 1px #fff, inset -2px 0 grey; background: silver; }
+  #rb .tab.on { height: 24px; font-weight: bold; }
+  #rb .tab .fav { flex: 0 0 12px; height: 12px; border-radius: 2px; }
+  #rb .tab .ttl { overflow: hidden; text-overflow: ellipsis; }
+  #rb .plus { width: 22px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  #rb .page { position: relative; flex: 1; background: #fff; margin: 2px; overflow: hidden;
+              box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #rb .site { position: absolute; inset: 2px; overflow: hidden; display: none; }
+  #rbm { position: absolute; left: 0; top: 0; width: 800px; height: 572px; z-index: 30; background: #fff; border-radius: 8px; overflow: hidden;
+         font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+  #rbm .mtabs { height: 36px; background: #dee1e6; display: flex; align-items: flex-end; padding: 0 70px 0 10px; gap: 6px; position: relative; }
+  #rbm .mtab { height: 30px; width: 220px; background: #fff; border-radius: 9px 9px 0 0; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: #333; }
+  #rbm .dots { position: absolute; right: 12px; top: 12px; display: flex; gap: 14px; color: #555; font-size: 14px; }
+  #rbm .mbar { height: 40px; display: flex; align-items: center; padding: 0 12px; gap: 10px; border-bottom: 1px solid #e3e3e3; }
+  #rbm .pill { flex: 1; height: 28px; border-radius: 14px; background: #f1f3f4; color: #666; font-size: 13px; display: flex; align-items: center; padding: 0 14px; }
+  #rbm .ntp { display: flex; flex-direction: column; align-items: center; padding-top: 110px; gap: 26px; }
+  #rbm .ntp .big { width: 480px; height: 44px; border-radius: 22px; box-shadow: 0 1px 6px rgba(32,33,36,.28); display: flex; align-items: center; padding: 0 20px; color: #888; font-size: 15px; }
+  #rbm .ntp .sc { display: flex; gap: 26px; }
+  #rbm .ntp .sc i { width: 48px; height: 48px; border-radius: 50%; background: #f1f3f4; display: block; }
+  #rbline { position: absolute; left: 0; width: 800px; height: 3px; z-index: 31; background: #9ef; box-shadow: 0 0 14px 6px rgba(140,230,255,.8); display: none; }
+  /* sites */
+  .gog { font-family: Arial, sans-serif; }
+  .gog .home { display: flex; flex-direction: column; align-items: center; padding-top: 70px; }
+  .logo { font: 400 60px/1 "Times New Roman", Georgia, serif; letter-spacing: -1px; display: flex; align-items: center; }
+  .logo .o { display: inline-block; width: 38px; height: 38px; border-radius: 50%; border: 7px solid; box-sizing: border-box; margin: 0 1px; position: relative; top: 7px; background: #e9f7ff; }
+  .gog .q { width: 420px; margin-top: 20px; position: relative; }
+  .gog .field { height: 24px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+                padding: 4px 6px; box-sizing: border-box; font: 14px Arial, sans-serif; white-space: nowrap; }
+  .gog .btns { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+  .gog .sugg { position: absolute; left: 0; right: 0; top: 24px; background: #fff; border: 1px solid #000; font: 14px Arial, sans-serif; display: none; }
+  .gog .sugg div { padding: 3px 6px; } .gog .sugg div.hot { background: #000080; color: #fff; }
+  .gog .sugg b { font-weight: 700; }
+  .gog .res { display: none; padding: 8px 20px; }
+  .gog .res .top { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #c0c0c0; padding-bottom: 8px; }
+  .gog .res .top .logo { font-size: 30px; } .gog .res .top .logo .o { width: 20px; height: 20px; border-width: 4px; top: 3px; }
+  .gog .res .stat { font-size: 11px; color: #666; margin: 6px 0 8px; }
+  .gog .r { margin-bottom: 11px; font-size: 13px; line-height: 16px; }
+  .gog .r a { color: #1a0dab; text-decoration: underline; font-size: 15px; }
+  .gog .r .u { color: #006621; font-size: 12px; }
+  .chat { font-family: -apple-system, Helvetica, Arial, sans-serif; display: flex; height: 100%; }
+  .chat .side { width: 150px; background: #f0f0f0; border-right: 1px solid #c0c0c0; padding: 8px; font-size: 12px; box-sizing: border-box; }
+  .chat .side .nb { padding: 5px 6px; margin-bottom: 8px; }
+  .chat .side .h { color: #666; font-size: 11px; margin: 8px 0 4px; }
+  .chat .main { flex: 1; display: flex; flex-direction: column; }
+  .chat .hd { padding: 8px 14px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #ddd; }
+  .chat .log { flex: 1; padding: 14px 40px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; font-size: 14px; line-height: 20px; }
+  .chat .me { align-self: flex-end; background: #e8e8e8; padding: 7px 12px; max-width: 70%; font-family: "Lucida Console", monospace; font-size: 13px; }
+  .chat .ai { align-self: flex-start; max-width: 86%; }
+  .chat .inp { margin: 8px 40px 14px; display: flex; gap: 6px; }
+  .chat .inp .field { flex: 1; height: 30px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+                      padding: 7px 8px; box-sizing: border-box; font: 13px "Lucida Console", monospace; white-space: nowrap; overflow: hidden; color: #000; }
+  .chat .inp .field.ph { color: #888; font-family: Arial, sans-serif; }
+  .gm .hd { background: linear-gradient(90deg, #4c6fff, #b04cff); color: #fff; }
+  .gm .ai b { background: linear-gradient(90deg, #4c6fff, #b04cff); -webkit-background-clip: text; color: transparent; }
+  .forum { font: 13px Verdana, sans-serif; background: #e8e8f4; height: 100%; }
+  .forum .ban { background: #2a2a5a; color: #fff; padding: 10px 16px; font: bold 18px Georgia, serif; }
+  .forum .box { margin: 18px auto; width: 420px; background: #fff; border: 1px solid #99a; padding: 14px 18px; }
+  .forum .box h4 { margin: 0 0 10px; font-size: 14px; }
+  .forum .f { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .forum .f label { width: 80px; }
+  .forum .f .field { flex: 1; height: 20px; background: #fff; box-shadow: inset 1px 1px grey, inset -1px -1px #fff; }
+  .hc { width: 300px; height: 74px; border: 1px solid #d3d3d3; background: #f9f9f9; border-radius: 3px; display: flex; align-items: center; padding: 0 12px; gap: 12px;
+        box-shadow: 0 0 4px rgba(0,0,0,.08); font: 14px Roboto, Arial, sans-serif; margin-top: 10px; }
+  .hc .cb { width: 26px; height: 26px; border: 2px solid #c1c1c1; border-radius: 2px; background: #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .hc .cb.spin { border: 4px solid #4a90e2; border-right-color: transparent; border-radius: 50%; }
+  .hc .brand { margin-left: auto; text-align: center; font-size: 9px; color: #555; line-height: 11px; }
+  .grid4 { position: absolute; left: 50%; top: 10px; width: 400px; margin-left: -200px; background: #fff; border: 1px solid #ccc; box-shadow: 0 2px 10px rgba(0,0,0,.35); display: none; z-index: 2; font-family: Roboto, Arial, sans-serif; }
+  .grid4 .hd { background: #4a90e2; color: #fff; padding: 14px 16px; font-size: 14px; }
+  .grid4 .hd b { display: block; font-size: 24px; margin-top: 4px; }
+  .grid4 .cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 6px; }
+  .grid4 .cell { height: 88px; background-size: 400% 400%; position: relative; transition: none; }
+  .grid4 .cell.on { transform: scale(.82); }
+  .grid4 .cell.on::after { content: ''; position: absolute; left: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: #4a90e2;
+                           box-shadow: 0 0 0 2px #fff; }
+  .grid4 .ft { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-top: 1px solid #ddd; }
+  .grid4 .ft .err { color: #d00; font-size: 13px; }
+  .grid4 .ft .v { background: #4a90e2; color: #fff; padding: 9px 18px; font-weight: 700; font-size: 13px; }
+  .vt { font-family: Arial, sans-serif; background: #f9f9f9; height: 100%; }
+  .vt .bar { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #fff; border-bottom: 1px solid #ddd; }
+  .vt .vlogo { font: bold 18px Arial; display: flex; align-items: center; gap: 4px; }
+  .vt .vlogo i { width: 26px; height: 18px; background: #ff5a1f; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; }
+  .vt .vlogo i::after { content: ''; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .vt .wrap { display: flex; gap: 12px; padding: 10px 14px; }
+  .vt video { width: 560px; height: 315px; background: #000; display: block; object-fit: cover; }
+  .vt .scrub { height: 4px; background: #ccc; position: relative; } .vt .scrub i { position: absolute; left: 0; top: 0; bottom: 0; background: #ff5a1f; }
+  .vt h2 { font-size: 17px; margin: 8px 0 4px; } .vt .meta { font-size: 12px; color: #555; }
+  .vt .rel { flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 11px; }
+  .vt .rel div { display: flex; gap: 6px; } .vt .rel i { width: 76px; height: 44px; background: #ccc; flex: 0 0 76px; }
+  .lol { font-family: Arial, sans-serif; background: #eef0f3; height: 100%; }
+  .lol .bar { background: #222; color: #fff; padding: 8px 14px; font: 900 20px Impact, Arial Black, sans-serif; letter-spacing: 1px; }
+  .lol .post { width: 380px; margin: 10px auto; background: #fff; border: 1px solid #ccc; padding: 10px; }
+  .lol .post h3 { margin: 0 0 8px; font-size: 16px; }
+  .lol .img { position: relative; width: 380px; height: 300px; background: center/cover; }
+  .lol .cap { position: absolute; left: 0; right: 0; text-align: center; font: 22px/24px Impact, "Arial Black", sans-serif; color: #fff;
+              -webkit-text-stroke: 1.2px #000; text-transform: uppercase; padding: 0 6px; }
+  .lol .ft { display: flex; gap: 16px; font-size: 12px; color: #555; margin-top: 8px; }
+  .fl { font-family: -apple-system, Helvetica, Arial, sans-serif; background: #fff; height: 100%; }
+  .fl .bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #eee; font: 800 20px Helvetica, Arial; color: #1d9b8a; }
+  .fl .card { width: 460px; margin: 10px auto; border: 1px solid #e6e6e6; padding: 12px 14px; }
+  .fl .who { display: flex; gap: 8px; align-items: center; font-size: 14px; } .fl .who i { width: 34px; height: 34px; border-radius: 50%; background: #f5b04a; }
+  .fl .who span { color: #777; }
+  .fl .txt { font-size: 15px; margin: 8px 0; }
+  .fl .ph { width: 100%; height: 190px; background: center/cover; border-radius: 10px; }
+  .fl .acts { display: flex; gap: 40px; color: #777; font-size: 12px; margin: 8px 0; }
+  .fl .reply { display: flex; gap: 8px; border-top: 1px solid #eee; padding-top: 8px; align-items: flex-start; }
+  .fl .reply .field { flex: 1; min-height: 36px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+                      padding: 6px 8px; box-sizing: border-box; font: 13px "Lucida Console", monospace; white-space: pre-wrap; }
+  .fl .reply .post { background: #1d9b8a; color: #fff; padding: 8px 14px; font-weight: 700; font-size: 13px; border-radius: 16px; }
+  .fl .mine { margin-top: 8px; display: none; font: 13px "Lucida Console", monospace; background: #f6f6f6; padding: 8px; }
+  .modal { position: absolute; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 3; }
+  .modal .w { width: 340px; background: #fff; padding: 22px; text-align: center; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+  .modal .w h2 { color: #c4122f; margin: 0 0 8px; font-size: 20px; } .modal .w p { font-size: 13px; color: #444; margin: 0; }
+  .ol { background: #fbf6ec; height: 100%; display: flex; flex-direction: column; align-items: center; font-family: Georgia, "Times New Roman", serif; }
+  .ol .orb { width: 56px; height: 56px; border-radius: 50%; margin-top: 12px; background: radial-gradient(circle at 35% 30%, #c9d27a, #7d8b3a 55%, #4e5a1f);
+             box-shadow: 0 0 22px rgba(125,139,58,.5); }
+  .ol .nm { font-size: 15px; color: #4e5a1f; margin: 4px 0 6px; letter-spacing: 2px; }
+  .ol .log { width: 600px; flex: 1; display: flex; flex-direction: column; gap: 10px; overflow: hidden; justify-content: flex-end; padding-bottom: 6px; }
+  .ol .me { align-self: flex-end; background: #e9e2d2; padding: 8px 12px; border-radius: 12px; max-width: 70%; font: 13px "Lucida Console", monospace; }
+  .ol .her { align-self: flex-start; background: #fff; padding: 9px 13px; border-radius: 12px; max-width: 78%; font-size: 15px; line-height: 20px; color: #2a2a1a;
+             box-shadow: 0 1px 3px rgba(80,70,40,.15); }
+  .ol .typing { align-self: flex-start; color: #7d8b3a; font-size: 22px; letter-spacing: 3px; display: none; }
+  .ol .inp { width: 600px; margin: 6px 0 12px; display: flex; gap: 8px; }
+  .ol .inp .field { flex: 1; height: 34px; background: #fff; border: 1px solid #d8cfb8; border-radius: 17px; padding: 9px 14px; box-sizing: border-box;
+                    font: 13px "Lucida Console", monospace; white-space: nowrap; overflow: hidden; }
+  .ol .inp .send { width: 34px; height: 34px; border-radius: 50%; background: #7d8b3a; }
+  #pipes { position: absolute; left: 0; top: 0; width: 800px; height: 600px; z-index: 60; display: none; background: #000; }
+
+  /* ---- act 2b ---- */
+  #rb .site img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: none; }
+  #taskbar .task { width: 104px; }
+  #np { left: 440px; top: 20px; width: 350px; }
+  #np #nptext { height: 300px; }
+  #pm { left: 16px; top: 250px; width: 420px; z-index: 7; }
+  #pm .window-body { margin: 0; }
+  #pmtext { height: 200px; background: #fff; margin: 0 2px 2px; padding: 3px 5px; font: 13px/16px "Lucida Console", "Courier New", monospace; white-space: pre-wrap; overflow: hidden;
+            box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  /* BeatBox 98 */
+  #bb { left: 520px; top: 380px; width: 270px; z-index: 8; }
+  #bb .window-body { margin: 3px; }
+  #bb .lcd { background: #031a03; color: #3cff3c; font: 12px/14px "Lucida Console", monospace; height: 64px; padding: 4px 6px; position: relative; overflow: hidden;
+             box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #bb .mq { white-space: nowrap; position: absolute; top: 4px; left: 0; }
+  #bb .tm { position: absolute; left: 6px; top: 22px; font: bold 20px/22px "Lucida Console", monospace; }
+  #bb .viz { position: absolute; right: 6px; bottom: 4px; width: 132px; height: 40px; display: flex; align-items: flex-end; gap: 2px; }
+  #bb .viz i { flex: 1; background: linear-gradient(0deg, #3cff3c, #e8ff3c 70%, #ff5a3c); }
+  #bb .ctl { display: flex; gap: 3px; margin-top: 4px; }
+  #bb .ctl button { min-width: 0; width: 34px; height: 20px; padding: 0; font: bold 10px Arial; }
+  #bb .ctl button.dn { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; }
+  #bb .seek { height: 8px; margin-top: 4px; box-shadow: inset -1px -1px #fff, inset 1px 1px grey; position: relative; }
+  #bb .seek i { position: absolute; top: -2px; width: 10px; height: 12px; background: silver; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff; }
+  /* Paint */
+  #paint { left: 60px; top: 40px; width: 560px; z-index: 9; }
+  #paint .window-body { margin: 0; display: flex; flex-direction: column; }
+  #paint .wk { display: flex; height: 330px; }
+  #paint .tools { width: 52px; display: grid; grid-template-columns: 24px 24px; gap: 1px; align-content: start; padding: 3px 2px; }
+  #paint .tools i { height: 22px; background: silver; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff; font: 11px Arial; display: flex; align-items: center; justify-content: center; font-style: normal; }
+  #paint .tools i.on { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a; background: #e8e8e8; }
+  #paint .cv { flex: 1; background: #808080; padding: 6px; overflow: hidden; position: relative; }
+  #paint .sheet { background: #fff; position: absolute; left: 6px; top: 6px; }
+  #paint .pal { display: flex; gap: 2px; padding: 3px 4px; align-items: center; }
+  #paint .pal i { width: 14px; height: 12px; box-shadow: inset -1px -1px #fff, inset 1px 1px grey; }
+  #pix { position: absolute; left: 20px; top: 20px; display: grid; grid-template-columns: repeat(12, 18px); grid-auto-rows: 18px; }
+  #pix b { display: block; }
+  #ugly { position: absolute; left: 10px; top: 10px; width: 440px; height: 140px; background: #ffff00; border: 6px dashed #ff00ff; box-sizing: border-box;
+          font: bold 26px/30px "Comic Sans MS", cursive; color: #ff0000; text-align: center; padding-top: 14px; }
+  #ugly small { display: block; font: 15px "Comic Sans MS"; color: #0000ff; margin-top: 6px; }
+  /* banners over our sites */
+  .bn { position: absolute; display: none; z-index: 2; box-sizing: border-box; }
+  #bn1 { left: 46%; top: 22%; width: 46%; height: 34%; background: #ffff00; border: 5px dashed #ff00ff; font: bold 22px/26px "Comic Sans MS", cursive; color: #f00; text-align: center; padding-top: 12px;
+         box-shadow: 6px 6px 0 #000; }
+  #bn1 small { display: block; font: 13px "Comic Sans MS"; color: #00f; margin-top: 4px; }
+  #bn2 { right: 2%; top: 14%; width: 24%; height: 60%; background: #000; border: 3px solid #39ff14; color: #39ff14; font: bold 16px/20px "Lucida Console", monospace; text-align: center; padding: 18px 10px; }
+  #bn2 .pl { margin-top: 18px; background: #39ff14; color: #000; padding: 6px; }
+  #bn3 { left: 0; right: 0; top: 0; height: 2.9%; background: #1b1b1b; color: #c6ff3c; font: bold 9px/14px Arial, sans-serif; display: none; align-items: center; justify-content: center; gap: 8px; letter-spacing: .5px; }
+  #bn3 b { background: #c6ff3c; color: #111; padding: 0 5px; }
+  /* upload */
+  #up { left: 210px; top: 190px; width: 380px; z-index: 20; }
+  /* analytics.exe */
+  #an { left: 470px; top: 26px; width: 320px; z-index: 18; }
+  #an .window-body { margin: 3px; }
+  #an .big { background: #000; color: #3cff3c; font: bold 34px/40px "Lucida Console", monospace; text-align: right; padding: 4px 10px;
+             box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #an .lbl2 { display: flex; justify-content: space-between; margin: 4px 2px; }
+  #an svg { display: block; background: #000; width: 100%; height: 90px; }
+  #an .src { font: 11px Tahoma, sans-serif; margin: 4px 2px 0; line-height: 14px; }
+  #an .src b { display: inline-block; width: 92px; font-weight: normal; }
+  /* System Monitor */
+  #sm { left: 230px; top: 150px; width: 380px; z-index: 19; }
+  #sm .window-body { margin: 0; }
+  #sm .tbx { display: flex; gap: 2px; padding: 3px 4px; border-bottom: 1px solid grey; }
+  #sm .tbx i { width: 22px; height: 20px; background: silver; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff; }
+  #sm .ch { margin: 4px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; padding: 3px; }
+  #sm .ch .h { font: 11px Tahoma; display: flex; justify-content: space-between; padding: 0 2px 2px; }
+  #sm svg { display: block; width: 100%; height: 80px; background: #fff; }
+  .win.hang .title-bar { background: linear-gradient(90deg, grey, #b5b5b5); }
+  #paint .sheet .wipe { position: absolute; inset: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="bezel"></div>
+    <div id="crt">
+      <div id="desk">
+        <img id="wall" src="../../gen/wall_teen_danny.png">
+        <div id="icons"></div>
+
+        <div id="rb" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="rbT">Retro Browser</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Restore"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="tabs" id="tabs"><div class="tab on" id="tab0"><i class="fav" style="background:#1d9b8a"></i><span class="ttl" id="tabT">Olive</span></div><div class="plus" id="plus">+</div></div>
+            <div class="addr"><button class="go" style="min-width:24px">&lt;</button><button class="go" style="min-width:24px">&gt;</button><button class="go" style="min-width:24px">R</button>
+              <div class="field" id="rbAddr"><span class="u" id="f-rb"></span></div></div>
+            <div class="page" id="page"><div class="site" id="shots" style="display:block;background:#fff">
+              <div id="olive" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:40px;font:14px/20px -apple-system,Helvetica,Arial,sans-serif;color:#333">
+                <div style="width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8f0d8,#1d9b8a 70%)"></div><div style="margin:8px 0 18px;letter-spacing:3px;color:#1d9b8a;font-weight:600">OLIVE</div>
+                <div style="width:520px;display:flex;flex-direction:column;gap:8px">
+                  <div style="align-self:flex-end;background:#1d9b8a;color:#fff;border-radius:14px;padding:6px 12px">A GAME</div>
+                  <div style="background:#eee;border-radius:14px;padding:6px 12px;align-self:flex-start">A game. People LOVE free games.</div></div></div>
+              <div class="bn" id="bn1">PLAY FREE!!!<br>WHO'S THE BOT?<small>(NOT MADE BY A ROBOT)</small></div>
+              <div class="bn" id="bn2">WHO'S<br>THE<br>BOT?<div style="font-size:11px;margin-top:14px">5 HUMANS<br>1 AI</div><div class="pl">PLAY</div></div>
+              <div class="bn" id="bn3">WHO'S THE BOT? &nbsp;5 humans. 1 AI. Can you tell? <b>PLAY FREE</b></div>
+            </div></div>
+            <div class="status"><span id="rbStatus">Done</span></div>
+          </div>
+        </div>
+
+        <div id="np" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="npT">game.js - Notepad</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+          <div class="window-body"><div id="nptext"><div id="npin"><span id="f-np"></span><span class="caret" id="npCaret"></span></div></div></div>
+        </div>
+
+        <div id="pm" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="pmT">postmortem.log - Notepad</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+          <div class="window-body"><div id="pmtext"><div id="pmin"><span id="f-pm"></span><span class="caret" id="pmCaret"></span></div></div></div>
+        </div>
+
+        <div id="bb" class="win window">
+          <div class="title-bar"><div class="title-bar-text">BeatBox 98</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="lcd"><div class="mq" id="bbMq"></div><div class="tm" id="bbTm">00:00</div><div class="viz" id="bbViz"></div></div>
+            <div class="seek"><i id="bbSeek"></i></div>
+            <div class="ctl"><button>|&lt;</button><button id="bbPlay">&#9654;</button><button>II</button><button id="bbStop">&#9632;</button><button>&gt;|</button><span style="margin-left:auto;align-self:center">128 kbps</span></div>
+          </div>
+        </div>
+
+        <div id="paint" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="paintT">untitled - Paint</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Colors</span><span>Help</span></div>
+            <div class="wk"><div class="tools" id="tools"></div>
+              <div class="cv"><div class="sheet" id="sheet" style="width:300px;height:260px"><div id="pix"></div><div id="ugly">PLAY FREE!!!<br>WHO'S THE BOT?<small>(NOT MADE BY A ROBOT)</small><div class="wipe" id="uglyWipe"></div></div></div></div></div>
+            <div class="pal" id="pal"></div>
+          </div>
+        </div>
+
+        <div id="up" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="upT">Upload to server...</div><div class="title-bar-controls"><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div style="padding:10px 10px 4px;line-height:16px"><div id="upHead">Uploading:</div><div>C:\GAME\*.* &rarr; simposter.ai</div>
+              <div class="pb"><div class="f" id="upFill"></div></div>
+              <div id="upFile" style="font:11px Tahoma;color:#333;white-space:nowrap;overflow:hidden">game.js</div></div>
+            <div style="display:flex;justify-content:flex-end;gap:6px;padding:2px 8px 8px"><button id="upBtn">Cancel</button></div>
+          </div>
+        </div>
+
+        <div id="an" class="win window">
+          <div class="title-bar"><div class="title-bar-text">analytics.exe</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="lbl2"><span>VISITORS</span><span id="anDay">DAY 1</span></div>
+            <div class="big" id="anN">0</div>
+            <svg viewBox="0 0 300 90" preserveAspectRatio="none" style="margin-top:4px"><polyline id="anLine" fill="none" stroke="#3cff3c" stroke-width="2"></polyline></svg>
+            <div class="src" id="anSrc"></div>
+          </div>
+        </div>
+
+        <div id="sm" class="win window">
+          <div class="title-bar"><div class="title-bar-text" id="smT">System Monitor</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
+            <div class="tbx"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ch"><div class="h"><span>Kernel: Processor Usage (%)</span><b id="smCpu">100</b></div><svg viewBox="0 0 300 80" preserveAspectRatio="none"><polyline id="smL1" fill="none" stroke="#c00" stroke-width="1.5"></polyline></svg></div>
+            <div class="ch"><div class="h"><span>Memory Manager: Allocated memory</span><b id="smMem">127.6 MB</b></div><svg viewBox="0 0 300 80" preserveAspectRatio="none"><polyline id="smL2" fill="none" stroke="#00a" stroke-width="1.5"></polyline></svg></div>
+            <div class="status"><span>Pentium(r) III 866 MHz &middot; 128 MB RAM</span><span class="z" id="smSt">Refresh: 1 s</span></div>
+          </div>
+        </div>
+
+        <div id="taskbar">
+          <button id="startbtn"><span id="startico"></span>Start</button>
+          <button class="task" id="taskRb"></button>
+          <button class="task" id="taskNp"></button>
+          <button class="task" id="taskBb"></button>
+          <button class="task" id="taskPaint"></button>
+          <button class="task" id="taskAn"></button>
+          <button class="task" id="taskSm"></button>
+          <div id="tray"><span id="spk"></span><span id="clock">12:00 AM</span></div>
+        </div>
+        <div id="cursor"><div id="cArrow"></div><div id="cWait"></div></div>
+      </div>
+      <div id="glass"></div><div id="glow"></div>
+    </div>
+  </div>
+  <div id="fade"></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/pixel.js"></script>
+<script src="act2b.js"></script>
+</body>
+</html>

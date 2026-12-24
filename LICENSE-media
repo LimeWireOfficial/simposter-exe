@@ -1,0 +1,22 @@
+SIMPOSTER.EXE - film, screenplay and media
+
+Copyright (c) 2026 LimeWire
+
+The following are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ :
+
+  - the film SIMPOSTER.EXE and every media pack listed in assets.json
+    (generated stills, clips, voices, sound effects, music, renders);
+  - the treatment, screenplay and production notes in docs/;
+  - the prompts in cast/ and gen/.
+
+Attribution: "SIMPOSTER.EXE by LimeWire (github.com/LimeWireOfficial/simposter-exe), CC BY 4.0".
+
+Code (everything else, including tools/, scenes/ and scripts/) is under the MIT License in LICENSE.
+
+Not covered by either license:
+  - the LimeWire and simposter.ai names and logos and the X name are trademarks of their owners;
+    they appear in the film for identification and may not be used to imply endorsement;
+  - third-party fonts and the 98.css package keep their own licenses (see package.json).
+All other brands in the film are fictional parodies. All characters are fictional and
+AI-generated; any resemblance to real persons is coincidental.

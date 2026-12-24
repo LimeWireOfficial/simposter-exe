@@ -1,0 +1,347 @@
+{
+ "duration": 59.67190407941822,
+ "from": 0,
+ "to": 59.67190407941822,
+ "cues": [
+  {
+   "at": 0,
+   "src": "audio/sfx/room.wav",
+   "gain": -35,
+   "loop": true,
+   "dur": 47.17190407941822,
+   "fade": 0.12
+  },
+  {
+   "at": 0,
+   "src": "audio/sfx/fan.wav",
+   "gain": -36,
+   "loop": true,
+   "dur": 47.52190407941822,
+   "fade": 0.35
+  },
+  {
+   "at": 0,
+   "src": "audio/sfx/drone.wav",
+   "gain": -30,
+   "loop": true,
+   "dur": 47.17190407941822,
+   "fadein": 1.5,
+   "fade": 0.1
+  },
+  {
+   "at": 6.999999999999999,
+   "src": "audio/vo/climax/ai_warm.wav",
+   "gain": -1,
+   "vo": true
+  },
+  {
+   "at": 13.200000000000001,
+   "src": "gen/climax/v12.mp4",
+   "gain": -15,
+   "dur": 8.2,
+   "mute": [
+    [
+     5.85,
+     7.9
+    ]
+   ],
+   "filter": "highpass=f=140,lowpass=f=7200",
+   "fade": 0.2
+  },
+  {
+   "at": 21.4,
+   "src": "gen/climax/v13a.mp4",
+   "gain": -12,
+   "dur": 2.6,
+   "filter": "highpass=f=140,lowpass=f=7200"
+  },
+  {
+   "at": 24,
+   "src": "gen/climax/v13b.mp4",
+   "gain": -12,
+   "dur": 4.67,
+   "filter": "highpass=f=140,lowpass=f=7200",
+   "fade": 0.15
+  },
+  {
+   "at": 46.17190407941822,
+   "src": "gen/climax/v15.mp4",
+   "gain": -12,
+   "dur": 1,
+   "filter": "highpass=f=140,lowpass=f=7200"
+  },
+  {
+   "at": 15.700000000000001,
+   "src": "audio/vo/climax/tasha.mp3",
+   "gain": 11,
+   "vo": true,
+   "filter": "highpass=f=220,lowpass=f=2300,aecho=0.8:0.5:35:0.22"
+  },
+  {
+   "at": 19.200000000000003,
+   "src": "audio/vo/climax/danny_onit.mp3",
+   "gain": -2,
+   "vo": true,
+   "filter": "highpass=f=140,lowpass=f=7200"
+  },
+  {
+   "at": 30.56190407941821,
+   "src": "audio/vo/climax/fred_please.wav",
+   "gain": -1,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 36.17190407941821,
+   "src": "audio/vo/climax/danny14.mp3",
+   "gain": -3,
+   "vo": true,
+   "filter": "highpass=f=140,lowpass=f=7200"
+  },
+  {
+   "at": 47.151904079418216,
+   "src": "audio/sfx/gen/climax/crt_off2.mp3",
+   "gain": 4
+  },
+  {
+   "at": 49.671904079418226,
+   "src": "audio/sfx/gen/climax/grid_off2.mp3",
+   "gain": -19,
+   "fade": 0.4,
+   "dur": 1
+  },
+  {
+   "at": 53.67190407941822,
+   "src": "audio/sfx/gen/climax/santa_hiss1.mp3",
+   "gain": -27,
+   "fadein": 1.2,
+   "fade": 1.6,
+   "dur": 6
+  },
+  {
+   "at": 5.199999999999999,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 4.6,
+   "rate": 0.7
+  },
+  {
+   "at": 8.2,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 1.3,
+   "rate": 0.75
+  },
+  {
+   "at": 9.299999999999999,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 2.4,
+   "rate": 0.8
+  },
+  {
+   "at": 9.6,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 2.7,
+   "rate": 0.82
+  },
+  {
+   "at": 10.899999999999999,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 4,
+   "rate": 0.85
+  },
+  {
+   "at": 12,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 5.1,
+   "rate": 0.9
+  },
+  {
+   "at": 12.8,
+   "src": "audio/sfx/msg.wav",
+   "gain": -26
+  },
+  {
+   "at": 21.700000000000003,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "d": 0.05,
+   "rate": 1.05
+  },
+  {
+   "at": 21.05,
+   "src": "audio/sfx/riser.wav",
+   "gain": -29,
+   "d": -0.6
+  },
+  {
+   "at": 23.130000000000003,
+   "src": "audio/sfx/whoosh.wav",
+   "gain": -27,
+   "d": -0.05
+  },
+  {
+   "at": 35.92190407941821,
+   "src": "audio/sfx/click.wav",
+   "gain": -24
+  },
+  {
+   "at": 23.080000000000002,
+   "src": "audio/sfx/click.wav",
+   "gain": -21
+  },
+  {
+   "at": 35.82190407941821,
+   "src": "audio/sfx/click.wav",
+   "gain": -21
+  },
+  {
+   "at": 28.985614184643048,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.087558921710933,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.165671735037556,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.2758086576098,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.389006292473873,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.614008174319768,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.750890074366676,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 29.915857235733995,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 30.081421544608048,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 30.211904079418208,
+   "src": "audio/sfx/tick.wav",
+   "gain": -27,
+   "rate": 0.7
+  },
+  {
+   "at": 42.968463614996026,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 43.13035860043762,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 43.32791716055866,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 43.50503867111905,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 43.67875083216656,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 43.782271824850156,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 43.926914347149754,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 44.5473868780833,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 44.708148394211435,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 44.80702689907353,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 44.959114838386746,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 45.05253696905539,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 45.16799206973582,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  },
+  {
+   "at": 45.272434115284945,
+   "src": "audio/sfx/tick.wav",
+   "gain": -31,
+   "rate": 0.7
+  }
+ ]
+}

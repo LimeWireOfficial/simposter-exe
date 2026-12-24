@@ -1,0 +1,26 @@
+node_modules/
+__pycache__/
+.DS_Store
+*.log
+.env
+.env.*
+
+# media packs (scripts/fetch-assets.sh downloads them)
+/audio/
+/ref/
+/renders/*.mp4
+/renders/*.wav
+/renders/stills/
+/prank/
+/gen/**/*.mp4
+/gen/**/*.png
+/gen/**/*.jpg
+/gen/**/*.webp
+/gen/**/*.wav
+/gen/**/*.mp3
+/cast/**/*.png
+/cast/**/*.jpg
+/cast/**/*.webp
+/film/
+/.assets/
+costs.local.csv

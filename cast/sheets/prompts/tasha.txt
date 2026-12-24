@@ -1,0 +1,9 @@
+Create a photorealistic two-view facial reference sheet of the same 36-year-old African-American woman from the uploaded portrait. Use the uploaded image as the primary identity reference and match her facial proportions closely: shoulder-length natural curly hair pulled back with a scrunchie, warm sharp eyes, deep brown skin, small gold hoop earrings. Preserve her exact face shape, jawline, nose and lips — do not idealize them. In the profile view keep the hair tied exactly as in the front view so the ear, cheek, jawline and neck are clearly visible.
+Clothing: mustard knit cardigan over a plain white t-shirt.
+
+Left panel: straight-on front view, head level, face centered, looking directly into the camera, neutral relaxed expression.
+Right panel: true 90-degree side profile, nose pointing toward the right edge, shoulders also turned to the right, only one eye visible, gaze straight ahead.
+
+Frame both from the top of the head to mid-chest. Match head size, eye level, camera height and soft even studio lighting across both views. Plain white background, wide horizontal layout, equal panel widths, clean space between the portraits. True-to-life skin texture with pores and small imperfections, sharp focus, 85mm lens, ordinary real person, not a model.
+
+No third view, no three-quarter angle, no head tilt, no text, no logos, no patches, no badges, no prints on clothing, no watermark.

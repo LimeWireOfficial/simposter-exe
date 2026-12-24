@@ -1,0 +1,53 @@
+{
+ "duration": 15,
+ "from": 0,
+ "to": 15,
+ "cues": [
+  {
+   "at": 0,
+   "src": "audio/sfx/room.wav",
+   "gain": -31,
+   "loop": true,
+   "dur": 15,
+   "fadein": 1.2,
+   "fade": 0.8
+  },
+  {
+   "at": 0,
+   "src": "audio/sfx/fan.wav",
+   "gain": -23,
+   "loop": true,
+   "dur": 15,
+   "fadein": 1.2,
+   "fade": 0.8,
+   "filter": "lowpass=f=900",
+   "rate": 0.8
+  },
+  {
+   "at": 0,
+   "src": "audio/sfx/gen/climax/santa_hiss2.mp3",
+   "gain": -32,
+   "loop": true,
+   "dur": 15,
+   "fadein": 1.5,
+   "fade": 0.8
+  },
+  {
+   "at": 2.4,
+   "src": "audio/sfx/cloth.wav",
+   "gain": -30
+  },
+  {
+   "at": 6.1,
+   "src": "audio/sfx/cloth.wav",
+   "gain": -32,
+   "rate": 0.85
+  },
+  {
+   "at": 9.2,
+   "src": "audio/sfx/degauss.wav",
+   "gain": -34,
+   "rate": 0.6
+  }
+ ]
+}

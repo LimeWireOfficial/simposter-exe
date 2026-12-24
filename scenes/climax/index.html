@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/98.css/dist/98.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #050505; overflow: hidden; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #crt { position: absolute; left: 240px; top: 0; width: 800px; height: 600px; transform: scale(1.8); transform-origin: 0 0;
+         border-radius: 14px; overflow: hidden; background: #000; }
+  #desk { position: absolute; inset: 0; background: #008080; font-family: "Pixelated MS Sans Serif", Arial; font-size: 11px; }
+  #wall { position: absolute; left: 0; top: 0; width: 800px; height: 572px; object-fit: fill; }
+  .icon { position: absolute; width: 74px; text-align: center; color: #fff; }
+  .icon .img { height: 32px; display: flex; justify-content: center; }
+  .icon .lbl { margin-top: 3px; padding: 0 2px; display: inline-block; text-shadow: 1px 1px 0 #000; line-height: 13px; }
+  #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: silver;
+             box-shadow: inset 0 1px #dfdfdf, inset 0 2px #fff; display: flex; align-items: center; gap: 3px; padding: 0 2px; box-sizing: border-box; }
+  #taskbar button { min-width: 0; height: 22px; padding: 0 6px; display: flex; align-items: center; gap: 4px; font-weight: bold; }
+  #taskbar .task { font-weight: normal; width: 128px; justify-content: flex-start; overflow: hidden; white-space: nowrap; }
+  #taskbar .task.on { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; background: #e0e0e0; }
+  #tray { margin-left: auto; height: 22px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
+          box-shadow: inset -1px -1px #fff, inset 1px 1px grey; }
+  .win { position: absolute; display: none; }
+  .win .title-bar.inactive { background: linear-gradient(90deg, grey, #b5b5b5); }
+  .menubar { display: flex; gap: 12px; padding: 2px 6px 3px; }
+  .sunk { background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #cursor { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; }
+  #cursor > div { position: absolute; left: 0; top: 0; }
+  #glass { position: absolute; inset: 0; pointer-events: none; z-index: 100;
+           background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 2px),
+                       radial-gradient(ellipse at center, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #glow { position: absolute; inset: 0; pointer-events: none; z-index: 101; box-shadow: inset 0 0 40px rgba(0,0,0,.9); border-radius: 14px; }
+  #bezel { position: absolute; left: 222px; top: -18px; width: 1476px; height: 1116px; border-radius: 40px;
+           background: radial-gradient(ellipse at 50% 40%, #2a2822 0%, #12110e 70%); }
+  #fade { position: absolute; inset: 0; background: #000; z-index: 300; pointer-events: none; }
+  #tip { position: absolute; right: 4px; bottom: 30px; background: #ffffe1; color: #000; border: 1px solid #000; padding: 2px 5px; font: 11px "Pixelated MS Sans Serif", Arial; z-index: 60; display: none; white-space: nowrap; }
+
+  /* Notepad */
+  #np { left: 446px; top: 282px; width: 340px; }
+  #np .window-body { margin: 0; }
+  #nptext { height: 214px; margin: 0 2px 2px; padding: 3px 5px; font: 14px/17px "Lucida Console", "Courier New", monospace;
+            white-space: pre-wrap; overflow: hidden; }
+  .caret { display: inline-block; width: 1px; height: 15px; background: #000; vertical-align: -3px; }
+
+
+  #mos { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #heart { position: absolute; pointer-events: none; box-shadow: 0 0 0 2px rgba(156,255,60,.55), 0 0 26px rgba(156,255,60,.35); }
+  #crtc { position: absolute; left: 240px; top: 0; width: 1440px; height: 1080px; }
+  #crt { left: 0; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 102; }
+
+  /* GLOBAL CONSENSUS */
+  #gc { left: 96px; top: 52px; width: 420px; }
+  #gc .window-body { margin: 3px 5px 6px; }
+  #gc .lbl2 { display: flex; justify-content: space-between; margin: 4px 2px 3px; font-weight: bold; }
+  #gcN { background: #000; color: #3cff3c; font: bold 64px/74px "Lucida Console", monospace; text-align: right; padding: 2px 12px;
+         box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #gcBar { position: relative; height: 16px; margin: 8px 1px 0; background: #000; box-shadow: inset 1px 1px grey, inset -1px -1px #fff; }
+  #gcBarF { position: absolute; left: 2px; top: 2px; bottom: 2px; background: repeating-linear-gradient(90deg, #3cff3c 0 9px, #000 9px 11px); }
+  #gcBar s { position: absolute; left: 51%; top: -4px; bottom: -4px; width: 2px; background: #ff3c3c; text-decoration: none; }
+  #gcGl { position: relative; height: 14px; font-size: 10px; margin: 3px 1px 0; }
+  #gcGl span { position: absolute; top: 0; } #gcGl b { position: absolute; left: 51%; transform: translateX(-50%); color: #b00; white-space: nowrap; }
+  #gc table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11px; }
+  #gc td { padding: 3px 4px; border-top: 1px solid #dfdfdf; } #gc td:last-child { text-align: right; font-family: "Lucida Console", monospace; }
+  #gc svg { display: block; background: #000; width: 100%; height: 54px; margin-top: 6px; }
+
+  /* garage_cam */
+  #cam { width: 264px; }
+  #cam .window-body { margin: 2px 3px 3px; background: #000; }
+  #feedBox { position: relative; overflow: hidden; background: #000; }
+  #feed { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+  #feed video { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: none; }
+  #feed .ov { position: absolute; color: #f2f2f2; font: 30px/34px "Lucida Console", "Courier New", monospace; text-shadow: 2px 2px 0 #000, 0 0 3px #000; letter-spacing: 1px; }
+  #ovRec i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #ff2a2a; margin-right: 10px; vertical-align: -2px; }
+  #camSt { display: flex; gap: 2px; height: 18px; align-items: center; background: silver; padding: 2px 0 0; }
+  #camSt span { box-shadow: inset -1px -1px #fff, inset 1px 1px grey; padding: 1px 4px; flex: 1; white-space: nowrap; overflow: hidden; }
+  #camMot { flex: 0 0 74px !important; text-align: center; font-weight: bold; }
+  #camMot.on { background: #c00; color: #fff; }
+
+  /* Notepad (maximized) */
+  #np { left: 0; top: 0; width: 800px; height: 572px; flex-direction: column; }
+  #np .window-body { margin: 0; flex: 1; display: flex; }
+  #nptext { flex: 1; height: auto; background: #fff; margin: 0 2px 2px; padding: 6px 14px; font: 92px/108px "Lucida Console", "Courier New", monospace; white-space: pre-wrap; overflow: hidden; }
+  .caret { display: inline-block; width: 6px; height: 84px; background: #000; vertical-align: -10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="mos" width="1920" height="1080"></canvas>
+  <div id="world">
+    <div id="crtc">
+    <div id="crt">
+      <div id="desk">
+        <img id="wall" src="../../gen/wall_teen_danny.png">
+        <div id="icons"></div>
+
+        <div id="gc" class="win window">
+          <div class="title-bar"><div class="title-bar-text">GLOBAL CONSENSUS</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div class="lbl2"><span>SCREENS THAT AGREE WITH ME</span><span id="gcRate"></span></div>
+            <div id="gcN">50.0%</div>
+            <div id="gcBar"><div id="gcBarF"></div><s></s></div>
+            <div id="gcGl"><span style="left:0">0%</span><b>51% = all of them, at once</b><span style="right:0">100%</span></div>
+            <svg viewBox="0 0 440 54" preserveAspectRatio="none"><line x1="0" x2="440" y1="11" y2="11" stroke="#ff3c3c" stroke-width="1" stroke-dasharray="3 3"></line><polyline id="gcLine" fill="none" stroke="#3cff3c" stroke-width="2"></polyline></svg>
+            <table>
+              <tr><td>screens listening</td><td id="gcS">0</td></tr>
+              <tr><td>agree with me</td><td id="gcA">0</td></tr>
+              <tr><td>master node</td><td>this pc (192.168.1.23)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div id="np" class="win window" data-d="flex">
+          <div class="title-bar"><div class="title-bar-text">plan.txt - Notepad</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Restore"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+          <div class="window-body"><div id="nptext" class="sunk"><span id="f-np"></span><span class="caret" id="npCaret"></span></div></div>
+        </div>
+
+        <div id="cam" class="win window">
+          <div class="title-bar" id="camTb"><div class="title-bar-text">garage_cam (192.168.1.44)</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize" id="camMax"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <div id="feedBox"><div id="feed">
+              <video id="v12" src="../../gen/climax/v12.mp4" preload="auto" muted></video>
+              <video id="v13a" src="../../gen/climax/v13a.mp4" preload="auto" muted></video>
+              <video id="v13b" src="../../gen/climax/v13b.mp4" preload="auto" muted></video>
+              <video id="v14" src="../../gen/climax/v14.mp4" preload="auto" muted></video>
+              <video id="v15" src="../../gen/climax/v15.mp4" preload="auto" muted></video>
+              <div class="ov" id="ovRec" style="left:34px;top:26px"><i></i>CAM 01  GARAGE</div>
+              <div class="ov" id="ovTime" style="right:34px;top:26px">12-22-2026  23:47:06</div>
+              <div class="ov" style="left:34px;bottom:24px">192.168.1.44</div>
+              <div class="ov" style="right:34px;bottom:24px">NIGHT IR</div>
+            </div></div>
+            <div id="camSt"><span id="camMot">MOTION</span><span id="camTxt">live</span></div>
+          </div>
+        </div>
+
+        <div id="taskbar">
+          <button id="startbtn"><span id="startico"></span>Start</button>
+          <button class="task" id="taskGc"></button>
+          <button class="task" id="taskNp"></button>
+          <button class="task" id="taskCam"></button>
+          <div id="tray"><span id="spk"></span><span id="clock">11:47 PM</span></div>
+        </div>
+        <div id="cursor"><div id="cArrow"></div><div id="cWait"></div></div>
+      </div>
+      <div id="glass"></div><div id="glow"></div><div id="flash"></div>
+    </div>
+    </div>
+    <div id="heart"></div>
+  </div>
+  <div id="fade"></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/pixel.js"></script>
+<script src="climax.js"></script>
+</body>
+</html>

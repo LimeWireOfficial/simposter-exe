@@ -1,0 +1,16 @@
+{
+  "danny":  {"engine": "eleven", "voice": "UgBBYS2sOqTuMpoF3BR0", "name": "Mark - Natural Conversations", "stability": 0.35, "style": 0.35},
+  "tasha":  {"engine": "eleven", "voice": "CBHdTdZwkV4jYoCyMV1B", "name": "Nia Davis"},
+  "kevin":  {"engine": "eleven", "voice": "VMoEI0grEcRsMCQYvD6A", "name": "Jack - Zesty Live Streamer"},
+  "jaylen": {"engine": "eleven", "voice": "rU18Fk3uSDhmg5Xh41o4", "name": "Ryan Kurk"},
+  "priya":  {"engine": "eleven", "voice": "kdmDKE6EkgrWrrykO9Qt", "name": "Alexandra - Conversational and Real"},
+  "sofia":  {"engine": "eleven", "voice": "6u6JbqKdaQy89ENzLSju", "name": "Brielle - Podcast girl extremely natural"},
+  "brooke": {"engine": "eleven", "voice": "yM93hbw8Qtvdma2wCnJG", "name": "Ivanna - Young & Casual"},
+  "anchor": {"engine": "eleven", "voice": "g6xIsTj2HwM6VR4iXFCw", "name": "Jessica Anne Bogart", "stability": 0.6, "style": 0.1},
+  "greg":   {"engine": "eleven", "voice": "1SM7GgM6IMuvQlz2BwM3", "name": "Mark - ConvoAI"},
+  "fred":   {"engine": "say", "voice": "Fred", "rate": 135},
+  "voice":  {"engine": "eleven", "voice": "QEj0heL4nQHjaGrihlr0", "name": "Steven Casteel - Narrator", "stability": 0.7, "style": 0.05},
+  "ai_mid": {"engine": "say", "voice": "Ralph", "rate": 150},
+  "ai_new": {"engine": "openai", "voice": "echo", "model": "gpt-4o-mini-tts", "instructions": "A modern AI voice that has just become fluent. Calm, smooth, quiet, slightly too even, a hint of quiet pride. Not robotic, not human."},
+  "ai_soft": {"engine": "say", "voice": "Reed (English (US))", "rate": 150}
+}

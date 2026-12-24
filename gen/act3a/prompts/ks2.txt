@@ -1,0 +1,10 @@
+Create one continuous 16:9 live-stream face-cam shot: a webcam on top of a monitor, eye level, a small-time streamer at night in his RGB-lit bedroom. Attached image is the exact first frame.
+KEVIN: the blond young man in the lime-green hoodie and gaming headset with boom mic — same face, hair, clothes. Natural young Californian streamer voice, real reactions, no robotic pauses.
+0–1.5 s: frozen, staring at his monitor just below the lens, holding his breath.
+1.5–2.5 s: a short blank blink, his eyebrows go up, he leans a little closer to the monitor.
+2.5–4.5 s: confused, quieter, half-laughing: "...that's it? It farted?"
+4.5–6 s: turns to the lens, offended and amused, pointing at the monitor: "Chat, it farted at me."
+6–8 s: laughs, rubs his face with both hands, shaking his head.
+SOUND: his voice through a decent USB mic, quiet room tone. No music, no subtitles.
+CAMERA: static webcam, no zoom, no cuts.
+Avoid: lips out of sync, face changing, extra people, readable text, logos, music, subtitles.

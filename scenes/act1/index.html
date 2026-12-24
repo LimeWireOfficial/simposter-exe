@@ -1,0 +1,333 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/98.css/dist/98.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #050505; overflow: hidden; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #crt { position: absolute; left: 240px; top: 0; width: 800px; height: 600px; transform: scale(1.8); transform-origin: 0 0;
+         border-radius: 14px; overflow: hidden; background: #000; }
+  #desk { position: absolute; inset: 0; background: #008080; font-family: "Pixelated MS Sans Serif", Arial; font-size: 11px; }
+  #wall { position: absolute; left: 0; top: 0; width: 800px; height: 572px; object-fit: fill; }
+  .icon { position: absolute; width: 74px; text-align: center; color: #fff; }
+  .icon .img { height: 32px; display: flex; justify-content: center; }
+  .icon .lbl { margin-top: 3px; padding: 0 2px; display: inline-block; text-shadow: 1px 1px 0 #000; line-height: 13px; }
+  .icon.sel .lbl { background: #000080; text-shadow: none; outline: 1px dotted #ff0; }
+  .icon.sel .img svg { filter: brightness(.55) sepia(1) hue-rotate(190deg) saturate(4); }
+  #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: silver;
+             box-shadow: inset 0 1px #dfdfdf, inset 0 2px #fff; display: flex; align-items: center; gap: 3px; padding: 0 2px; box-sizing: border-box; }
+  #taskbar button { min-width: 0; height: 22px; padding: 0 6px; display: flex; align-items: center; gap: 4px; font-weight: bold; }
+  #taskbar .task { font-weight: normal; width: 140px; justify-content: flex-start; overflow: hidden; white-space: nowrap; }
+  #taskbar .task.on { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; background: #e0e0e0; }
+  #tray { margin-left: auto; height: 22px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
+          box-shadow: inset -1px -1px #fff, inset 1px 1px grey; }
+  .win { position: absolute; }
+  .win.frozen .title-bar { background: linear-gradient(90deg, grey, #b5b5b5); }
+  .menubar { display: flex; gap: 12px; padding: 2px 6px 3px; }
+  .list { background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; padding: 4px; }
+  .list .row { display: flex; align-items: center; gap: 6px; height: 20px; padding: 0 3px; }
+  .list .row .sz { margin-left: auto; color: #333; }
+  /* LimeWire 4.12 splash: borderless, pale green burst, wordmark | version, the lime slice */
+  #splash { position: absolute; width: 400px; height: 314px; overflow: hidden; box-shadow: 0 0 0 1px #6f8f5a, 3px 3px 0 rgba(0,0,0,.35);
+            background: radial-gradient(ellipse 70% 62% at 50% 74%, #fbfff0 0%, #eef8d8 38%, #dcefc0 70%, #cfe5b2 100%); }
+  #splash .rays { position: absolute; left: -100px; right: -100px; top: -40px; bottom: -160px; opacity: .55;
+                  background: repeating-conic-gradient(from 0deg at 50% 78%, rgba(255,255,255,.75) 0deg 4deg, rgba(255,255,255,0) 4deg 11deg);
+                  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 78%, #000 20%, transparent 75%); }
+  #splash .top { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: linear-gradient(#fff, rgba(255,255,255,0)); }
+  #splash .word { position: absolute; right: 168px; top: 42px; font: 500 37px/1 "Gill Sans", "Century Gothic", sans-serif; color: #6c8f4d; letter-spacing: .3px; }
+  #splash .copy { position: absolute; right: 172px; top: 84px; font: 11px "Gill Sans", Arial, sans-serif; color: #6c7f5c; }
+  #splash .bar { position: absolute; left: 248px; top: 36px; width: 1px; height: 64px; background: #9fb38d; }
+  #splash .ver { position: absolute; left: 266px; top: 40px; font: 700 37px/1 "Gill Sans", "Century Gothic", sans-serif; color: #24401a; }
+  #splash .slice { position: absolute; left: 124px; top: 128px; width: 152px; height: 152px; filter: drop-shadow(0 4px 6px rgba(40,80,0,.35)); }
+  #splash .status { position: absolute; left: 10px; bottom: 9px; font: 11px Tahoma, Arial, sans-serif; color: #33501f; }
+  #splash .track { position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px; background: rgba(60,100,30,.18); }
+  #splash .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #4f9a1d; }
+  /* LimeWire 4.12 main window (Swing, Windows look) */
+  #lw { width: 712px; font: 11px Tahoma, "Pixelated MS Sans Serif", Arial, sans-serif; }
+  #lw .window-body { margin: 0; background: #d4d0c8; }
+  #lw .title-bar-text { display: flex; align-items: center; gap: 4px; }
+  #lw .tabs { display: flex; align-items: flex-end; gap: 2px; padding: 4px 6px 0; height: 34px; border-bottom: 1px solid #fff; position: relative; }
+  #lw .tab { display: flex; align-items: center; gap: 4px; padding: 3px 7px; height: 25px; box-sizing: border-box; border: 1px solid #8a8a8a; border-bottom: 0;
+             background: linear-gradient(#f4f3ee, #dedbd0); border-radius: 3px 3px 0 0; }
+  #lw .tab.on { background: #fff; height: 29px; border-color: #7a7a7a; }
+  #lw .brand { position: absolute; right: 10px; top: 6px; display: flex; align-items: center; gap: 4px; font: 700 21px/1 "Trebuchet MS", Arial, sans-serif; color: #5ea81a; letter-spacing: -.5px; }
+  #lw .main { display: flex; gap: 6px; padding: 6px; height: 418px; box-sizing: border-box; }
+  #lw .left { width: 136px; display: flex; flex-direction: column; }
+  #lw .types { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #8a8a8a; background: #fff; margin-top: 4px; }
+  #lw .types span { display: flex; align-items: center; gap: 4px; height: 21px; padding: 0 3px; border: 1px solid #c8c8c8; background: linear-gradient(#fbfbf8, #e9e7de); }
+  #lw .types span.on { background: linear-gradient(#ffe38a, #f7b821); }
+  #lw .ti { width: 12px; height: 12px; display: inline-block; border: 1px solid #555; border-radius: 2px; background: #9bd36a; }
+  #lw .kw { margin-top: 4px; flex: 1; background: #fff; border: 1px solid #8a8a8a; padding: 6px; }
+  #lw .kw b { display: block; font-size: 15px; font-weight: 400; margin-bottom: 4px; }
+  #lw .kw .inp { height: 16px; border: 1px solid #7f9db9; margin: 2px 0 6px; }
+  #lw .kw .btn { display: inline-block; padding: 1px 10px; border: 1px solid #555; border-radius: 3px; background: linear-gradient(#fff, #dcdcdc); }
+  #lw .ltabs { display: flex; margin-top: 4px; }
+  #lw .ltabs span { flex: 1; text-align: center; border: 1px solid #8a8a8a; background: #fff; padding: 2px 0; }
+  #lw .ltabs span.on { border-bottom: 2px solid #f0a000; }
+  #lw .right { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #lw .grid { border: 1px solid #8a8a8a; background: #fff; display: flex; flex-direction: column; }
+  #lw .hdr { display: flex; height: 17px; background: linear-gradient(#fff, #e6e4dc); border-bottom: 1px solid #aaa; }
+  #lw .hdr span { border-right: 1px solid #bbb; padding: 0 4px; line-height: 17px; overflow: hidden; white-space: nowrap; text-align: center; }
+  #lw .ad { margin: 14px auto; width: 300px; border: 1px solid #999; background: linear-gradient(#fdfdfd, #d9d9d9); }
+  #lw .ad .h { background: #fff; padding: 8px; font-weight: 700; font-size: 12px; text-align: center; border-bottom: 1px solid #bbb; }
+  #lw .ad .b { display: flex; gap: 12px; padding: 10px; align-items: center; }
+  #lw .ad .box { position: relative; width: 66px; height: 86px; border: 1px solid #9a9a9a; box-shadow: 5px 4px 6px rgba(0,0,0,.35);
+                 background: linear-gradient(#fff 0 30%, #e9f6dd 30%, #8fcf5c 72%, #4f9a1d 100%); }
+  #lw .ad .box::after { content: ''; position: absolute; right: -9px; top: 4px; bottom: -4px; width: 8px; background: linear-gradient(90deg, #6fb43a, #3d7a14); transform: skewY(-30deg); }
+  #lw .ad .box img { position: absolute; left: 6px; top: 34px; }
+  #lw .ad .box b { position: absolute; left: 6px; top: 8px; font-size: 9px; color: #3d7a14; line-height: 10px; }
+  #lw .ad .pro { font-size: 20px; } #lw .ad .pro em { font-style: normal; color: #5ea81a; }
+  #lw .ad ul { margin: 4px 0 0; padding: 0; list-style: none; line-height: 15px; }
+  #lw .ad .go { margin: 0 10px 10px auto; width: 80px; text-align: center; padding: 4px 0; border-radius: 3px; background: linear-gradient(#999, #666); color: #fff; }
+  #lw .acts { display: flex; justify-content: center; gap: 36px; color: #8a8a8a; height: 22px; align-items: center; }
+  #lw .dl table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #lw .dl td { padding: 1px 4px; white-space: nowrap; overflow: hidden; height: 16px; }
+  #lw .dl tr.hl td { background: #316ac5; color: #fff; }
+  #lw .pbar { height: 10px; border: 1px solid #777; background: linear-gradient(#9de36b, #3f9a10); }
+  #lw .sbar { display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 6px; border-top: 1px solid #fff; }
+  #lw .sig { display: flex; align-items: flex-end; gap: 1px; height: 13px; }
+  #lw .sig i { width: 3px; background: #9a9a9a; }
+  #lw .pill { padding: 0 8px; border-radius: 8px; background: #8a8a8a; color: #fff; font-weight: 700; }
+  #lw .promo { margin-left: 30px; color: #1f3fbf; }
+  #lw.frozen .main, #lw.frozen .tabs { filter: none; }
+  /* Instant Message (generic 2006 messenger) */
+  #msgr { width: 330px; }
+  #msgr .window-body { margin: 0 3px 3px; }
+  #msgr .log { height: 210px; background: #fff; padding: 4px 6px; font: 13px/17px Arial, sans-serif; overflow: hidden;
+               box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #msgr .log .her b { color: #1a33cc; } #msgr .log .me b { color: #d01010; }
+  #msgr .log .sys { color: #777; font-style: italic; font-size: 12px; }
+  #msgr .log .ts { color: #888; font-size: 11px; }
+  #msgr .log .brb.hl { background: #fff59a; }
+  #msgr .fmt { display: flex; gap: 6px; padding: 3px 0; font-weight: 700; }
+  #msgr .inp { height: 46px; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  /* folder with thumbnails, image preview, media player */
+  #pics { width: 470px; }
+  #pics .window-body { margin: 0 3px 3px; }
+  #pics .thumbs { display: flex; gap: 14px; padding: 12px; background: #fff; height: 150px;
+                  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #pics .th { width: 96px; text-align: center; }
+  #pics .th .im { width: 96px; height: 96px; border: 1px solid #888; background: #eee center/cover; display: flex; align-items: center; justify-content: center; }
+  #pics .th span { display: inline-block; margin-top: 4px; padding: 0 2px; }
+  #pics .th.sel span { background: #000080; color: #fff; }
+  #pics .th.sel .im { outline: 2px solid #000080; }
+  #viewer { width: 430px; }
+  #viewer .window-body { margin: 0 3px 3px; }
+  #viewer .pane { height: 404px; background: #fff; display: flex; align-items: center; justify-content: center;
+                  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #viewer .pane img { width: 396px; height: 396px; object-fit: cover; }
+  #viewer .nav { display: flex; justify-content: center; gap: 6px; padding-top: 4px; }
+  #player { width: 490px; }
+  #player .window-body { margin: 0 3px 3px; }
+  #player video { display: block; width: 478px; height: 359px; background: #000; object-fit: cover; }
+  #player .ctl { display: flex; align-items: center; gap: 6px; padding: 4px 2px 0; }
+  #player .seek { flex: 1; height: 6px; position: relative; box-shadow: inset -1px -1px #fff, inset 1px 1px grey; background: #c0c0c0; }
+  #player .knob { position: absolute; top: -5px; width: 10px; height: 16px; margin-left: -5px; background: silver;
+                  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf; }
+  #postL { position: absolute; inset: 0; z-index: 98; }
+  #trails { position: absolute; inset: 0; pointer-events: none; }
+  #trails .win { display: block; }
+  #np { width: 420px; }
+  #np .window-body { margin: 0; }
+  #nptext { height: 230px; background: #fff; margin: 0 2px 2px; padding: 3px 5px; font: 16px/18px "Lucida Console", "Courier New", monospace;
+            white-space: pre-wrap; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  .caret { display: inline-block; width: 1px; height: 16px; background: #000; vertical-align: -3px; }
+  #startmenu { position: absolute; left: 2px; bottom: 26px; display: none; background: silver; padding: 3px 3px 3px 26px; width: 160px;
+               box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff; }
+  #startmenu::before { content: ''; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 21px; background: linear-gradient(0deg, #000080, #1084d0); }
+  .mi { height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 6px; position: relative; }
+  .mi.small { height: 22px; }
+  .mi.hot { background: #000080; color: #fff; }
+  .mi.sub::after { content: '\25B8'; position: absolute; right: 6px; }
+  .submenu { position: absolute; display: none; background: silver; padding: 3px; width: 150px;
+             box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff; }
+  #dt { width: 380px; }
+  #dt .cal { display: grid; grid-template-columns: repeat(7, 22px); gap: 0; background: #fff; padding: 3px; font-size: 11px; text-align: center;
+             box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  #dt .cal b { color: #000; }
+  #dt .cal .today { background: #000080; color: #fff; }
+  #year { width: 52px; }
+  #cursor { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; }
+  #cursor > div { position: absolute; left: 0; top: 0; }
+  #glass { position: absolute; inset: 0; pointer-events: none; z-index: 100;
+           background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 2px),
+                       radial-gradient(ellipse at center, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #glow { position: absolute; inset: 0; pointer-events: none; z-index: 101; box-shadow: inset 0 0 40px rgba(0,0,0,.9); border-radius: 14px; }
+  #power { position: absolute; inset: 0; z-index: 102; background: #000; pointer-events: none; }
+  #powerline { position: absolute; left: 0; right: 0; top: 50%; height: 600px; margin-top: -300px; background: #fff; transform: scaleY(0); }
+  #bezel { position: absolute; left: 222px; top: -18px; width: 1476px; height: 1116px; border-radius: 40px;
+           background: radial-gradient(ellipse at 50% 40%, #2a2822 0%, #12110e 70%); }
+  #pip { position: absolute; right: 22px; bottom: 30px; width: 200px; height: 356px; border-radius: 14px; overflow: hidden; background: #111;
+         box-shadow: 0 10px 40px rgba(0,0,0,.8), 0 0 0 2px #222; font-family: -apple-system, Helvetica, Arial, sans-serif; color: #fff; }
+  #pip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  #pip .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6)); }
+  #pip .c { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+  #pip .live { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; }
+  #pip .live .tag { background: #fe2c55; padding: 2px 6px; border-radius: 4px; }
+  #pip .comments { position: absolute; left: 10px; right: 10px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
+  #pip .c b { color: #b8f4ff; font-weight: 600; margin-right: 4px; }
+  #pip .ended { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; background: rgba(0,0,0,.7); }
+  #title { position: absolute; inset: 0; z-index: 200; background: #000; display: none; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="bezel"></div>
+    <div id="crt">
+      <div id="desk">
+        <img id="wall" src="../../gen/wall_teen_danny.png">
+        <div id="icons"></div>
+        <div id="music" class="win window" style="left:150px;top:86px;width:440px">
+          <div class="title-bar"><div class="title-bar-text">My Music</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close" id="musicClose"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Favorites</span><span>Help</span></div>
+          <div class="window-body" style="margin:0 3px 3px">
+            <div class="list" id="musicList"></div>
+            <div class="status-bar"><p class="status-bar-field">3 object(s)</p><p class="status-bar-field">49.1 MB</p></div>
+          </div>
+        </div>
+        <div id="msgr" class="win window" style="left:430px;top:34px">
+          <div class="title-bar"><div class="title-bar-text">tashaa_b - Instant Message</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close" id="msgrClose"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Insert</span><span>People</span></div>
+          <div class="window-body">
+            <div class="log" id="msgrLog">
+              <div class="sys">Conversation saved 03/14/2006</div>
+              <div class="her"><b>tashaa_b</b> <span class="ts">(3:09:44 AM)</span>: u still up??</div>
+              <div class="me"><b>xXdannyXx</b> <span class="ts">(3:11:02 AM)</span>: ya</div>
+              <div class="her"><b>tashaa_b</b> <span class="ts">(3:11:30 AM)</span>: watcha doing</div>
+              <div class="me brb" id="brb"><b>xXdannyXx</b> <span class="ts">(3:14:07 AM)</span>: brb downloading stuff</div>
+              <div class="her"><b>tashaa_b</b> <span class="ts">(3:20:15 AM)</span>: danny?</div>
+              <div class="her"><b>tashaa_b</b> <span class="ts">(3:41:58 AM)</span>: ok night i guess &lt;3</div>
+              <div class="sys">xXdannyXx is idle.</div>
+            </div>
+            <div class="fmt"><span>A</span><span>A</span><span>B</span><i>I</i><u>U</u></div>
+            <div class="inp"></div>
+            <section class="field-row" style="justify-content:flex-end;margin-top:4px"><button>Warn</button><button>Block</button><button>Send</button></section>
+          </div>
+        </div>
+        <div id="pics" class="win window" style="left:96px;top:70px">
+          <div class="title-bar"><div class="title-bar-text">pics 2005</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close" id="picsClose"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Favorites</span><span>Help</span></div>
+          <div class="window-body">
+            <div class="thumbs">
+              <div class="th" id="th0"><div class="im" style="background-image:url(../../gen/act1/photo1.png)"></div><span>IMG_0012.JPG</span></div>
+              <div class="th" id="th1"><div class="im" style="background-image:url(../../gen/act1/photo2.png)"></div><span>IMG_0047.JPG</span></div>
+              <div class="th" id="th2"><div class="im" style="background-image:url(../../gen/act1/photo3.png)"></div><span>IMG_0103.JPG</span></div>
+              <div class="th" id="th3"><div class="im" id="aviIco" style="background:#fff"></div><span>webcam_vid.avi</span></div>
+            </div>
+            <div class="status-bar"><p class="status-bar-field">4 object(s)</p><p class="status-bar-field">3.1 MB</p></div>
+          </div>
+        </div>
+        <div id="viewer" class="win window" style="left:186px;top:30px">
+          <div class="title-bar"><div class="title-bar-text" id="viewerT">IMG_0012.JPG - Image Preview</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close" id="viewerClose"></button></div></div>
+          <div class="window-body">
+            <div class="pane"><img id="viewerImg" src="../../gen/act1/photo1.png"></div>
+            <div class="nav"><button>&lt; Prev</button><button id="viewerNext">Next &gt;</button><button>Rotate</button><button>Print</button></div>
+          </div>
+        </div>
+        <div id="player" class="win window" style="left:156px;top:58px">
+          <div class="title-bar"><div class="title-bar-text">webcam_vid.avi - Media Player</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close" id="playerClose"></button></div></div>
+          <div class="menubar"><span>File</span><span>View</span><span>Play</span><span>Favorites</span><span>Go</span><span>Help</span></div>
+          <div class="window-body">
+            <video id="web1" src="../../gen/act1/web1.mp4" muted preload="auto"></video>
+            <div class="ctl"><button style="min-width:28px">&#9654;</button><button style="min-width:28px">&#9632;</button>
+              <div class="seek"><div class="knob" id="knob"></div></div><span id="ptime">00:00</span></div>
+          </div>
+        </div>
+        <div id="splash" style="left:200px;top:122px">
+          <div class="rays"></div><div class="top"></div>
+          <div class="word">limewire</div><div class="copy">&copy; 2000-2006</div><div class="bar"></div><div class="ver">4.12</div>
+          <img class="slice" src="../../ref/limewire/LimeWire.png">
+          <div class="status" id="splashMsg">Loading Messages...</div>
+          <div class="track"><div class="fill" id="splashFill"></div></div>
+        </div>
+        <div id="trails"></div>
+        <div id="lw" class="win window" style="left:44px;top:12px"></div>
+        <div id="np" class="win window" style="left:196px;top:120px">
+          <div class="title-bar"><div class="title-bar-text">Untitled - Notepad</div>
+            <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+          <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+          <div class="window-body"><div id="nptext"><span id="typed"></span><span class="caret" id="caret"></span></div></div>
+        </div>
+        <div id="dt" class="win window" style="left:210px;top:110px">
+          <div class="title-bar"><div class="title-bar-text">Date/Time Properties</div>
+            <div class="title-bar-controls"><button aria-label="Help"></button><button aria-label="Close"></button></div></div>
+          <div class="window-body">
+            <menu role="tablist"><li role="tab" aria-selected="true"><a>Date &amp; Time</a></li><li role="tab"><a>Time Zone</a></li></menu>
+            <div class="window" role="tabpanel"><div class="window-body" style="display:flex;gap:12px">
+              <fieldset style="width:180px"><legend>Date</legend>
+                <div class="field-row"><select><option>December</option></select><input id="year" type="number" value="2026"></div>
+                <div class="cal" id="cal" style="margin-top:6px"></div>
+              </fieldset>
+              <fieldset style="flex:1"><legend>Time</legend>
+                <div style="height:96px;display:flex;align-items:center;justify-content:center"><svg id="clockface" width="86" height="86" viewBox="-50 -50 100 100"></svg></div>
+                <div class="field-row"><input id="dttime" type="text" style="width:96px" value="4:47:12 PM"></div>
+              </fieldset>
+            </div></div>
+            <p style="margin:6px 2px">Current time zone: Pacific Standard Time</p>
+            <section class="field-row" style="justify-content:flex-end"><button id="dtok">OK</button><button>Cancel</button><button>Apply</button></section>
+          </div>
+        </div>
+        <div id="startmenu">
+          <div class="mi sub" id="miPrograms"><span class="i"></span>Programs
+            <div class="submenu" id="subPrograms" style="left:162px;top:-3px">
+              <div class="mi small sub" id="miAccessories"><span class="i"></span>Accessories
+                <div class="submenu" id="subAcc" style="left:152px;top:-3px">
+                  <div class="mi small"><span class="i"></span>Calculator</div>
+                  <div class="mi small" id="miNotepad"><span class="i"></span>Notepad</div>
+                  <div class="mi small"><span class="i"></span>Paint</div>
+                  <div class="mi small"><span class="i"></span>WordPad</div>
+                </div>
+              </div>
+              <div class="mi small"><span class="i"></span>LimeWire</div>
+              <div class="mi small"><span class="i"></span>Online Services</div>
+              <div class="mi small"><span class="i"></span>StartUp</div>
+            </div>
+          </div>
+          <div class="mi sub"><span class="i"></span>Documents</div>
+          <div class="mi sub"><span class="i"></span>Settings</div>
+          <div class="mi sub"><span class="i"></span>Find</div>
+          <div class="mi"><span class="i"></span>Help</div>
+          <div class="mi"><span class="i"></span>Run...</div>
+          <hr style="margin:2px 0">
+          <div class="mi"><span class="i"></span>Shut Down...</div>
+        </div>
+        <div id="taskbar">
+          <button id="startbtn"><span id="startico"></span>Start</button>
+          <span id="tasks" style="display:contents"></span>
+          <button class="task" id="taskLw" style="display:none"></button>
+          <button class="task" id="taskNp" style="display:none"></button>
+          <div id="tray"><span id="spk"></span><span id="clock">4:41 PM</span></div>
+        </div>
+        <div id="cursor"><div id="cArrow"></div><div id="cWait"></div></div>
+      </div>
+      <div id="postL"></div>
+      <div id="glass"></div><div id="glow"></div>
+      <div id="power"><div id="powerline"></div></div>
+    </div>
+  </div>
+  <div id="pip">
+    <video id="p1" src="../../gen/act1/p1.mp4" muted preload="auto"></video>
+    <video id="p2" src="../../gen/act1/p2.mp4" muted preload="auto"></video>
+    <video id="p3" src="../../gen/act1/p3.mp4" muted preload="auto"></video>
+    <video id="p4" src="../../gen/act1/p4.mp4" muted preload="auto"></video>
+    <video id="p5" src="../../gen/act1/p5.mp4" muted preload="auto"></video>
+    <div class="shade"></div>
+    <div class="live"><span class="tag">LIVE</span><span id="viewers">7</span></div>
+    <div class="comments" id="comments"></div><div class="ended" id="ended" style="display:none">LIVE ended</div>
+  </div>
+  <div id="title"><canvas id="titlecv" width="1920" height="1080"></canvas></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/pixel.js"></script>
+<script src="../lib/post.js"></script>
+<script src="act1.js"></script>
+</body>
+</html>

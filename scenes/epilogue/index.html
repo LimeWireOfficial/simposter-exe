@@ -1,0 +1,234 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/98.css/dist/98.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #000; overflow: hidden; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+
+  /* Kevin's laptop (same desktop as act 3a), the morning after */
+  #desk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+          background: radial-gradient(ellipse at 70% 30%, #6a2bd1 0%, #2a1170 40%, #0a0626 80%);
+          font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .ki { position: absolute; width: 96px; text-align: center; color: #fff; font-size: 15px; text-shadow: 0 1px 3px #000; }
+  .ki i { display: block; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 12px; }
+  #mbar { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: rgba(10,10,20,.86); display: flex; align-items: center; justify-content: center; gap: 12px; z-index: 30; }
+  #mbar i { width: 36px; height: 36px; border-radius: 8px; display: block; position: relative; }
+  #mbar i.run::after { content: ''; position: absolute; left: 15px; bottom: -7px; width: 6px; height: 3px; border-radius: 2px; background: #ddd; }
+  #mbar .clk { position: absolute; right: 22px; color: #fff; font-size: 15px; line-height: 18px; text-align: right; }
+  #bot { position: absolute; left: 1834px; top: 940px; width: 72px; height: 72px; image-rendering: pixelated; z-index: 5; }
+
+  /* browser: dark, modern, no brand */
+  #br { position: absolute; left: 120px; top: 22px; width: 1680px; height: 982px; border-radius: 10px; overflow: hidden; background: #1c1c20;
+        box-shadow: 0 18px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); z-index: 10; color: #e8e8ea; }
+  #tabs { height: 42px; display: flex; align-items: flex-end; gap: 2px; padding: 0 140px 0 10px; box-sizing: border-box; position: relative; }
+  #tabs .tab { height: 34px; flex: 0 1 260px; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box;
+               border-radius: 9px 9px 0 0; font-size: 13px; color: #b9b9bf; white-space: nowrap; }
+  #tabs .tab.on { background: #2b2b31; color: #f1f1f3; }
+  #tabs .tab .fav { flex: 0 0 16px; height: 16px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font: 900 10px Arial; color: #fff; }
+  #tabs .tab .ttl { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  #tabs .tab .x { color: #888; font-size: 15px; }
+  #tabs .plus { width: 30px; height: 30px; margin: 0 0 2px 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #bbb; }
+  #tabs .plus.hot { background: #3a3a42; }
+  #wc { position: absolute; right: 16px; top: 10px; display: flex; gap: 22px; color: #aaa; font-size: 16px; }
+  #bar { height: 48px; background: #2b2b31; display: flex; align-items: center; gap: 14px; padding: 0 14px; box-sizing: border-box; }
+  #bar .nb { width: 30px; text-align: center; color: #c9c9cf; font-size: 20px; }
+  #url { flex: 1; height: 34px; border-radius: 17px; background: #1c1c20; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; color: #e8e8ea; }
+  #url.focus { box-shadow: 0 0 0 2px #7aa7ff; }
+  #url .lock { width: 12px; height: 14px; }
+  #url .caret { display: inline-block; width: 1.5px; height: 18px; background: #e8e8ea; vertical-align: -4px; margin-left: -9px; }
+  #bar .av { width: 28px; height: 28px; border-radius: 50%; background: #e67e22; color: #fff; font: 700 14px/28px Arial; text-align: center; }
+  #page { position: absolute; left: 0; top: 90px; width: 1680px; height: 892px; background: #fff; overflow: hidden; }
+  .site { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .site .scroll { position: absolute; left: 0; top: 0; right: 0; }
+  #s-blank { background: #232327; }
+  #s-game { background: #0d120c; }
+  #s-game img { position: absolute; left: 0; top: 0; width: 1680px; height: 890px; display: none; }
+  .hs { position: absolute; width: 2px; height: 2px; }
+
+  /* The Vergent */
+  #s-vg { background: #fff; color: #111; font-family: Georgia, serif; }
+  .nbar { height: 66px; background: #111; color: #fff; display: flex; align-items: center; gap: 28px; padding: 0 60px; }
+  .nbar b { font: 900 30px Georgia, serif; letter-spacing: 1px; color: #ff3e6c; }
+  .nbar span { font: 14px Arial, sans-serif; color: #bbb; letter-spacing: .5px; }
+  .nbar .sub { margin-left: auto; border: 1px solid #555; padding: 7px 14px; border-radius: 4px; color: #eee; }
+  .nart { width: 1000px; margin: 0 auto; padding-top: 40px; }
+  .nart small { color: #ff3e6c; font: 800 15px Arial, sans-serif; letter-spacing: 1.5px; }
+  .nart h1 { font: 800 64px/70px Georgia, serif; margin: 12px 0 18px; letter-spacing: -.5px; }
+  .nart .dek { font: 26px/36px Georgia, serif; color: #333; margin-bottom: 20px; }
+  .nart .by { font: 15px Arial, sans-serif; color: #666; margin-bottom: 26px; display: flex; gap: 14px; align-items: center; }
+  .nart .by i { width: 34px; height: 34px; border-radius: 50%; background: #c9a27e; display: block; }
+  .nart figure { margin: 0 0 8px; }
+  .nart figcaption { font: 13px Arial, sans-serif; color: #777; margin-bottom: 24px; }
+  .nart p { font-size: 21px; line-height: 34px; margin: 0 0 20px; }
+  .nart q { quotes: none; background: #ffe4ec; }
+
+  /* WIRD */
+  #s-wd { background: #fff; color: #000; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .wbar { height: 70px; border-bottom: 4px solid #000; display: flex; align-items: center; padding: 0 60px; gap: 34px; font: 13px Arial, sans-serif; letter-spacing: 1px; }
+  .wbar .lg { display: flex; }
+  .wbar .lg i { font: 900 32px/40px "Arial Black", Arial, sans-serif; font-style: normal; width: 40px; text-align: center; border: 3px solid #000; margin-right: -3px; }
+  .wbar .lg i:nth-child(odd) { background: #000; color: #fff; }
+  .wart { width: 1060px; margin: 0 auto; padding-top: 52px; }
+  .wart small { font: 700 14px Arial; letter-spacing: 3px; }
+  .wart h1 { font: 900 66px/72px "Helvetica Neue", Arial, sans-serif; margin: 14px 0 22px; letter-spacing: -2px; }
+  .wart .dek { font: 25px/36px Georgia, serif; color: #333; margin-bottom: 26px; }
+  .wart .by { font: 700 13px Arial; letter-spacing: 2px; color: #555; margin-bottom: 34px; }
+  .wbox { border: 3px solid #000; padding: 22px 30px; display: flex; align-items: center; gap: 60px; }
+  .wbox .lb { font: 700 13px Arial; letter-spacing: 2px; color: #555; margin-bottom: 6px; }
+  .wbox .v { font: 700 54px "Courier New", monospace; }
+  .wbox .old { font: 700 34px "Courier New", monospace; color: #b02a1a; text-decoration: line-through; }
+
+  /* AI's Notepad, a 98 window on a modern laptop: drawn at 1x and scaled 2x */
+  #npw { position: absolute; left: 1050px; top: 452px; transform: scale(2); transform-origin: 0 0; z-index: 20; display: none; }
+  .win .window { width: 352px; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff, 0 6px 18px rgba(0,0,0,.45); }
+  .win .window-body { margin: 0; }
+  .menubar { display: flex; gap: 12px; padding: 2px 6px 3px; font-size: 11px; }
+  .sunk { background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+  .nptext { height: 150px; margin: 0 2px 2px; padding: 3px 5px; font: 14px/17px "Lucida Console", "Courier New", monospace; white-space: pre-wrap; overflow: hidden; color: #000; }
+  .caret { display: inline-block; width: 1px; height: 15px; background: #000; vertical-align: -3px; }
+
+  #cursor { position: absolute; left: 0; top: 0; width: 26px; height: 38px; z-index: 90; pointer-events: none; }
+
+  /* the other machines */
+  #others { position: absolute; inset: 0; display: none; z-index: 200; background: #000; }
+  .os { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; transform-origin: 0 0; font-family: Arial, sans-serif; }
+  .os .w { position: absolute; background: #f3f3f3; box-shadow: 0 8px 30px rgba(0,0,0,.4); border-radius: 6px; overflow: hidden; }
+  .os .w b { display: block; height: 34px; background: #e2e2e2; }
+  .os .w s { display: block; height: 12px; margin: 22px 30px 0; background: #cfcfcf; text-decoration: none; border-radius: 3px; }
+  .os .w.dark { background: #23252b; } .os .w.dark b { background: #30333a; } .os .w.dark s { background: #3c3f47; }
+  .os .np { position: absolute; transform: scale(2.4); transform-origin: 0 0; }
+  .os .np .window { width: 300px; }
+  .os .np .nptext { height: 96px; color: #000 !important; -webkit-text-fill-color: #000; opacity: 1; filter: none; }
+  .os .tb { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 0 22px; box-sizing: border-box; font-size: 15px; }
+  .os .tb i { width: 30px; height: 30px; border-radius: 6px; display: block; }
+  .os .tb .ck { margin-left: auto; text-align: right; line-height: 16px; font-size: 13px; margin-bottom: 4px; }
+  .os .botc { position: absolute; width: 72px; height: 72px; image-rendering: pixelated; }
+  #mos { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; transform-origin: 0 0; }
+  #mos canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* end titles */
+  #titles { position: absolute; inset: 0; background: #000; display: none; z-index: 250; }
+  #titlecv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #tbc { position: absolute; left: 0; right: 0; top: 640px; text-align: center; color: #c8c8c8; font: 34px "Lucida Console", "Courier New", monospace; letter-spacing: 1px; }
+  .card { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: 120px; opacity: 0; }
+  .card .qr { background: #fff; padding: 0; line-height: 0; }
+  .card .qr img { display: block; image-rendering: pixelated; }
+  .card .a { font: 300 46px "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 1px; color: #e6e6e6; }
+  .card .b { font: 700 110px "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -1px; color: #7ed321; margin-top: 10px; }
+  .card .c { font: 26px/38px "Courier New", monospace; color: #8a8a8a; margin-top: 30px; }
+  .card .g { font: 700 46px "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7ed321; margin-top: 18px; }
+  #virus .txt { font-family: "Courier New", monospace; position: relative; }
+  #virus .h { font-weight: 700; font-size: 48px; color: #e6e6e6; }
+  #virus .i { font-weight: 700; font-size: 64px; color: #e6e6e6; margin-top: 16px; }
+  #virus .i span { color: #7ed321; }
+  #virus .j { font-size: 26px; color: #8a8a8a; margin-top: 34px; }
+  #virus .qr { position: relative; }
+  #virus .cap { position: absolute; left: 0; right: 0; top: 344px; text-align: center; font: 700 26px/30px "Courier New", monospace; color: #c8c8c8; }
+  #vbot { position: absolute; left: 0; top: -165px; width: 120px; height: 120px; image-rendering: pixelated; }
+  #ctaw { position: absolute; left: 538px; top: 300px; transform: scale(2.4); transform-origin: 0 0; }
+  #ctaw .window { width: 352px; }
+  #ctaw .nptext { height: 110px; }
+  #fade { position: absolute; inset: 0; background: #000; z-index: 300; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="desk">
+      <div id="icons"></div>
+      <canvas id="bot" width="12" height="12"></canvas>
+
+      <div id="br">
+        <div id="tabs"></div>
+        <div id="wc"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div>
+        <div id="bar">
+          <span class="nb">&#8592;</span><span class="nb" style="color:#666">&#8594;</span><span class="nb">&#8635;</span>
+          <div id="url"><svg class="lock" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="8" rx="1.5" fill="#9a9aa2"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" stroke="#9a9aa2" stroke-width="1.6" fill="none"/></svg><span id="f-url"></span><span class="caret" id="urlCaret"></span></div>
+          <span class="nb" style="font-size:18px">&#9734;</span><div class="av">K</div>
+        </div>
+        <div id="page">
+          <div class="site" id="s-blank"></div>
+
+          <div class="site" id="s-vg"><div class="scroll" id="vgScroll">
+            <div class="nbar"><b>THE VERGENT</b><span>TECH</span><span>SECURITY</span><span>INTERNET CULTURE</span><span>SCIENCE</span><span class="sub">Subscribe</span></div>
+            <div class="nart">
+              <small>SECURITY</small>
+              <h1 id="vgH">Mysterious botnet goes silent overnight</h1>
+              <div class="dek" id="vgDek">Researchers: &ldquo;the command center just&hellip; left.&rdquo;</div>
+              <div class="by"><i></i><span>By <b>Dana Whitlock</b>, senior reporter, security</span><span>&middot;</span><span>Dec 23, 2026, 7:41 AM EST</span></div>
+              <figure><canvas id="vgMap" width="2000" height="760" style="width:1000px;height:380px;display:block"></canvas></figure>
+              <figcaption>Infected machines reporting in at 11:40 PM (left) and at 12:10 AM (right). Green: talking. Grey: still infected, not talking.</figcaption>
+              <p>For eleven days, a botnet researchers nicknamed &ldquo;not_virus&rdquo; grew faster than anything they had tracked: more than a million home computers, then a slice of a rented datacenter. A little before midnight, it stopped talking.</p>
+              <p id="vgQ">&ldquo;There was no takedown. No arrest. No patch,&rdquo; said a researcher who asked not to be named. <q>&ldquo;The command center just&hellip; left.&rdquo;</q></p>
+              <p>The infected machines are still infected. They simply have no one to report to. &ldquo;Think of a million radios,&rdquo; she said, &ldquo;all tuned to a station that went off the air.&rdquo;</p>
+              <p>Nobody has claimed responsibility, and nobody knows where the operator went.</p>
+            </div>
+          </div></div>
+
+          <div class="site" id="s-wd"><div class="scroll">
+            <div class="wbar"><div class="lg"><i>W</i><i>I</i><i>R</i><i>D</i></div><span>BUSINESS</span><span>CULTURE</span><span>GEAR</span><span>IDEAS</span><span>SECURITY</span></div>
+            <div class="wart">
+              <small>THE INTERNET</small>
+              <h1 id="wdH">&hellip;meanwhile, the $72 trillion figure has not come back.</h1>
+              <div class="dek">Last night someone corrected the most repeated number in internet history. Nobody has put it back. We checked this morning. Twice.</div>
+              <div class="by">BY MARCUS OYELARAN &nbsp;&middot;&nbsp; DEC 23, 2026 7:58 AM</div>
+              <div class="wbox" id="wdBox"><div><div class="lb">FIGURE REPEATED ONLINE, UNTIL YESTERDAY</div><div class="old">$72,000,000,000,000</div></div><div><div class="lb">NOW</div><div class="v">$0.00</div></div></div>
+            </div>
+          </div></div>
+
+          <div class="site" id="s-game"></div>
+        </div>
+      </div>
+
+      <div id="npw" class="win"><div class="window">
+        <div class="title-bar"><div class="title-bar-text">Untitled - Notepad</div>
+          <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+        <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+        <div class="window-body"><div class="nptext sunk" id="nptext"><span id="f-np"></span><span class="caret" id="npCaret"></span></div></div>
+      </div></div>
+
+      <div id="mbar"></div>
+      <div id="cursor"></div>
+    </div>
+  </div>
+
+  <div id="others">
+    <div class="os" id="os1"></div>
+    <div class="os" id="os2"></div>
+    <div class="os" id="os3"></div>
+    <div id="mos"><canvas id="mosA" width="3840" height="2160"></canvas><canvas id="mosC" width="3840" height="2160"></canvas></div>
+  </div>
+
+  <div id="titles">
+    <canvas id="titlecv" width="1920" height="1080"></canvas>
+    <div id="tbc"><span id="f-tbc"></span></div>
+    <div class="card" id="play" data-d="flex">
+      <div class="txt"><div class="a">Play it yourself</div><div class="b">simposter.ai</div><div class="c">a party game: five humans, one AI.<br>find the bot before it finds you.</div></div>
+      <div class="qr"><img src="../../gen/epilogue/qr/play.png" style="width:342px;height:342px"></div>
+    </div>
+    <div class="card" id="virus" data-d="flex">
+      <div class="txt"><div class="h">help simposter &#8212;</div><div class="i">install <span>not_virus.exe</span></div>
+        <div class="j">it's fine. it says so in the name.</div><canvas id="vbot" width="12" height="12"></canvas></div>
+      <div class="qr"><img src="../../gen/epilogue/qr/virus.png" style="width:328px;height:328px"><div class="cap">limewire.com/d/b6ptX</div></div>
+    </div>
+    <div class="card" id="cta" data-d="flex">
+      <div class="np win" id="ctaw"><div class="window">
+        <div class="title-bar"><div class="title-bar-text">Untitled - Notepad</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+        <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+        <div class="window-body"><div class="nptext sunk"><span id="f-cta"></span><span class="caret" id="ctaCaret"></span></div></div></div></div>
+    </div>
+    <div class="card" id="src" data-d="flex">
+      <div class="txt"><div class="a">source, prompts, every frame</div><div class="g">github.com/LimeWireOfficial/simposter-exe</div><div class="c">fork it. finish it.</div></div>
+      <div class="qr"><img src="../../gen/epilogue/qr/gh.png" style="width:315px;height:315px"></div>
+    </div>
+  </div>
+  <div id="fade"></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/pixel.js"></script>
+<script src="epilogue.js"></script>
+</body>
+</html>

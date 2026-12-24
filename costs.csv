@@ -1,0 +1,310 @@
+time,category,scene,item,units,unit,usd,note
+2026-12-22T00:42:28,image,cards,cast/anchor.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:28,image,cards,cast/brooke.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:28,image,cards,cast/danny.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:28,image,cards,cast/feast.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:28,image,cards,cast/jaylen.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:29,image,cards,cast/kevin.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:29,image,cards,cast/lily.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:29,image,cards,cast/priya.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:29,image,cards,cast/ruth.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:29,image,cards,cast/tasha.png,1.0,img,0.025,"backfill: Qwen-Image, from file on disk"
+2026-12-22T00:42:29,image,prologue,gen/f01_danny_selfie.png,1.0,img,0.0275,backfill
+2026-12-22T00:42:29,image,act1,gen/wall_teen_danny.png,1.0,img,0.0275,backfill: wallpaper
+2026-12-22T00:42:30,image,prologue,gen/s02.png,1.0,img,0.03,backfill: 2 refs
+2026-12-22T00:42:30,image,prologue,gen/s03.png,1.0,img,0.03,backfill: 2 refs
+2026-12-22T00:42:30,image,prologue,gen/s04.png,1.0,img,0.03,backfill: 2 refs
+2026-12-22T00:42:30,video,prologue,gen/v01.mp4,10.0,s,0.714,backfill: Wan 3.0 720P
+2026-12-22T00:42:30,video,prologue,gen/v02.mp4,12.0,s,0.8568,backfill: Wan 3.0 720P
+2026-12-22T00:42:30,video,prologue,gen/v03.mp4,12.0,s,0.8568,backfill: Wan 3.0 720P
+2026-12-22T00:42:31,video,prologue,gen/v04.mp4,8.0,s,0.5712,backfill: Wan 3.0 720P
+2026-12-22T00:42:31,voice,act1,Act 1 + prologue lines (TTS),420.0,credits,0.026,backfill: estimate
+2026-12-22T00:42:31,voice,prologue,STS v01+v03,400.0,credits,0.024,backfill: estimate
+2026-12-22T00:42:31,stt,misc,Whisper checks,2.0,min,0.012,backfill: estimate
+2026-12-22T00:42:31,compute,misc,"HTML/ffmpeg render, local",0.0,h,0.0,"laptop, free"
+2026-12-22T00:44:34,image,cards,cast/sheets/marco_teen.png,1.0,img,0.0613,Qwen-Image_pro refs=0
+2026-12-22T00:44:34,image,cards,cast/sheets/prop_pc.png,1.0,img,0.0613,Qwen-Image_pro refs=0
+2026-12-22T00:44:34,image,cards,cast/sheets/loc_garage.png,1.0,img,0.0613,Qwen-Image_pro refs=0
+2026-12-22T00:44:34,image,cards,cast/sheets/loc_bedroom2005.png,1.0,img,0.0613,Qwen-Image_pro refs=0
+2026-12-22T00:44:35,image,cards,cast/sheets/loc_workbench.png,1.0,img,0.0613,Qwen-Image_pro refs=0
+2026-12-22T00:49:05,image,cards,cast/sheets/tasha.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T00:49:34,image,cards,cast/sheets/danny_teen.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T00:51:04,image,cards,cast/sheets/danny.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T00:52:27,image,cards,cast/sheets/tasha_teen.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T00:54:52,image,prologue,gen/prologue/f01.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T00:54:52,image,prologue,gen/prologue/f03.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T00:58:28,video,prologue,gen/prologue/v01.mp4,12.0,s,0.8568,Wan 3.0 720P refs=1
+2026-12-22T00:58:35,video,prologue,gen/prologue/v02.mp4,12.0,s,0.8568,Wan 3.0 720P refs=1
+2026-12-22T00:59:37,video,prologue,gen/prologue/v03.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-22T00:59:52,stt,prologue,gen/prologue/v01.mp4,0.2,min,0.0012,whisper-1
+2026-12-22T00:59:56,stt,prologue,gen/prologue/v02.mp4,0.2,min,0.0012,whisper-1
+2026-12-22T01:00:01,stt,prologue,gen/prologue/v03.mp4,0.25,min,0.0015,whisper-1
+2026-12-22T01:01:43,voice,prologue,audio/prologue/lw_take1.mp3,61.0,credits,0.0037,tts danny eleven_v3
+2026-12-22T01:01:43,voice,prologue,audio/prologue/lw_take3.mp3,61.0,credits,0.0037,tts danny eleven_v3
+2026-12-22T01:01:43,voice,prologue,audio/prologue/lw_take2.mp3,61.0,credits,0.0037,tts danny eleven_v3
+2026-12-22T01:01:46,voice,prologue,audio/prologue/v01_danny.mp3,0.0,credits,0.0,sts danny 12.0s
+2026-12-22T01:02:07,voice,prologue,audio/prologue/v01_danny.mp3,200.0,credits,0.0122,sts danny 12s (top-up)
+2026-12-22T01:02:07,voice,prologue,audio/prologue/v02_danny.mp3,200.0,credits,0.0122,sts danny 12s
+2026-12-22T01:02:07,voice,prologue,audio/prologue/v03_danny.mp3,250.0,credits,0.0153,sts danny 15s
+2026-12-22T01:02:07,voice,prologue,audio/prologue/v03_tasha.mp3,53.0,credits,0.0032,sts tasha 3.2s
+2026-12-22T01:02:11,stt,prologue,audio/prologue/v01_danny.mp3,0.2,min,0.0012,whisper-1
+2026-12-22T01:02:14,stt,prologue,audio/prologue/v02_danny.mp3,0.2,min,0.0012,whisper-1
+2026-12-22T01:02:18,stt,prologue,audio/prologue/v03_danny.mp3,0.251,min,0.0015,whisper-1
+2026-12-22T01:02:20,stt,prologue,audio/prologue/v03_tasha.mp3,0.053,min,0.0003,whisper-1
+2026-12-22T01:02:23,stt,prologue,audio/prologue/lw_take1.mp3,0.101,min,0.0006,whisper-1
+2026-12-22T01:02:27,stt,prologue,audio/prologue/lw_take2.mp3,0.128,min,0.0008,whisper-1
+2026-12-22T01:02:30,stt,prologue,audio/prologue/lw_take3.mp3,0.123,min,0.0007,whisper-1
+2026-12-22T01:09:57,stt,renders,renders/prologue.av.mp4,0.659,min,0.004,whisper-1
+2026-12-22T01:10:09,stt,prologue,audio/prologue/v03_tasha.mp3,0.053,min,0.0003,whisper-1
+2026-12-22T01:10:26,stt,renders,renders/prologue.av.mp4,0.659,min,0.004,whisper-1
+2026-12-22T01:10:43,stt,renders,renders/prologue.av.mp4,0.659,min,0.004,whisper-1
+2026-12-22T01:14:40,image,act1,gen/act1/web0.png,1.0,img,0.0688,Qwen-Image_pro refs=3
+2026-12-22T01:14:54,image,act1,gen/act1/photo3.png,1.0,img,0.0688,Qwen-Image_pro refs=3
+2026-12-22T01:15:08,image,act1,gen/act1/photo1.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T01:15:28,image,act1,gen/act1/pip0.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T01:15:35,image,act1,gen/act1/photo2.png,1.0,img,0.0688,Qwen-Image_pro refs=3
+2026-12-22T01:18:59,image,act1,gen/act1/pip0.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T01:21:34,video,act1,gen/act1/web1.mp4,6.0,s,0.4284,Wan 3.0 720P refs=1
+2026-12-22T01:23:18,video,act1,gen/act1/p3.mp4,12.0,s,0.8568,Wan 3.0 720P refs=1
+2026-12-22T01:24:13,video,act1,gen/act1/p5.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-22T01:24:13,video,act1,gen/act1/p1.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-22T01:24:13,video,act1,gen/act1/p2.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-22T01:24:20,video,act1,gen/act1/p4.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-22T01:24:35,stt,act1,gen/act1/p1.mp4,0.25,min,0.0015,whisper-1
+2026-12-22T01:24:38,stt,act1,gen/act1/p2.mp4,0.25,min,0.0015,whisper-1
+2026-12-22T01:24:42,stt,act1,gen/act1/p3.mp4,0.2,min,0.0012,whisper-1
+2026-12-22T01:24:45,stt,act1,gen/act1/p4.mp4,0.25,min,0.0015,whisper-1
+2026-12-22T01:24:48,stt,act1,gen/act1/p5.mp4,0.25,min,0.0015,whisper-1
+2026-12-22T01:24:51,stt,act1,gen/act1/web1.mp4,0.101,min,0.0006,whisper-1
+2026-12-22T01:25:16,voice,act1,audio/act1/p1_danny.mp3,250.0,credits,0.0153,sts danny 15.0s
+2026-12-22T01:25:17,voice,act1,audio/act1/p2_danny.mp3,250.0,credits,0.0153,sts danny 15.0s
+2026-12-22T01:25:18,voice,act1,audio/act1/p3_danny.mp3,200.0,credits,0.0122,sts danny 12.0s
+2026-12-22T01:25:19,voice,act1,audio/act1/p4_danny.mp3,250.0,credits,0.0153,sts danny 15.0s
+2026-12-22T01:25:21,voice,act1,audio/act1/p5_danny.mp3,250.0,credits,0.0153,sts danny 15.0s
+2026-12-22T01:27:45,stt,act1,gen/act1/web1.mp4,0.101,min,0.0006,whisper-1
+2026-12-22T01:33:53,stt,misc,audio/vo/a1_ohno.wav,0.033,min,0.0002,whisper-1
+2026-12-22T01:39:16,stt,preview,preview/a1chk.wav,1.367,min,0.0082,whisper-1
+2026-12-22T01:40:04,stt,preview,preview/prchk.wav,0.659,min,0.004,whisper-1
+2026-12-22T01:40:19,stt,act1,audio/act1/p1_danny.mp3,0.251,min,0.0015,whisper-1
+2026-12-22T01:40:23,stt,act1,audio/act1/p2_danny.mp3,0.251,min,0.0015,whisper-1
+2026-12-22T01:40:27,stt,act1,audio/act1/p3_danny.mp3,0.2,min,0.0012,whisper-1
+2026-12-22T01:40:31,stt,act1,audio/act1/p4_danny.mp3,0.251,min,0.0015,whisper-1
+2026-12-22T01:40:36,stt,act1,audio/act1/p5_danny.mp3,0.251,min,0.0015,whisper-1
+2026-12-22T15:12:34,image,prologue,gen/prologue2/f2_try1.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T15:12:34,image,prologue,gen/prologue2/f3_try1.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T15:14:31,image,prologue,gen/prologue2/f3_try2.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T15:15:55,image,prologue,gen/prologue2/f2.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-22T15:18:35,image,prologue,gen/prologue2/f3.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T15:21:10,image,prologue,gen/prologue2/f4.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T15:21:56,video,prologue,gen/prologue2/s3a.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T15:21:56,video,prologue,gen/prologue2/s2.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T15:22:14,stt,prologue,gen/prologue2/s2.mp4,0.167,min,0.001,whisper-1
+2026-12-22T15:22:19,stt,prologue,gen/prologue2/s3a.mp4,0.167,min,0.001,whisper-1
+2026-12-22T15:25:43,video,prologue,gen/prologue2/s3b_try1.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T15:25:56,stt,prologue,gen/prologue2/s3b.mp4,0.167,min,0.001,whisper-1
+2026-12-22T15:29:17,video,prologue,gen/prologue2/s3b.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T15:29:25,stt,prologue,gen/prologue2/s3b.mp4,0.167,min,0.001,whisper-1
+2026-12-22T15:31:50,voice,prologue,audio/prologue2/s3b_tasha.mp3,37.0,credits,0.0023,sts tasha 2.2s
+2026-12-22T15:31:52,voice,prologue,audio/prologue2/s3a_danny.mp3,167.0,credits,0.0102,sts danny 10.0s
+2026-12-22T15:31:52,voice,prologue,audio/prologue2/s2_danny.mp3,167.0,credits,0.0102,sts danny 10.0s
+2026-12-22T15:31:52,voice,prologue,audio/prologue2/s3b_danny.mp3,167.0,credits,0.0102,sts danny 10.0s
+2026-12-22T15:31:56,stt,prologue,audio/prologue2/s2_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T15:32:00,stt,prologue,audio/prologue2/s3a_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T15:32:03,stt,prologue,audio/prologue2/s3b_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T15:32:05,stt,prologue,audio/prologue2/s3b_tasha.mp3,0.037,min,0.0002,whisper-1
+2026-12-22T15:32:15,stt,prologue,audio/prologue2/s3b_tasha_src.wav,0.037,min,0.0002,whisper-1
+2026-12-22T15:36:56,stt,preview,preview/pro_a.wav,0.807,min,0.0048,whisper-1
+2026-12-22T15:46:51,image,prologue,gen/prologue3/g1.png,1.0,img,0.0663,Qwen-Image_pro refs=2
+2026-12-22T15:48:17,video,prologue,"probe last_frame (Wan 3.0 5s, API test)",5.0,s,0.357,probe last_frame support
+2026-12-22T15:50:13,video,prologue,gen/prologue3/c1.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T15:50:48,video,prologue,gen/prologue3/c5.mp4,10.0,s,0.714,Wan 3.0 720P refs=2
+2026-12-22T15:51:00,stt,preview,preview/c1.wav,0.167,min,0.001,whisper-1
+2026-12-22T15:51:33,stt,preview,preview/c5.wav,0.168,min,0.001,whisper-1
+2026-12-22T15:54:16,video,prologue,gen/prologue3/c2.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T15:54:29,stt,preview,preview/c2.wav,0.167,min,0.001,whisper-1
+2026-12-22T15:57:42,video,prologue,gen/prologue3/c2b.mp4,10.0,s,0.714,Wan 3.0 720P refs=2
+2026-12-22T15:57:52,stt,preview,preview/c2b.wav,0.168,min,0.001,whisper-1
+2026-12-22T16:01:16,video,prologue,gen/prologue3/c2b.mp4,10.0,s,0.714,Wan 3.0 720P refs=2
+2026-12-22T16:08:35,video,prologue,gen/prologue3/c2c.mp4,5.0,s,0.357,Wan 3.0 720P refs=2
+2026-12-22T16:10:05,voice,prologue,audio/prologue3/c1_danny.mp3,167.0,credits,0.0102,sts danny 10.0s
+2026-12-22T16:10:10,voice,prologue,audio/prologue3/c2_danny.mp3,167.0,credits,0.0102,sts danny 10.0s
+2026-12-22T16:10:16,voice,prologue,audio/prologue3/c2b_danny.mp3,168.0,credits,0.0103,sts danny 10.1s
+2026-12-22T16:10:22,voice,prologue,audio/prologue3/c5_danny.mp3,168.0,credits,0.0103,sts danny 10.1s
+2026-12-22T16:10:25,stt,prologue,audio/prologue3/c1_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T16:10:28,stt,prologue,audio/prologue3/c2_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T16:10:30,stt,prologue,audio/prologue3/c2b_danny.mp3,0.168,min,0.001,whisper-1
+2026-12-22T16:10:33,stt,prologue,audio/prologue3/c5_danny.mp3,0.168,min,0.001,whisper-1
+2026-12-22T16:10:59,stt,prologue,audio/prologue2/s3a_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T16:11:02,stt,prologue,audio/prologue2/s3b_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T16:15:40,stt,renders,renders/prologue.av.mp4,1.113,min,0.0067,whisper-1
+2026-12-22T18:01:54,video,prologue,gen/prologue3/d1.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T18:02:20,stt,prologue,gen/prologue3/d1.mp4,0.167,min,0.001,whisper-1
+2026-12-22T18:05:42,video,prologue,gen/prologue3/d2.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-22T18:05:52,stt,prologue,gen/prologue3/d2.mp4,0.167,min,0.001,whisper-1
+2026-12-22T18:10:44,video,prologue,gen/prologue3/d2.mp4,10.0,s,0.714,Wan 3.0 720P refs=2
+2026-12-22T18:10:53,stt,prologue,gen/prologue3/d2.mp4,0.168,min,0.001,whisper-1
+2026-12-22T18:13:04,video,prologue,gen/prologue3/d3.mp4,5.0,s,0.357,Wan 3.0 720P refs=1
+2026-12-22T18:13:12,stt,prologue,gen/prologue3/d3.mp4,0.084,min,0.0005,whisper-1
+2026-12-22T18:14:35,voice,prologue,audio/prologue3/d1_danny.mp3,167.0,credits,0.0102,sts danny 10.0s
+2026-12-22T18:14:40,voice,prologue,audio/prologue3/d2_danny.mp3,168.0,credits,0.0103,sts danny 10.1s
+2026-12-22T18:14:45,voice,prologue,audio/prologue3/d3_danny.mp3,84.0,credits,0.0051,sts danny 5.0s
+2026-12-22T18:14:49,stt,prologue,audio/prologue3/d1_danny.mp3,0.167,min,0.001,whisper-1
+2026-12-22T18:14:52,stt,prologue,audio/prologue3/d2_danny.mp3,0.168,min,0.001,whisper-1
+2026-12-22T18:14:55,stt,prologue,audio/prologue3/d3_danny.mp3,0.084,min,0.0005,whisper-1
+2026-12-22T18:17:59,stt,renders,renders/prologue.av.mp4,1.019,min,0.0061,whisper-1
+2026-12-22T18:18:26,stt,renders,renders/prologue.av.mp4,1.019,min,0.0061,whisper-1
+2026-12-22T19:25:39,video,prologue,gen/prologue3/e1.mp4,8.0,s,0.5712,Wan 3.0 720P refs=2
+2026-12-22T19:25:48,stt,prologue,gen/prologue3/e1.mp4,0.135,min,0.0008,whisper-1
+2026-12-22T19:27:28,stt,prologue,gen/prologue3/d1.mp4,0.167,min,0.001,whisper-1
+2026-12-22T19:27:31,stt,prologue,gen/prologue3/d2.mp4,0.168,min,0.001,whisper-1
+2026-12-22T19:27:43,voice,prologue,audio/prologue3/e1_danny.mp3,135.0,credits,0.0082,sts danny 8.1s
+2026-12-22T19:27:47,stt,prologue,audio/prologue3/e1_danny.mp3,0.135,min,0.0008,whisper-1
+2026-12-22T19:30:51,stt,renders,renders/prologue.av.mp4,1.056,min,0.0063,whisper-1
+2026-12-22T19:45:18,stt,renders,renders/act1.av.mp4,2.209,min,0.0133,whisper-1
+2026-12-22T19:45:28,stt,renders,renders/teaser.mp4,3.264,min,0.0196,whisper-1
+2026-12-22T19:48:47,image,act2a,gen/act2a/weather.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-22T19:48:47,image,act2a,gen/act2a/meme.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-22T19:48:53,image,act2a,gen/act2a/captcha.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-22T19:49:21,image,act2a,gen/act2a/feast0.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-22T19:50:48,stt,misc,audio/vo/a2_robot.wav,0.11,min,0.0007,whisper-1
+2026-12-22T19:51:56,video,act2a,gen/act2a/feast.mp4,8.0,s,0.5712,Wan 3.0 720P refs=1
+2026-12-22T19:52:23,stt,act2a,gen/act2a/feast.mp4,0.134,min,0.0008,whisper-1
+2026-12-22T20:08:14,stt,tmp,/tmp/seg_robot.wav,0.133,min,0.0008,whisper-1
+2026-12-22T20:08:22,stt,tmp,/tmp/seg_feast.wav,0.142,min,0.0008,whisper-1
+2026-12-22T20:08:24,stt,tmp,/tmp/seg_haha.wav,0.108,min,0.0007,whisper-1
+2026-12-22T20:08:27,stt,tmp,/tmp/seg_game.wav,0.116,min,0.0007,whisper-1
+2026-12-22T20:08:38,stt,misc,audio/vo/a2_haha.wav,0.091,min,0.0005,whisper-1
+2026-12-22T20:08:39,stt,misc,audio/vo/a2_game.wav,0.04,min,0.0002,whisper-1
+2026-12-22T20:08:53,stt,tmp,/tmp/hh.wav,0.094,min,0.0006,whisper-1
+2026-12-22T20:09:00,stt,tmp,/tmp/hh.wav,0.058,min,0.0003,whisper-1
+2026-12-22T20:09:03,stt,tmp,/tmp/hh.wav,0.104,min,0.0006,whisper-1
+2026-12-22T20:09:16,stt,tmp,/tmp/hh.wav,0.062,min,0.0004,whisper-1
+2026-12-22T20:09:20,stt,tmp,/tmp/hh.wav,0.056,min,0.0003,whisper-1
+2026-12-22T20:09:24,stt,tmp,/tmp/hh.wav,0.083,min,0.0005,whisper-1
+2026-12-22T20:14:00,stt,tmp,/tmp/seg_haha.wav,0.075,min,0.0004,whisper-1
+2026-12-22T20:14:02,stt,tmp,/tmp/seg_game.wav,0.067,min,0.0004,whisper-1
+2026-12-22T20:15:08,stt,tmp,/tmp/seg_robot.wav,0.133,min,0.0008,whisper-1
+2026-12-22T20:15:17,stt,tmp,/tmp/seg_feast.wav,0.142,min,0.0008,whisper-1
+2026-12-22T20:15:20,stt,tmp,/tmp/seg_haha.wav,0.075,min,0.0004,whisper-1
+2026-12-22T20:15:23,stt,tmp,/tmp/seg_game.wav,0.067,min,0.0004,whisper-1
+2026-12-22T20:15:33,stt,tmp,/tmp/h0.wav,0.056,min,0.0003,whisper-1
+2026-12-22T23:51:57,stt,sfx,audio/sfx/beat.wav,0.533,min,0.0032,whisper-1
+2026-12-22T23:52:21,stt,misc,audio/vo/a2b_eight.wav,0.025,min,0.0002,whisper-1
+2026-12-22T23:52:23,stt,misc,audio/vo/a2b_one.wav,0.018,min,0.0001,whisper-1
+2026-12-22T23:52:25,stt,misc,audio/vo/a2b_lmao.wav,0.112,min,0.0007,whisper-1
+2026-12-22T23:52:27,stt,misc,audio/vo/a2b_more.wav,0.034,min,0.0002,whisper-1
+2026-12-22T23:52:30,stt,misc,audio/vo/a2b_lot.wav,0.035,min,0.0002,whisper-1
+2026-12-23T01:14:32,image,act3a,gen/act3a/jd0.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-23T01:14:38,image,act3a,gen/act3a/pd0.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-23T01:15:06,image,act3a,gen/act3a/ks0.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-23T01:15:19,image,act3a,gen/act3a/bd0.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-23T01:15:33,image,act3a,gen/act3a/kd0.png,1.0,img,0.0638,Qwen-Image_pro refs=1
+2026-12-23T01:21:00,video,act3a,gen/act3a/ks1.mp4,12.0,s,0.8568,Wan 3.0 720P refs=1
+2026-12-23T01:22:22,video,act3a,gen/act3a/kd1.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-23T01:22:22,video,act3a,gen/act3a/bd1.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-23T01:22:22,video,act3a,gen/act3a/pd1.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-23T01:22:28,video,act3a,gen/act3a/jd1.mp4,15.0,s,1.071,Wan 3.0 720P refs=1
+2026-12-23T19:50:17,stt,act3a,gen/act3a/ks1.mp4,0.2,min,0.0012,whisper-1
+2026-12-23T19:50:20,stt,act3a,gen/act3a/kd1.mp4,0.25,min,0.0015,whisper-1
+2026-12-23T19:50:21,stt,act3a,gen/act3a/bd1.mp4,0.25,min,0.0015,whisper-1
+2026-12-23T19:50:23,stt,act3a,gen/act3a/jd1.mp4,0.25,min,0.0015,whisper-1
+2026-12-23T19:50:25,stt,act3a,gen/act3a/pd1.mp4,0.25,min,0.0015,whisper-1
+2026-12-23T19:51:24,voice,act3a,audio/vo/a3a_ks1.mp3,200.0,credits,0.0122,sts kevin 12.0s
+2026-12-23T19:51:25,voice,act3a,audio/vo/a3a_kd1.mp3,250.0,credits,0.0153,sts kevin 15.0s
+2026-12-23T19:51:25,voice,act3a,audio/vo/a3a_pd1.mp3,250.0,credits,0.0153,sts priya 15.0s
+2026-12-23T19:51:25,voice,act3a,audio/vo/a3a_jd1.mp3,250.0,credits,0.0153,sts jaylen 15.0s
+2026-12-23T19:51:25,voice,act3a,audio/vo/a3a_bd1.mp3,250.0,credits,0.0153,sts brooke 15.0s
+2026-12-23T19:51:32,stt,misc,audio/vo/a3a_jd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T19:51:34,stt,misc,audio/vo/a3a_pd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T19:51:35,stt,misc,audio/vo/a3a_bd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T19:51:37,stt,misc,audio/vo/a3a_kd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T19:51:55,voice,act3a,audio/vo/a3a_slow.wav,21.0,chars,0.0003,tts ai_new openai
+2026-12-23T19:52:08,video,act3a,gen/act3a/ks2.mp4,8.0,s,0.5712,Wan 3.0 720P refs=1
+2026-12-23T19:54:06,voice,act3a,audio/vo/a3a_ks2.mp3,134.0,credits,0.0082,sts kevin 8.0s
+2026-12-23T19:54:08,stt,misc,audio/vo/a3a_ks2.mp3,0.134,min,0.0008,whisper-1
+2026-12-23T20:02:21,stt,misc,audio/vo/a3a_bd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T20:02:22,stt,misc,audio/vo/a3a_kd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T20:02:25,stt,misc,audio/vo/a3a_jd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T20:02:28,stt,misc,audio/vo/a3a_pd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T20:02:31,stt,misc,audio/vo/a3a_ks1.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T21:19:15,sfx,act3a,audio/sfx/gen/fart1.mp3,150.0,credits,0.0092,"el sound: a single short wet realistic human fart, comedic, close micr"
+2026-12-23T21:19:17,sfx,act3a,audio/sfx/gen/fart2.mp3,150.0,credits,0.0092,"el sound: a single short wet realistic human fart, comedic, close micr"
+2026-12-23T21:19:19,sfx,act3a,audio/sfx/gen/fart3.mp3,150.0,credits,0.0092,"el sound: a single short wet realistic human fart, comedic, close micr"
+2026-12-23T21:19:20,sfx,act3a,audio/sfx/gen/fart4.mp3,150.0,credits,0.0092,"el sound: a single short wet realistic human fart, comedic, close micr"
+2026-12-23T21:19:45,sfx,act3a,audio/sfx/gen/fartb1.mp3,200.0,credits,0.0122,"el sound: long low rumbling human fart on a wooden chair, realistic fl"
+2026-12-23T21:19:47,sfx,act3a,audio/sfx/gen/fartb2.mp3,200.0,credits,0.0122,"el sound: long low rumbling human fart on a wooden chair, realistic fl"
+2026-12-23T21:19:48,sfx,act3a,audio/sfx/gen/fartb3.mp3,200.0,credits,0.0122,"el sound: long low rumbling human fart on a wooden chair, realistic fl"
+2026-12-23T21:19:50,sfx,act3a,audio/sfx/gen/fartb4.mp3,200.0,credits,0.0122,"el sound: long low rumbling human fart on a wooden chair, realistic fl"
+2026-12-23T21:21:50,image,cards,cast/sheets/loc_greg_office.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-23T21:22:03,image,cards,cast/greg.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-23T21:22:57,image,cards,cast/sofia.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-23T21:23:04,image,cards,cast/sheets/loc_library.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-23T21:23:49,image,act3a2,gen/act3a2/gd0.png,1.0,img,0.03,Qwen-Image refs=2
+2026-12-23T21:24:27,image,act3a,gen/act3a/lib0.png,1.0,img,0.03,Qwen-Image refs=2
+2026-12-23T21:26:59,video,act3a,gen/act3a/ks3.mp4,15.0,s,2.142,Wan 3.0 1080P refs=1
+2026-12-23T21:28:00,video,act3a2,gen/act3a2/gd1.mp4,12.0,s,0.8568,Wan 3.0 720P refs=1
+2026-12-23T21:28:25,video,act3a,gen/act3a/lib1.mp4,10.0,s,1.428,Wan 3.0 1080P refs=1
+2026-12-23T21:31:16,video,act3a,gen/act3a/ks4.mp4,12.0,s,1.7136,Wan 3.0 1080P refs=1
+2026-12-23T21:32:06,voice,misc,audio/vo/a3a_ks3.mp3,250.0,credits,0.0153,sts kevin 15.0s
+2026-12-23T21:32:28,stt,misc,audio/vo/a3a_ks3.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T21:32:38,stt,act3a2,gen/act3a2/gd1.wav,0.2,min,0.0012,whisper-1
+2026-12-23T21:32:59,voice,misc,audio/vo/a3a_kd1.mp3,250.0,credits,0.0153,sts kevin 15.0s
+2026-12-23T21:33:08,stt,misc,audio/vo/a3a_kd1.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T21:34:12,voice,misc,audio/vo/a3a_ks4.mp3,200.0,credits,0.0122,sts kevin 12.0s
+2026-12-23T21:34:21,stt,misc,audio/vo/a3a_ks4.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T21:34:41,voice,misc,audio/vo/a3a_lib1.mp3,167.0,credits,0.0102,sts sofia 10.0s
+2026-12-23T21:34:51,stt,misc,audio/vo/a3a_lib1.mp3,0.167,min,0.001,whisper-1
+2026-12-23T21:36:45,image,act3a,gen/act3a/mom.png,1.0,img,0.025,Qwen-Image refs=0
+2026-12-23T21:37:40,voice,act3a2,audio/vo/a3a2_gd1.mp3,200.0,credits,0.0122,sts greg 12.0s
+2026-12-23T21:38:05,stt,act3a2,audio/vo/a3a2_gd1.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T21:44:41,stt,misc,audio/vo/a3a_ks3.mp3,0.251,min,0.0015,whisper-1
+2026-12-23T23:17:40,image,act3b,gen/act3b/a0.png,1.0,img,0.0275,Qwen-Image refs=1
+2026-12-23T23:21:26,video,act3b,gen/act3b/a1.mp4,12.0,s,0.8568,Wan 3.0 720P refs=1
+2026-12-23T23:32:05,stt,act3b,gen/act3b/a1.wav,0.2,min,0.0012,whisper-1
+2026-12-23T23:34:00,voice,act3b,audio/vo/a3b_anchor.mp3,200.0,credits,0.0122,sts anchor 12.0s
+2026-12-23T23:34:01,stt,act3b,audio/vo/a3b_anchor.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T23:53:28,stt,misc,audio/vo/a3b_anchor.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T23:53:34,stt,act3b,gen/act3b/a1.wav,0.2,min,0.0012,whisper-1
+2026-12-23T23:54:09,voice,tmp,/tmp/anc1.mp3,200.0,credits,0.0122,sts anchor 12.0s
+2026-12-23T23:54:11,stt,tmp,/tmp/anc1.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T23:54:16,voice,tmp,/tmp/anc2.mp3,200.0,credits,0.0122,sts anchor 12.0s
+2026-12-23T23:54:20,stt,tmp,/tmp/anc2.mp3,0.2,min,0.0012,whisper-1
+2026-12-23T23:54:25,voice,tmp,/tmp/anc3.mp3,200.0,credits,0.0122,sts anchor 12.0s
+2026-12-23T23:54:27,stt,tmp,/tmp/anc3.mp3,0.2,min,0.0012,whisper-1
+2026-12-24T00:10:12,image,climax,gen/climax/k0.png,2.0,img,0.0575,Qwen-Image refs=3
+2026-12-24T00:12:03,image,climax,gen/climax/k1.png,2.0,img,0.0575,Qwen-Image refs=3
+2026-12-24T00:13:41,image,climax,gen/climax/k2.png,2.0,img,0.055,Qwen-Image refs=2
+2026-12-24T00:17:00,video,climax,gen/climax/v12.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-24T00:17:36,stt,climax,gen/climax/v12.wav,0.167,min,0.001,whisper-1
+2026-12-24T00:20:49,video,climax,gen/climax/v13.mp4,8.0,s,0.5712,Wan 3.0 720P refs=1
+2026-12-24T00:28:02,video,climax,gen/climax/v13.mp4,8.0,s,0.5712,Wan 3.0 720P refs=1
+2026-12-24T00:35:23,video,climax,gen/climax/v13b.mp4,8.0,s,0.5712,Wan 3.0 720P refs=1
+2026-12-24T00:39:09,video,climax,gen/climax/v14.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-24T00:39:16,stt,climax,gen/climax/v14.wav,0.167,min,0.001,whisper-1
+2026-12-24T00:42:40,video,climax,gen/climax/v14.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-24T00:42:45,stt,climax,gen/climax/v14.wav,0.167,min,0.001,whisper-1
+2026-12-24T00:44:23,video,climax,gen/climax/v14.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-24T00:44:29,stt,climax,gen/climax/v14.wav,0.167,min,0.001,whisper-1
+2026-12-24T00:45:54,image,climax,gen/climax/k3.png,2.0,img,0.0525,Qwen-Image refs=1
+2026-12-24T00:49:43,video,climax,gen/climax/v14.mp4,10.0,s,0.714,Wan 3.0 720P refs=2
+2026-12-24T00:50:29,stt,climax,gen/climax/v14.wav,0.168,min,0.001,whisper-1
+2026-12-24T00:55:41,video,climax,gen/climax/v15.mp4,5.0,s,0.357,Wan 3.0 720P refs=1
+2026-12-24T00:56:43,voice,climax,audio/vo/climax/danny_onit.mp3,33.0,credits,0.002,sts danny 2.0s
+2026-12-24T00:57:02,voice,climax,audio/vo/climax/danny14.mp3,168.0,credits,0.0103,sts danny 10.1s
+2026-12-24T00:57:10,voice,climax,audio/vo/climax/tasha.mp3,54.0,credits,0.0033,tts tasha eleven_multilingual_v2
+2026-12-24T00:57:23,stt,climax,audio/vo/climax/danny_onit.mp3,0.033,min,0.0002,whisper-1
+2026-12-24T00:57:32,stt,climax,audio/vo/climax/danny14.mp3,0.168,min,0.001,whisper-1
+2026-12-24T00:57:40,stt,climax,audio/vo/climax/tasha.mp3,0.059,min,0.0004,whisper-1
+2026-12-24T00:58:01,voice,climax,audio/vo/climax/ai_warm.wav,66.0,chars,0.001,tts ai_warm openai
+2026-12-24T00:58:26,stt,climax,audio/vo/climax/ai_warm.wav,0.095,min,0.0006,whisper-1
+2026-12-24T00:58:51,sfx,climax,audio/sfx/gen/climax/crt_off1.mp3,200.0,credits,0.0122,"el sound: old CRT television switched off: soft electric thump, high-p"
+2026-12-24T00:58:54,sfx,climax,audio/sfx/gen/climax/crt_off2.mp3,200.0,credits,0.0122,"el sound: old CRT television switched off: soft electric thump, high-p"
+2026-12-24T00:58:59,sfx,climax,audio/sfx/gen/climax/santa_hiss1.mp3,600.0,credits,0.0366,el sound: inflatable christmas yard decoration blower fan starting up 
+2026-12-24T00:59:03,sfx,climax,audio/sfx/gen/climax/santa_hiss2.mp3,600.0,credits,0.0366,el sound: inflatable christmas yard decoration blower fan starting up 
+2026-12-24T00:59:07,sfx,climax,audio/sfx/gen/climax/grid_off1.mp3,300.0,credits,0.0183,"el sound: huge power grid shutting down, deep electric thump followed "
+2026-12-24T00:59:12,sfx,climax,audio/sfx/gen/climax/grid_off2.mp3,300.0,credits,0.0183,"el sound: huge power grid shutting down, deep electric thump followed "
+2026-12-24T00:59:19,sfx,climax,audio/sfx/gen/climax/door.mp3,400.0,credits,0.0244,"el sound: metal sectional garage door rolling up on its track, chain m"
+2026-12-24T01:12:59,image,postcredits,gen/postcredits/p1.png,2.0,img,0.0525,Qwen-Image refs=1
+2026-12-24T01:16:29,video,postcredits,gen/postcredits/v16.mp4,10.0,s,0.714,Wan 3.0 720P refs=1
+2026-12-24T01:18:08,video,postcredits,gen/postcredits/v16.mp4,10.0,s,0.714,Wan 3.0 720P refs=2
+2026-12-24T01:21:49,video,postcredits,gen/postcredits/v16.mp4,10.0,s,1.428,Wan 3.0 1080P refs=1

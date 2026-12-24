@@ -1,0 +1,5558 @@
+{
+ "duration": 310.03338739328586,
+ "from": 0,
+ "to": 310.03338739328586,
+ "cues": [
+  {
+   "at": 0,
+   "src": "audio/sfx/room.wav",
+   "gain": -31,
+   "loop": true,
+   "dur": 196.8300799648709,
+   "fade": 0.3
+  },
+  {
+   "at": 221.8300799648709,
+   "src": "audio/sfx/room.wav",
+   "gain": -31,
+   "loop": true,
+   "dur": 88.20330742841497,
+   "fadein": 0.4,
+   "fade": 2
+  },
+  {
+   "at": 196.8300799648709,
+   "src": "audio/sfx/room.wav",
+   "gain": -19,
+   "loop": true,
+   "dur": 25,
+   "offset": 7
+  },
+  {
+   "at": 0,
+   "src": "audio/sfx/fan.wav",
+   "gain": -32,
+   "loop": true,
+   "dur": 196.8300799648709,
+   "fade": 0.3
+  },
+  {
+   "at": 221.8300799648709,
+   "src": "audio/sfx/fan.wav",
+   "gain": -32,
+   "loop": true,
+   "dur": 88.20330742841497,
+   "fadein": 0.4,
+   "fade": 2
+  },
+  {
+   "at": 154.89674520841734,
+   "src": "audio/vo/a3a_ks3.mp3",
+   "gain": -2,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 169.91674520841735,
+   "src": "audio/vo/a3a_ks4.mp3",
+   "gain": -2,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 160.49674520841734,
+   "src": "audio/sfx/ding.wav",
+   "gain": -16,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 170.34674520841733,
+   "src": "audio/sfx/click.wav",
+   "gain": -16,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 170.47674520841736,
+   "src": "audio/sfx/click.wav",
+   "gain": -16,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 171.09674520841733,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -24,
+   "filter": "highpass=f=160,lowpass=f=7000",
+   "dur": 2.2,
+   "fade": 0.3
+  },
+  {
+   "at": 173.49674520841734,
+   "src": "audio/sfx/fart.wav",
+   "gain": -17,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 196.8300799648709,
+   "src": "audio/vo/a3a_bd1.mp3",
+   "gain": -10,
+   "vo": true,
+   "filter": "highpass=f=110"
+  },
+  {
+   "at": 198.03007996487088,
+   "src": "audio/vo/a3a_kd1.mp3",
+   "gain": -10,
+   "vo": true,
+   "filter": "highpass=f=110"
+  },
+  {
+   "at": 198.7300799648709,
+   "src": "audio/vo/a3a_jd1.mp3",
+   "gain": -10,
+   "vo": true,
+   "filter": "highpass=f=110"
+  },
+  {
+   "at": 197.8300799648709,
+   "src": "audio/vo/a3a_pd1.mp3",
+   "gain": -10,
+   "vo": true,
+   "filter": "highpass=f=110"
+  },
+  {
+   "at": 15.707871591377886,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -20,
+   "d": 0.1
+  },
+  {
+   "at": 17.407871591377887,
+   "src": "audio/sfx/pop.wav",
+   "gain": -18
+  },
+  {
+   "at": 32.89062131000948,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -20
+  },
+  {
+   "at": 39.35062131000947,
+   "src": "audio/sfx/hdd_long.wav",
+   "gain": -20,
+   "dur": 3.6,
+   "fade": 0.5
+  },
+  {
+   "at": 43.20062131000947,
+   "src": "audio/sfx/ding.wav",
+   "gain": -16
+  },
+  {
+   "at": 48.04062131000947,
+   "src": "audio/sfx/pop.wav",
+   "gain": -18
+  },
+  {
+   "at": 53.370170969049,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 57.37504441982291,
+   "src": "audio/sfx/pop.wav",
+   "gain": -20
+  },
+  {
+   "at": 59.77504441982291,
+   "src": "audio/sfx/buzz.wav",
+   "gain": -22
+  },
+  {
+   "at": 60.67504441982291,
+   "src": "audio/sfx/pop.wav",
+   "gain": -20
+  },
+  {
+   "at": 64.44653663286665,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 70.80111973737154,
+   "src": "audio/sfx/pop.wav",
+   "gain": -20
+  },
+  {
+   "at": 73.20111973737153,
+   "src": "audio/sfx/pop.wav",
+   "gain": -20
+  },
+  {
+   "at": 80.51353783516205,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 83.48548935186504,
+   "src": "audio/sfx/msg.wav",
+   "gain": -20
+  },
+  {
+   "at": 84.38548935186505,
+   "src": "audio/sfx/buzz.wav",
+   "gain": -22
+  },
+  {
+   "at": 85.68548935186504,
+   "src": "audio/sfx/blip_end.wav",
+   "gain": -18
+  },
+  {
+   "at": 86.68548935186504,
+   "src": "audio/sfx/msg.wav",
+   "gain": -20
+  },
+  {
+   "at": 90.3433082360177,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 96.39124247469624,
+   "src": "audio/sfx/buzz.wav",
+   "gain": -22
+  },
+  {
+   "at": 104.26111406434968,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 104.91111406434969,
+   "src": "audio/vo/a3a_fred.wav",
+   "gain": -10,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 115.66782124101738,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 116.31782124101738,
+   "src": "audio/vo/a3a_fred.wav",
+   "gain": -14,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000",
+   "dur": 2.6,
+   "fade": 0.3
+  },
+  {
+   "at": 124.65782124101739,
+   "src": "audio/sfx/drone.wav",
+   "gain": -24,
+   "dur": 5,
+   "fade": 1.2,
+   "fadein": 1
+  },
+  {
+   "at": 130.81250225022637,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 141.03674520841736,
+   "src": "audio/sfx/pop.wav",
+   "gain": -20
+  },
+  {
+   "at": 148.03674520841736,
+   "src": "audio/sfx/pop.wav",
+   "gain": -18
+  },
+  {
+   "at": 151.25674520841736,
+   "src": "audio/sfx/ding.wav",
+   "gain": -14
+  },
+  {
+   "at": 154.39674520841734,
+   "src": "audio/sfx/whoosh.wav",
+   "gain": -20
+  },
+  {
+   "at": 183.46271018232304,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 184.112710182323,
+   "src": "audio/vo/a3a_ks4.mp3",
+   "gain": -4,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000",
+   "offset": 2.2,
+   "dur": 7.2,
+   "fade": 0.4
+  },
+  {
+   "at": 185.51271018232302,
+   "src": "audio/sfx/fart.wav",
+   "gain": -17,
+   "filter": "highpass=f=160,lowpass=f=7000",
+   "d": 1.4
+  },
+  {
+   "at": 192.5800799648709,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 196.4800799648709,
+   "src": "audio/sfx/glitch.wav",
+   "gain": -12,
+   "d": -0.35
+  },
+  {
+   "at": 201.43007996487088,
+   "src": "audio/sfx/join.wav",
+   "gain": -16,
+   "d": 4.599999999999994
+  },
+  {
+   "at": 206.15007996487088,
+   "src": "audio/sfx/msg.wav",
+   "gain": -14,
+   "d": 9.319999999999993
+  },
+  {
+   "at": 213.93007996487088,
+   "src": "audio/sfx/blip_end.wav",
+   "gain": -20,
+   "d": 17.099999999999994
+  },
+  {
+   "at": 214.43007996487088,
+   "src": "audio/sfx/pixelate.wav",
+   "gain": -23,
+   "d": 17.599999999999994
+  },
+  {
+   "at": 215.03007996487088,
+   "src": "audio/sfx/pixelate.wav",
+   "gain": -23,
+   "d": 18.19999999999999
+  },
+  {
+   "at": 215.6300799648709,
+   "src": "audio/sfx/pixelate.wav",
+   "gain": -23,
+   "d": 18.80000000000001
+  },
+  {
+   "at": 216.43007996487088,
+   "src": "audio/sfx/msg.wav",
+   "gain": -14,
+   "d": 19.599999999999994
+  },
+  {
+   "at": 217.3300799648709,
+   "src": "audio/sfx/msg.wav",
+   "gain": -14,
+   "d": 20.5
+  },
+  {
+   "at": 221.53007996487088,
+   "src": "audio/sfx/glitch.wav",
+   "gain": -12,
+   "d": -0.3
+  },
+  {
+   "at": 223.48872012658302,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 230.45872012658302,
+   "src": "audio/sfx/ding.wav",
+   "gain": -14
+  },
+  {
+   "at": 234.25158870089808,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 237.88778815161393,
+   "src": "audio/sfx/msg.wav",
+   "gain": -18
+  },
+  {
+   "at": 238.78778815161394,
+   "src": "audio/sfx/msg.wav",
+   "gain": -20
+  },
+  {
+   "at": 239.63778815161393,
+   "src": "audio/sfx/msg.wav",
+   "gain": -20
+  },
+  {
+   "at": 240.48778815161393,
+   "src": "audio/sfx/msg.wav",
+   "gain": -20
+  },
+  {
+   "at": 243.33183164848163,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 251.32576358319085,
+   "src": "audio/sfx/hdd_soft.wav",
+   "gain": -22,
+   "dur": 0.8,
+   "fade": 0.2
+  },
+  {
+   "at": 251.97576358319083,
+   "src": "audio/vo/a3a_lib1.mp3",
+   "gain": -3,
+   "vo": true,
+   "filter": "highpass=f=160,lowpass=f=7000"
+  },
+  {
+   "at": 262.79576358319076,
+   "src": "audio/sfx/ding.wav",
+   "gain": -14
+  },
+  {
+   "at": 265.31576358319074,
+   "src": "audio/sfx/pop.wav",
+   "gain": -16
+  },
+  {
+   "at": 272.7157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 6,
+   "rate": 1.3
+  },
+  {
+   "at": 274.1157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 7.399999999999977,
+   "rate": 1.3
+  },
+  {
+   "at": 275.01576358319073,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 8.300000000000011,
+   "rate": 1.3
+  },
+  {
+   "at": 275.51576358319073,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 8.800000000000011,
+   "rate": 1.3
+  },
+  {
+   "at": 277.1157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 10.399999999999977,
+   "rate": 1.3
+  },
+  {
+   "at": 277.7157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 11,
+   "rate": 1.3
+  },
+  {
+   "at": 278.1157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 11.399999999999977,
+   "rate": 1.3
+  },
+  {
+   "at": 279.51576358319073,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 12.800000000000011,
+   "rate": 1.3
+  },
+  {
+   "at": 280.1157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 13.399999999999977,
+   "rate": 1.3
+  },
+  {
+   "at": 280.6157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 13.899999999999977,
+   "rate": 1.3
+  },
+  {
+   "at": 280.9157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 14.199999999999989,
+   "rate": 1.3
+  },
+  {
+   "at": 281.2157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 14.5,
+   "rate": 1.3
+  },
+  {
+   "at": 281.9157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 15.199999999999989,
+   "rate": 1.3
+  },
+  {
+   "at": 282.31576358319074,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 15.600000000000023,
+   "rate": 1.3
+  },
+  {
+   "at": 282.9157635831907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -18,
+   "d": 16.19999999999999,
+   "rate": 1.3
+  },
+  {
+   "at": 267.01576358319073,
+   "src": "audio/sfx/pop.wav",
+   "gain": -22,
+   "d": 0.30000000000001137
+  },
+  {
+   "at": 268.51576358319073,
+   "src": "audio/sfx/pop.wav",
+   "gain": -22,
+   "d": 1.8000000000000114
+  },
+  {
+   "at": 270.01576358319073,
+   "src": "audio/sfx/pop.wav",
+   "gain": -22,
+   "d": 3.3000000000000114
+  },
+  {
+   "at": 271.51576358319073,
+   "src": "audio/sfx/pop.wav",
+   "gain": -22,
+   "d": 4.800000000000011
+  },
+  {
+   "at": 269.31576358319074,
+   "src": "audio/sfx/ding.wav",
+   "gain": -22,
+   "d": 2.6000000000000227
+  },
+  {
+   "at": 278.31576358319074,
+   "src": "audio/sfx/ding.wav",
+   "gain": -22,
+   "d": 11.600000000000023
+  },
+  {
+   "at": 282.1157635831907,
+   "src": "audio/sfx/ding.wav",
+   "gain": -22,
+   "d": 15.399999999999977
+  },
+  {
+   "at": 286.31576358319074,
+   "src": "audio/sfx/ding.wav",
+   "gain": -22,
+   "d": 19.600000000000023
+  },
+  {
+   "at": 284.7157635831907,
+   "src": "audio/sfx/hdd_long.wav",
+   "gain": -20,
+   "dur": 6.4,
+   "fade": 0.8
+  },
+  {
+   "at": 300.4333873932858,
+   "src": "audio/sfx/riser.wav",
+   "gain": -16,
+   "dur": 6.5,
+   "fade": 1.5
+  },
+  {
+   "at": 305.0333873932858,
+   "src": "audio/vo/a3a_slow.wav",
+   "gain": -3,
+   "vo": true
+  },
+  {
+   "at": 18.987871591377885,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 23.777871591377885,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 24.857871591377883,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 26.22787159137788,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 30.04787159137788,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 30.86787159137788,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 31.88787159137788,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 36.97062131000948,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 38.090621310009475,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 39.21062131000947,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 45.58062131000947,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 47.90062131000947,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 52.02062131000947,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 54.600170969049,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 57.23504441982291,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 63.20504441982291,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 67.87653663286666,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 70.66111973737154,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 75.58111973737152,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 78.10111973737152,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 78.77111973737152,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 81.74353783516206,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 88.81548935186504,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 91.57330823601771,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 93.91124247469624,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 95.35124247469624,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 99.97124247469624,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 102.49124247469624,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 103.16124247469624,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 114.6411140643497,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 120.49782124101739,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 123.51782124101739,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 129.8878212410174,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 137.14250225022636,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 140.89674520841737,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 150.61674520841737,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 153.43674520841736,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 154.25674520841736,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 182.42674520841734,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 191.64271018232301,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 201.43007996487088,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 204.78007996487088,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 222.6600799648709,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 229.81872012658303,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 232.63872012658302,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 233.308720126583,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 235.48158870089807,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 242.66778815161393,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 250.1118316484816,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 262.1557635831908,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 264.97576358319077,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 275.69576358319074,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 279.2957635831907,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 283.69576358319074,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 294.8957635831907,
+   "src": "audio/sfx/click.wav",
+   "gain": -13
+  },
+  {
+   "at": 1.3667694584946448,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.4130207931217869,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.4932048532831075,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.5632978069905932,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.5994985079700652,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.6434244369599786,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.7541714713867016,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.814915908771478,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.908604133223821,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 1.9886432757586687,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.1130225083437684,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.1776653837112097,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.256457348976887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.3099080062690116,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.3970809783630562,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.44783456908019,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.506523509639868,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.586630642320978,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.6377683530647507,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.6897755263276553,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.754967115807048,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.833987774742194,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.913082489997574,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 2.969480823015048,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 3.058056527107813,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 3.926074531087455,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.10685544660383,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.1554477959780955,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.1965449794494445,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.255455232834247,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.304335567097274,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.347461730036481,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.415097047711772,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.446059414482353,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.504136908284391,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.554875072712368,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.60986115907348,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.678722436772117,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.7313073059453234,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.821817146449686,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.86590449713302,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.925961140014954,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 4.958308159193527,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.031165966968877,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.0825227169197,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.113758470801833,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.179057461156847,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.218222876922095,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.275444045067688,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.315434348737089,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.3684262940921,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.424540102280631,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.491611237737902,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.533508069422606,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.585611836857527,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 5.6411067220183035,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.148157346694909,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.205369252985443,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.252232706549173,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.353143154082109,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.3885953152335855,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.423720309844737,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.4655016687811395,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.527943897290344,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.596077221282753,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.660329999584713,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.736768142888908,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.806438143969452,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.85345883571985,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.905061702146073,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 6.962847494032088,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.0262499648265555,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.076832290304703,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.136838133677873,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.182256714661136,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.275003469599272,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.336049223653057,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.377116168639449,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.448774308809168,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.486370598946489,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 7.540993089703247,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.142627714235099,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.194263700583857,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.237936101971304,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.311347640588481,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.3452531119447,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.4441584651587,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.483517139233458,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.518601434650112,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.551238487510936,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.619171415611365,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.698364991729179,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.763521724434495,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.842444694901507,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.871838413870362,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.92389533062322,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 8.967632918550981,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.01344165222047,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.55932024496064,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.61075947460034,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.675200987309767,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.7432477638633,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.771889616988718,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.845346778414013,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.894167609587353,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 9.950806369255185,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.01566137299352,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.070127291814995,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.139043860293011,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.189204182284122,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.230025576430583,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.295476080290332,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.348061825944525,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.41638812704567,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.447866450886389,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.481356428355129,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.537278691582626,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.595279256512992,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.634468937194997,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 10.6676662682399,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 11.845468308638065,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 11.896159443701217,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 11.941235753408405,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.005380182136733,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.060839264054787,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.108639547465808,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.147218681913099,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.194082322005391,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.269548872423323,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.310156617178171,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.370051472370468,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.445715664976301,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.520777240188085,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.556069876482763,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.59950810243784,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.672703879256826,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.747784755702515,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.810859306125977,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.843985222860619,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.932642392526423,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 12.99371821201601,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.062937201112033,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.144991975244938,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.178933736891848,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.250679913503326,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.305521313733244,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.355266688635693,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.405245521340408,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.508652980064214,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.539869851044857,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.570613061290196,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.624632861626097,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.655882522814695,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.691077230558673,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.760272584746708,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.80219292431223,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 13.857871591377886,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 19.627871591377886,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 20.527871591377885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 20.877871591377886,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 20.927871591377887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 20.977871591377887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.027871591377885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.077871591377885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.127871591377886,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.177871591377887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.227871591377887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.277871591377885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.327871591377885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 21.377871591377886,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 22.027871591377885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 22.727871591377884,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.08254951746342,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.114445052027506,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.154622505838624,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.220707404601875,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.28504178437108,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.35891323724191,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.42244457703479,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.494936343776345,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.55632315941269,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.620720853782124,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.68198357205561,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.720621310009484,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 32.77062131000948,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 51.34062131000947,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 51.41062131000947,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.18726570032522,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.21190475695738,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.25390715993285,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.29020837629377,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.31706960697886,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.3620214889243,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.41075398400553,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.455384229319634,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.502039780168104,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.532546941759655,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.57127071575756,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.618053383432446,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.64818549689301,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.70087040850893,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.75836876244379,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.810991658178956,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.858800511784224,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.90891636834302,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 52.955630158746125,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.0001821774401,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.048376681136354,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.101391205996656,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.13489970848778,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.167413353850314,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.200170969049005,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 53.250170969049,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.773949951268,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.80373640158167,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.837069034522955,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.86710157816823,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.91268454644011,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.95186285606627,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 54.986875317130796,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.03855118835169,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.065146148687795,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.11515848920103,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.15855443977991,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.19050834350188,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.24022602006459,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.273669364949676,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.32519893211178,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.36025387174691,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.396311782377104,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.43675694060608,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.462072286407505,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.5071528321036,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.54083234640258,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.587332941494104,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.63707789081235,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.67808060059798,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.72498319071592,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.746604228084685,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.7938532581779,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.82818515722245,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.85126376952457,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.876869537858816,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.92102441780394,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.96407147235399,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 55.99359006266838,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.04498213008238,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.071693901776754,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.09594295048875,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.13156540525293,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.185044419822916,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.23504441982291,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 56.325044419822916,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.376378008059554,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.413770677878865,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.448035629234376,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.48008052492805,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.51838869392679,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.546373794569554,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.601905112022216,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.62547856956061,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.6652597169291,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.70648599042008,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.74053746890142,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.76843776467869,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.79728589445538,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.84954452576322,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.88302019669751,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.92296537076328,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 63.972782844190874,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.02693199188883,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.07199360042263,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.11255220949084,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.16256304096324,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.1914461271675,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.244555468061,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.27653663286665,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 64.32653663286665,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.04419163351352,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.08328679714819,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.10858884135321,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.13107684885891,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.17270986019835,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.21802959661173,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.2662514242463,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.29924043175156,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.31918720546713,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.36962960801783,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.40471671273453,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.45038180505918,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.49173797213001,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.53937499819708,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.57908041471117,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.60969672517615,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.65355961858018,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.69964392940415,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.73264932209986,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.77530907203966,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.80585200906735,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.84900556249346,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.89822501775642,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.93648190430012,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 68.9843223311497,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.01196942171782,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.06020673022012,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.08003301261807,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.1444235427085,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.16576621281115,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.21028345065297,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.24518492656809,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.26564168001484,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.31424512418552,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.36601106547103,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.39982121330064,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.46450395908197,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.5025878441578,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.54030647245241,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.61111973737154,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.66111973737154,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 69.75111973737154,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 78.94441083934242,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 78.96956775754256,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.0189923953178,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.07362198417086,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.12931852727928,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.17996030961686,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.23384273183855,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.27945202613893,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.33024987978851,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.36818934724775,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.4055277486474,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.45626859950697,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.51312770860092,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.53771121321341,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.56436374763926,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.62038452320753,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.65210869395717,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.7061749040146,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.76303975492452,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.80109965155971,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.82855145378755,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.87244429944937,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.91968276128432,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 79.9747545517308,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.02556945807395,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.06490768372294,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.10924666336308,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.13876137056552,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.17949729648556,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.23229231720472,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.27439491958737,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.3004506377954,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.34353783516205,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 80.39353783516205,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 81.92145572334293,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 81.95581307687104,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 81.99038419843075,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.0238812321045,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.06666284184436,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.10872821836702,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.1396108216765,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.18911230301332,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.22368489018352,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.26954973960365,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.30843623519692,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.33838797873345,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.37685513119139,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.43018978430281,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.47309011610564,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.50558044631572,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.52779359680021,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.57611015584847,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.63430392443533,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.68030325918028,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.71237290946483,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.74637276382974,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.76851823159043,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.80344963505142,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.84558824108619,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.89548935186504,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 82.94548935186504,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 83.03548935186504,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 83.36548935186504,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.00912167530215,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.06479348534867,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.08992019120724,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.14405861008642,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.17956085508523,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.20974716816242,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.24201547975491,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.29121592272642,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.34101715828274,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.3933831109748,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.42227797113898,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.47439601021976,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.518039642113,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.57211649571212,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.60081080497613,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.633388285543,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.68344147770611,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.72196586052924,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.7710291597548,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.79577167984797,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.83076704087024,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.8803918566453,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.9313911991615,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 89.97993006453837,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 90.0314577411552,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 90.08222768813206,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 90.12413453463508,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 90.1733082360177,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 90.2233082360177,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 91.75350121609796,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 91.80244038208339,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 91.85461223010593,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 91.90376800312045,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 91.95827995043875,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 91.98422043359831,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.01691010730103,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.05099369466258,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.08056260380282,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.10758061745598,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.17366080357665,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.20692773722887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.25871516639045,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.2822541655776,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.3453595207459,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.39490851106521,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.46444788051048,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.52025306554538,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.56657036018372,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.62348564943115,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.67761341918276,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.70037281453395,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.75417569999138,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.80010640546972,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.84130728455258,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.89054078863175,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.94738949192286,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 92.99427855716318,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.02278360746996,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.06119508145792,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.09682014502066,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.15101570582746,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.2071478277481,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.2465960815713,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.2776111343566,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 93.33124247469624,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 94.05124247469624,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 94.14124247469624,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.333465773091,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.37868562734191,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.40872372698335,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.4452216791097,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.49594660146495,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.51834305008059,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.54513467478758,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.59903309495975,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.65455409081885,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.70552887408928,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.75247144620447,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.80474773622325,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.83662635872186,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.89186657160195,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.92875881966366,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.95166903235156,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 103.9799455304668,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 104.00512226863663,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 104.06150726536237,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 104.09111406434968,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 104.14111406434968,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 114.80826092726647,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 114.85780158430263,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 114.91348517922472,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 114.95346798729709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 114.98991325752802,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.03762220084096,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.0860861758797,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.1324956358099,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.16015219472793,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.18896021109853,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.2117197955768,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.26029431892724,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.28629126189587,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.3150226589059,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.36324913433367,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.38539178884515,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.44099260575486,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.49782124101738,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 115.54782124101737,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.08456126256928,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.11920737929097,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.17413916239175,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.22816285921218,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.26985801211754,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.3218150849353,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.35344775473578,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.37706185728604,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.43272888632012,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.47034468623875,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.50152595705802,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.554575626294,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.603248199678,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.64250225022636,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 130.69250225022637,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.33810420789703,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.41899157718436,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.44803259831087,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.50354259452016,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.54921760478214,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.5754787339519,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.60808419725907,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.66715661643065,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.74226080329862,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.7915729220289,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.8471105656957,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.88903616455437,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.93081566930752,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 137.98525299847856,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.0113048681557,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.04612478341573,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.12017126225095,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.14614159922849,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.2112783394923,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.27458083043436,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.33058490855012,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.37403004401816,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.43587171630048,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.49390007619184,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.53213891963895,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.58051347008205,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.61516091849063,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.6684074343111,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.70781098212572,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.73522805464793,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.7598957534518,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.78545914634134,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.8377139460603,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.91003507301212,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.94132426937816,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 138.98000355198607,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.03299125852735,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.10663019846763,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.16264100772253,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.19167570591046,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.21634774338145,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.2925279236049,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.32597062502523,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.3818919909788,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.43045036376122,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.4606335264635,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.50898824453967,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.5557617198227,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.59728096755322,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.6347601042842,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.6939214887708,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.73168754233987,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.75624245223986,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.84674520841736,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.89674520841737,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 139.98674520841737,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.58890714689196,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.62325775245557,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.67304992097,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.72956070485347,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.7659894144906,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.8176297520452,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.8413837509496,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.8691804319666,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.90351745357566,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.93447769990908,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.96254270404154,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 182.98719845377943,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.03748322100498,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.08816490793973,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.11938971143888,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.15907205509828,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.1829783517513,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.23815876326668,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.2615743150246,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.29271018232302,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 183.34271018232303,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 191.8072915688455,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 191.86012760677482,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 191.91650853666513,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 191.95391601609518,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.00135150631024,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.0252016246866,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.07863706380374,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.12908406633832,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.1756623797329,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.21127655293307,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.24003874238338,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.29068500561323,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.34749368054426,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.37067059418303,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.41007996487087,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 192.46007996487089,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 204.8300799648709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 204.88341329820423,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 204.93674663153755,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 204.9900799648709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.04341329820423,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.09674663153757,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.15007996487088,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.20341329820423,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.25674663153757,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.31007996487088,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.36341329820422,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.41674663153756,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.47007996487088,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.52341329820422,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.57674663153756,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.6300799648709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.68341329820421,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.73674663153756,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.7900799648709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.8434132982042,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.89674663153755,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 205.9500799648709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 206.00341329820424,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 206.1300799648709,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 222.83067063438486,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 222.8745129132237,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 222.91783563274896,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 222.96395129521753,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.01934067470214,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.0493285820172,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.07270469341188,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.10416560377314,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.15152652731385,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.17710362426976,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.2078014157697,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.23170267454134,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.2818801518318,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.318720126583,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 223.368720126583,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.4732664881119,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.49808291742954,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.54381796677953,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.59665119638413,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.63030989692277,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.6799186553962,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.70212468703383,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.74197820417547,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.78690760797554,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.81809557228527,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.863032465551,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.91506892168357,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 233.95874191265378,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 234.00846375152202,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 234.0477851775237,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 234.08158870089807,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 234.13158870089808,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.65822842957706,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.68010206448847,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.7260898330216,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.7518773486735,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.79320396854595,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.82833312256147,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.84624498941974,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.87618515882127,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.9191170865132,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.9467969717148,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 235.99055611666412,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.02909731329873,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.0547788355416,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.10708431884743,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.1336467727784,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.17730878089324,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.20706229600046,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.2304562636414,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.25628367253267,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.29481913425718,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.31726386245808,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.36420033825758,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.38385181087546,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.43119293689676,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.45419665913084,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.4935200580647,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.5296241899935,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.5706770769385,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.6144196189688,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.63426163937004,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.6797941540142,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.70728336424503,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.74389281356193,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.79061215556106,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.82370352750445,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.86913178959026,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.90692572344847,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.9367276968638,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 236.96223346570454,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.00028731032305,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.04550524624918,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.11130098854477,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.1541444786069,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.18511350635833,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.20974505500496,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.23365154479617,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.29778815161393,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.34778815161394,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.43778815161394,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 237.76778815161393,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 242.83996736913633,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 242.87052226345057,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 242.89258045431168,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 242.946939456626,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 242.9756748645663,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 243.02222816268744,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 243.05615627322044,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 243.10676669217972,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 243.13656610832476,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 243.1618316484816,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 243.21183164848162,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.29654615646396,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.3431406370376,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.3841190758448,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.4268898718887,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.4712973315603,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.5020233802696,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.52945577531432,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.5717138889421,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.6219525831655,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.6730608926599,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.6949819140243,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.7443310570567,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.7859501244888,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.83243866535727,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.86500323250792,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.89343026829093,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.9422601856852,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 250.96561230181248,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 251.02285347089426,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 251.05262341466698,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 251.08904264895705,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 251.11788418975917,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 251.15576358319083,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 251.20576358319084,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.2074238546504,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.4966506643682,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.54014574956756,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.60584591331303,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.7068079679504,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.7868023828401,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.8841186501129,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 295.98595521032803,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.1274898094944,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.1909892981864,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.26707486263706,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.3264293638568,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.37791627931784,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.4752964218775,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.55863497957085,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.6532701345098,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.7414332893565,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.79064252433415,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.8927233994594,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 296.9496313835999,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.0490494139384,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.1136343861726,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.166400048269,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.2981288308475,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.37209537764153,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.4630219300946,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.55371406008726,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.6531663734458,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.7291105816068,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.7920065173084,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.8857154027487,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 297.9572586970311,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 298.0418024435405,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 298.1040816455251,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 298.20663927845254,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  },
+  {
+   "at": 298.2833873932858,
+   "src": "audio/sfx/tick.wav",
+   "gain": -23,
+   "rate": 0.7
+  }
+ ]
+}

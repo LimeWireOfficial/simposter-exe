@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000;
+           font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; }
+  #bg { position: absolute; inset: 0; }
+  #world { position: absolute; inset: 0; transform-origin: 0 0; }
+  #phone { position: absolute; left: 656px; top: 0; width: 608px; height: 1080px; overflow: hidden; background: #000; box-shadow: 0 0 80px rgba(0,0,0,.8); }
+  #insw { position: absolute; left: 0; top: 0; width: 608px; height: 1080px; display: none; transform-origin: 304px 540px; }
+  #ins { width: 608px; height: 1080px; display: block; object-fit: cover; }
+  #phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  #ui { position: absolute; inset: 0; }
+  .top { position: absolute; left: 18px; right: 18px; top: 22px; display: flex; align-items: center; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 9px; background: rgba(0,0,0,.35); border-radius: 30px; padding: 5px 14px 5px 5px; }
+  .ava { width: 40px; height: 40px; border-radius: 50%; background: #444 center/cover; border: 2px solid #fe2c55; }
+  .name { font-weight: 700; font-size: 16px; line-height: 18px; }
+  .sub { font-size: 12px; opacity: .8; }
+  .live { background: #fe2c55; font-weight: 800; font-size: 13px; padding: 3px 8px; border-radius: 5px; letter-spacing: .5px; }
+  .viewers { margin-left: auto; display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,.35); border-radius: 20px; padding: 6px 12px; font-weight: 600; font-size: 15px; }
+  .x { font-size: 26px; font-weight: 300; margin-left: 8px; }
+  #comments { position: absolute; left: 16px; width: 420px; bottom: 96px; display: flex; flex-direction: column; gap: 10px; }
+  .c { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 20px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .c .a { flex: none; width: 30px; height: 30px; border-radius: 50%; }
+  .c b { display: block; font-weight: 600; font-size: 14px; color: rgba(255,255,255,.72); }
+  .join { font-size: 14px; color: rgba(255,255,255,.75); }
+  .bottom { position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; gap: 12px; align-items: center; }
+  .input { flex: 1; background: rgba(255,255,255,.18); border-radius: 24px; padding: 13px 18px; color: rgba(255,255,255,.7); font-size: 16px; }
+  .btn { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+  .heart { position: absolute; width: 34px; height: 34px; }
+  #screen { position: absolute; left: 0; top: 0; width: 800px; height: 600px; transform-origin: 0 0; mix-blend-mode: screen; opacity: 0; }
+  #glass { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; }
+  #glass::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px),
+                radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%); }
+  #spill { position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0;
+    background: radial-gradient(ellipse 300px 240px at 306px 483px, rgba(150,170,210,.55), rgba(120,140,190,.18) 55%, transparent 100%); }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #rec { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="480" height="270" style="width:1920px;height:1080px"></canvas>
+  <div id="world">
+    <div id="phone">
+      <video id="v1" src="../../gen/prologue3/oner.mp4" preload="auto"></video>
+      <div id="insw"><img id="ins" src="../../gen/prologue3/oner_last.png"></div>
+      <div id="spill"></div>
+      <div id="ui">
+        <div class="top">
+          <div class="pill"><div class="ava" id="ava"></div><div><div class="name">dannyfixesstuff</div><div class="sub">garage clean-out day 1</div></div></div>
+          <span class="live">LIVE</span>
+          <div class="viewers"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/></svg><span id="viewers">7</span></div>
+          <span class="x">&times;</span>
+        </div>
+        <div id="comments"></div>
+        <div class="bottom">
+          <div class="input">Add comment...</div>
+          <div class="btn"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M20 7h-2.2A3 3 0 0 0 12 4a3 3 0 0 0-5.8 3H4v5h1v8h14v-8h1V7zm-8 13h-1v-8h2v8h-1zm6-10H6V9h12v1z"/></svg></div>
+          <div class="btn"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#fe2c55" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+        </div>
+        <div id="hearts"></div>
+      </div>
+    </div>
+  </div>
+  <div id="screen"><div id="glass"></div></div>
+  <div id="flash"></div>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/post.js"></script>
+<script src="prologue.js"></script>
+</body>
+</html>
